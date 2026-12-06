@@ -14,7 +14,7 @@ def ask_with(guide, message, **prefs):
 def test_restaurant_answer_offers_food_and_distance(guide):
     r = ask(guide, "Can you recommend a taverna?")
     # no "What type of establishment?": no restaurant in the test catalog has documented venue types
-    assert [f.id for f in r.followups] == ["food", "distance", "order", "dietary", "cuisine", "descriptions"]
+    assert [f.id for f in r.followups] == ["food", "distance", "order", "cuisine", "descriptions"]
     food = r.followups[0]
     assert food.multi and [o.id for o in food.options] == ["seafood", "grill", "taverna"]
     assert not any(o.selected for o in food.options)

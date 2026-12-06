@@ -4,7 +4,7 @@
 const UI = {
   en: {
     welcomeHello: "Welcome!", welcomeGo: "Let's explore",
-    language: "Language", origin: "Start from", send: "Send", listen: "▶ Listen", sources: "Sources",
+    language: "Language", send: "Send", listen: "▶ Listen", sources: "Sources",
     placeholder: "Ask about beaches, villages, food, directions or costs…", auto: "Auto-detect",
     mic: "Click to record, click again to stop", recording: "Recording… click the microphone to stop.",
     transcribing: "Transcribing…", checkTranscript: "Check the transcript, edit it if needed, then press Send.",
@@ -27,7 +27,7 @@ const UI = {
   },
   el: {
     welcomeHello: "Καλώς ήρθατε!", welcomeGo: "Ας ξεκινήσουμε",
-    language: "Γλώσσα", origin: "Αφετηρία", send: "Αποστολή", listen: "▶ Ακρόαση", sources: "Πηγές",
+    language: "Γλώσσα", send: "Αποστολή", listen: "▶ Ακρόαση", sources: "Πηγές",
     placeholder: "Ρωτήστε για παραλίες, χωριά, φαγητό, διαδρομές ή κόστος…", auto: "Αυτόματη ανίχνευση",
     mic: "Πατήστε για ηχογράφηση, ξανά για διακοπή", recording: "Ηχογράφηση… πατήστε το μικρόφωνο για διακοπή.",
     transcribing: "Μεταγραφή…", checkTranscript: "Ελέγξτε το κείμενο, διορθώστε αν χρειάζεται και πατήστε Αποστολή.",
@@ -72,7 +72,6 @@ function applyUi() {
   $("guide-area").textContent = pick(cfg.guide.area_label);
   document.title = pick(cfg.guide.name);
   $("language").options[0].textContent = ui("auto");
-  [...$("origin").options].forEach((opt, i) => { opt.textContent = pick(cfg.origins[i].name); });
 }
 
 function setStatus(text) { $("status").textContent = text || ""; }
@@ -169,7 +168,6 @@ function resetGuide() {
   setStatus("");
   if ($("admin-dialog").open) $("admin-dialog").close();
   adminState.token = null;
-  $("origin").selectedIndex = 0;
   $("language").value = "auto";
   try { localStorage.removeItem("guide.lang"); } catch (_) { /* storage unavailable */ }
   state.uiLang = (navigator.language || "en").slice(0, 2) === "el" ? "el" : "en";
@@ -193,6 +191,7 @@ setInterval(() => {
 function showStart(show) {
   $("start").hidden = !show;
   $("log").hidden = show;
+  if (!show) requestAnimationFrame(fitLatestReply);
   if (show) {
     $("start-topics").hidden = false;
     $("start-wizard").hidden = true;
@@ -287,7 +286,7 @@ function finishTopic() {
   state.lastMessage = message;
   const previousWizard = wizard.topic.questions.length ? { ...wizard, answers: { ...wizard.answers } } : null;
   const request = wizard.topic.id === "outing" ? {
-    ...chatPayload(message, true), origin_id: state.config.origins[0].id,
+    ...chatPayload(message, true), origin_id: homeOrigin(),
   } : null;
   showStart(false);
   postChat(message, `${wizard.topic.icon} ${wizard.topic.label}`, true, request, previousWizard);
@@ -330,7 +329,14 @@ function goPrevious() {
 function applyHistoryMode() {
   const msgs = [...$("log").children];
   const lastGuest = msgs.map((m) => m.classList.contains("guest")).lastIndexOf(true);
-  msgs.forEach((m, i) => { m.hidden = !state.showAll && lastGuest >= 0 && i < lastGuest; });
+  msgs.forEach((m, i) => {
+    // An answer is replaced once its refinement has arrived (until then it stays on screen).
+    const replaced = m.classList.contains("guide") && msgs[i + 1]?.classList.contains("refine") && !!msgs[i + 2];
+    m.hidden = m.classList.contains("refine") || replaced || (!state.showAll && lastGuest >= 0 && i < lastGuest);
+  });
+  // Latest-answer-only mode: the answer fills the page in two columns (see .paged in style.css).
+  $("log").classList.toggle("paged", !state.showAll);
+  $("log").querySelectorAll(".msg.guide").forEach((m) => fitReply(m));
 }
 
 async function loadConfig() {
@@ -340,7 +346,6 @@ async function loadConfig() {
   lang.add(new Option("Auto", "auto"));
   cfg.languages.forEach((l) => lang.add(new Option(LANG_NAMES[l] || l, l)));
   try { lang.value = localStorage.getItem("guide.lang") || "auto"; } catch (_) { lang.value = "auto"; }
-  cfg.origins.forEach((o) => $("origin").add(new Option(o.name.en, o.id)));
   state.uiLang = lang.value !== "auto" ? lang.value : (navigator.language || "en").slice(0, 2) === "el" ? "el" : "en";
   state.showAll = !!(cfg.ui && cfg.ui.show_all_answers);
   applyHistoryMode();
@@ -351,14 +356,17 @@ async function loadConfig() {
   if (micProblem) { $("mic").disabled = true; $("mic").dataset.i18nTitle = micProblem; $("mic").title = ui(micProblem); }
 }
 
-function addGuest(text, replay = false, previousWizard = null) {
-  if (!replay) state.history.push({ g: text, previousWizard });
+// `refine`: the click only refines the answer on screen (more results, a preference…). It is kept in the
+// history as a hidden marker so "Previous" still steps back, but no new question row is shown and the
+// refreshed answer takes the place of the old one.
+function addGuest(text, replay = false, previousWizard = null, refine = false) {
+  if (!replay) state.history.push({ g: text, previousWizard, refine });
   const el = document.createElement("article");
-  el.className = "msg guest";
+  el.className = refine ? "msg refine" : "msg guest";
   el.textContent = text;
   $("log").appendChild(el);
   applyHistoryMode();
-  el.scrollIntoView({ behavior: "smooth", block: "end" });
+  if (!refine) el.scrollIntoView({ behavior: "smooth", block: "end" });
 }
 
 function addReply(resp, replay = false, request = null) {
@@ -403,18 +411,46 @@ function addReply(resp, replay = false, request = null) {
   if (resp.followups && resp.followups.length) {
     const previous = request && { ...request, context: resp.context, language: resp.language };
     if (previous && resp.followups.some((g) => g.id === "outing_first_stop")) {
-      previous.origin_id = state.config.origins[0].id;
+      previous.origin_id = homeOrigin();
     }
     renderFollowups(fu, resp.followups, previous);
   }
-  else fu.remove();
+  else fu.closest(".side").remove();
   const listen = node.querySelector(".listen");
   if (state.config.voice_output && resp.id) {
     listen.addEventListener("click", () => playReply(resp.id, listen));
   } else { listen.remove(); }
+  node.querySelectorAll(".photos img").forEach((img) => img.addEventListener("load", () => fitReply(node)));
   $("log").appendChild(node);
   applyHistoryMode();
+  requestAnimationFrame(() => fitReply(node));
   node.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+// One-page answers: each column of the latest answer is scaled down (CSS zoom) just enough to fit the
+// space on screen, so nothing has to be scrolled. Below MIN_FIT the column scrolls instead of shrinking
+// further, so the text never becomes unreadable.
+const MIN_FIT = 0.6;
+function fitReply(node) {
+  if (!node || !node.isConnected) return;
+  const paged = $("log").classList.contains("paged");
+  node.querySelectorAll(".reply-col").forEach((col) => {
+    const inner = col.firstElementChild;
+    inner.style.zoom = "";
+    col.classList.remove("scroll");
+    if (!paged || node.hidden) return;
+    const room = col.clientHeight;
+    const fits = (z) => { inner.style.zoom = String(z); return inner.getBoundingClientRect().height <= room + 1; };
+    if (!room || fits(1)) { inner.style.zoom = ""; return; }
+    if (!fits(MIN_FIT)) { col.classList.add("scroll"); return; }
+    let lo = MIN_FIT, hi = 1;
+    for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+    inner.style.zoom = String(lo);
+  });
+}
+function fitLatestReply() {
+  const replies = $("log").querySelectorAll(".msg.guide:not([hidden])");
+  fitReply(replies[replies.length - 1]);
 }
 
 function photoFigure(place) {
@@ -454,7 +490,7 @@ function openInApp(url, title = "") {
     sessionStorage.setItem("guide.restore", JSON.stringify({
       history: state.history.slice(firstSaved), historyStart: Math.max(0, state.historyStart - firstSaved),
       context: state.context, lastMessage: state.lastMessage,
-      lang: $("language").value, origin: $("origin").value, startHidden: $("start").hidden }));
+      lang: $("language").value, startHidden: $("start").hidden }));
   } catch (_) { /* storage unavailable: the guide simply starts fresh on return */ }
   const idle = state.config && state.config.ui ? state.config.ui.idle_reset_minutes : 5;
   api.prepare_external(ui("backToGuide"), idle).then(() => { location.href = url; });
@@ -469,12 +505,11 @@ function restoreAfterOutside() {
   catch (_) { saved = null; }
   if (params.has("reset") || !saved) { resetGuide(); return; }
   if (saved.lang) { $("language").value = saved.lang; if (saved.lang !== "auto") { state.uiLang = saved.lang; applyUi(); loadStart(); } }
-  if (saved.origin) $("origin").value = saved.origin;
   state.context = saved.context || {};
   state.lastMessage = saved.lastMessage || "";
   state.history = saved.history || [];
   state.historyStart = saved.historyStart || 0;
-  state.history.forEach((h) => (h.g !== undefined ? addGuest(h.g, true) : addReply(h.r, true, h.request)));
+  state.history.forEach((h) => (h.g !== undefined ? addGuest(h.g, true, null, h.refine) : addReply(h.r, true, h.request)));
   showWelcome(false);
   showStart(!saved.startHidden);
   const last = $("log").lastElementChild;
@@ -518,7 +553,7 @@ function renderFollowups(box, groups, previous) {
         b.classList.add("next");
         b.addEventListener("click", () => postChat(previous.message, o.label, true, {
           ...previous, browse: o.browse, via_voice: false,
-        }));
+        }, null, true));
         chips.appendChild(b);
         return;
       }
@@ -569,10 +604,10 @@ function choose(group, ids, labels, previous) {
   if (previous) {
     const wide = previous.browse?.wide && !["distance", "outing_distance", "outing_mode", "trail_start"].includes(group);
     postChat(message, label, true, { ...previous, context: updated, browse: wide ? { wide } : null,
-      via_voice: false });
+      via_voice: false }, null, true);
   } else {
     state.context = updated;
-    postChat(message, label, true);
+    postChat(message, label, true, null, null, true);
   }
 }
 
@@ -605,17 +640,20 @@ async function send(ev) {
 
 // Sends `message` with the current context; `shown` is what appears as the guest's bubble
 // (the question itself, or "✓ Fish & seafood" when a follow-up choice refreshes the answer).
+// Every route, distance and connection starts at Camping Louisa (the server's default origin, listed first).
+function homeOrigin() { return state.config.origins[0].id; }
+
 function chatPayload(message, fromChip) {
-  return { message, origin_id: $("origin").value,
+  return { message, origin_id: homeOrigin(),
     language: fromChip && $("language").value === "auto" ? state.uiLang : $("language").value,
     context: state.context, via_voice: state.viaVoice };
 }
 
-async function postChat(message, shown, fromChip = false, request = null, previousWizard = null) {
+async function postChat(message, shown, fromChip = false, request = null, previousWizard = null, refine = false) {
   if ($("send").disabled) return;
   const history = state.history;
   const payload = request || chatPayload(message, fromChip);
-  addGuest(shown, false, previousWizard);
+  addGuest(shown, false, previousWizard, refine);
   $("send").disabled = true;
   updatePrevious();
   setStatus(ui("thinking"));
@@ -831,5 +869,8 @@ loadConfig().catch(() => setStatus(UI.en.error));
   const main = document.querySelector("main");
   let pinned = true;
   main.addEventListener("scroll", () => { pinned = main.scrollTop + main.clientHeight >= main.scrollHeight - 40; });
-  new ResizeObserver(() => { if (pinned && $("start").hidden) main.scrollTop = main.scrollHeight; }).observe(main);
+  new ResizeObserver(() => {
+    fitLatestReply();
+    if (pinned && $("start").hidden) main.scrollTop = main.scrollHeight;
+  }).observe(main);
 }

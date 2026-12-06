@@ -78,10 +78,11 @@ GROUPS: dict[str, tuple[bool, tuple[str, ...]]] = {
     "venue_features": (True, tuple(dict.fromkeys(o for opts in VENUE_TYPES.values() for o in opts))),
     "event_when": (False, ("soon", "summer", "any")),
 }
-# which follow-ups each kind of answer offers, in display order
+# which follow-ups each kind of answer offers, in display order ("dietary" is no longer asked; a diet
+# typed in the question, e.g. "vegan restaurants", still filters through the "dietary" group above)
 FOR_TOPIC: dict[str, tuple[str, ...]] = {
-    "restaurant": ("food", "distance", "order", "dietary", "cuisine", "venue_features"),
-    "cafe": ("distance", "order", "dietary", "venue_features"),
+    "restaurant": ("food", "distance", "order", "cuisine", "venue_features"),
+    "cafe": ("distance", "order", "venue_features"),
     "bar": ("distance", "order", "venue_features"),
     "beach": ("beach_vibe", "beach_access", "distance", "beach_facility"),
     "trail": ("trail_length", "trail_start"),  # "how far" makes no sense for paths: "start from here" covers it

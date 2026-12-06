@@ -40,10 +40,6 @@
         <span data-i18n="language">Language</span>
         <select id="language"></select>
       </label>
-      <label>
-        <span data-i18n="origin">Start from</span>
-        <select id="origin"></select>
-      </label>
       <button type="button" id="previous" class="reset-btn" data-i18n="previous" disabled>← Previous</button>
       <button type="button" id="reset" class="reset-btn" data-i18n="newStart">⟲ New start</button>
       <button type="button" id="admin-open" class="admin-link" data-i18n-title="admin" title="Admin"
@@ -122,15 +118,18 @@
   </dialog>
 
   <template id="reply-tpl">
+    <!-- Two columns: the answer on the left, the options to refine it on the right. -->
     <article class="msg guide">
-      <div class="text"></div>
-      <div class="photos"></div>
-      <div class="followups"></div>
-      <nav class="maps"></nav>
-      <nav class="photo-links"></nav>
-      <ul class="notes"></ul>
-      <details class="sources"><summary data-i18n="sources">Sources</summary><ul></ul></details>
-      <button type="button" class="listen" data-i18n="listen">▶ Listen</button>
+      <div class="reply-col answer"><div class="fit">
+        <div class="text"></div>
+        <div class="photos"></div>
+        <nav class="maps"></nav>
+        <nav class="photo-links"></nav>
+        <ul class="notes"></ul>
+        <details class="sources"><summary data-i18n="sources">Sources</summary><ul></ul></details>
+        <button type="button" class="listen" data-i18n="listen">▶ Listen</button>
+      </div></div>
+      <div class="reply-col side"><div class="fit followups"></div></div>
     </article>
   </template>
 
