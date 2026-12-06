@@ -1,10 +1,11 @@
 from datetime import date
 
+import pydantic
 import pytest
 import yaml
 
 from platania_guide.catalog.importer import ImportErrorList, build_catalog, rollback, validate
-from platania_guide.catalog.models import Price
+from platania_guide.catalog.models import Photo, Price
 from platania_guide.catalog.repository import SqliteCatalog
 from platania_guide.costs import estimate
 from platania_guide.freshness import hours_on, price_usable
@@ -92,7 +93,7 @@ def test_build_swap_and_rollback(tmp_path):
     assert len(SqliteCatalog(live).all_places()) == len(cat.places)
 
     data = cat.model_dump(mode="json")
-    data["places"], data["notices"] = data["places"][:3], []
+    data["places"], data["notices"], data["connections"], data["events"] = data["places"][:3], [], [], []
     src.write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
     build_catalog(src, live, CENTER, 60_000, allow_unverified=True)
     assert len(SqliteCatalog(live).all_places()) == 3
@@ -105,3 +106,27 @@ def test_corrupt_snapshot_is_rejected(tmp_path):
     bad.write_bytes(b"not a database")
     with pytest.raises(Exception):
         SqliteCatalog(bad)
+
+
+def test_connection_to_unknown_place_is_rejected():
+    cat = fixture_catalog()
+    cat.connections[0].to_id = "nowhere"
+    with pytest.raises(ImportErrorList, match="connection bus-home: unknown place nowhere"):
+        validate(cat, CENTER, 60_000)
+
+
+def test_departure_times_must_be_hh_mm():
+    from platania_guide.catalog.models import Timetable
+    with pytest.raises(pydantic.ValidationError):
+        Timetable(valid_from=date(2026, 1, 1), valid_to=date(2026, 2, 1), outbound=["4.15"])
+
+
+def test_photo_file_names_cannot_leave_the_folder():
+    for bad in ["../secret.jpg", "a/b.jpg", "photo.svg", ".hidden.jpg"]:
+        with pytest.raises(pydantic.ValidationError):
+            Photo(file=bad, credit="x", license="CC0", checked_on=date(2026, 1, 1))
+
+
+def test_missing_photo_file_is_a_warning(tmp_path):
+    report = validate(fixture_catalog(), CENTER, 60_000, photos_dir=tmp_path)
+    assert any("not-there.jpg not found" in w for w in report.warnings)

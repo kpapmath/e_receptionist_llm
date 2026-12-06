@@ -33,7 +33,8 @@ mkdir -p vendor models/llm models/whisper
 echo "== llama.cpp $LLAMA_CPP_TAG =="
 [ -d vendor/llama.cpp ] || git clone --depth 1 --branch "$LLAMA_CPP_TAG" https://github.com/ggml-org/llama.cpp vendor/llama.cpp
 if [ ! -x vendor/llama.cpp/build/bin/llama-server ]; then
-  flags=(-DLLAMA_CURL=OFF)
+  # The guide starts llama-server with --no-webui, so skip downloading the embedded chat UI.
+  flags=(-DLLAMA_CURL=OFF -DLLAMA_USE_PREBUILT_UI=OFF)
   [ "$GPU" = "cuda" ] && flags+=(-DGGML_CUDA=ON)
   cmake -S vendor/llama.cpp -B vendor/llama.cpp/build "${flags[@]}"
   cmake --build vendor/llama.cpp/build --config Release -j "$JOBS" --target llama-server llama-cli

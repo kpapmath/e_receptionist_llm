@@ -21,30 +21,95 @@
         <span data-i18n="origin">Start from</span>
         <select id="origin"></select>
       </label>
+      <button type="button" id="reset" class="reset-btn" data-i18n="newStart">⟲ New start</button>
+      <button type="button" id="admin-open" class="admin-link" data-i18n-title="admin" title="Admin"
+              aria-haspopup="dialog">⚙</button>
     </div>
   </header>
 
   <main>
+    <section id="start" class="start" aria-labelledby="start-title">
+      <div id="start-flags" class="flags" role="group" aria-label="Language"></div>
+      <p id="start-title" class="start-title"></p>
+      <div id="start-topics" class="start-topics"></div>
+      <div id="start-wizard" class="wizard" hidden>
+        <div class="wizard-head">
+          <span id="wizard-topic" class="wizard-topic"></span>
+          <span id="wizard-step" class="wizard-step"></span>
+        </div>
+        <p id="wizard-question" class="wizard-question"></p>
+        <div id="wizard-options" class="fu-chips"></div>
+        <div class="wizard-actions">
+          <button type="button" id="wizard-back" class="wizard-link" data-i18n="back">← Topics</button>
+          <button type="button" id="wizard-skip" class="wizard-link" data-i18n="skip">Skip</button>
+          <button type="button" id="wizard-next" class="apply" data-i18n="next" hidden>Next →</button>
+        </div>
+      </div>
+    </section>
     <section id="log" aria-live="polite"></section>
     <p id="status" class="status" role="status"></p>
   </main>
 
   <form id="ask">
+    <button type="button" id="home" class="icon" title="Topics" data-i18n-title="topics">🏠</button>
     <button type="button" id="mic" class="icon" aria-pressed="false" title="Hold to talk" data-i18n-title="mic">🎤</button>
     <textarea id="message" rows="2" maxlength="800" required data-i18n-placeholder="placeholder"
               placeholder="Ask about beaches, villages, food, directions or costs…"></textarea>
     <button type="submit" id="send" data-i18n="send">Send</button>
   </form>
 
+  <dialog id="admin-dialog" aria-labelledby="admin-title">
+    <form id="admin-login" method="dialog">
+      <h2 id="admin-title" data-i18n="admin">Admin</h2>
+      <label><span data-i18n="adminPassword">Admin password</span>
+        <input type="password" id="admin-password" autocomplete="current-password" required></label>
+      <p id="admin-error" class="admin-error" role="alert"></p>
+      <div class="admin-actions">
+        <button type="button" class="admin-cancel" data-i18n="close">Close</button>
+        <button type="submit" data-i18n="login">Log in</button>
+      </div>
+    </form>
+    <form id="admin-settings" method="dialog" hidden>
+      <h2 data-i18n="admin">Admin</h2>
+      <label class="admin-check"><input type="checkbox" id="admin-show-all">
+        <span data-i18n="adminShowAll">Show all answers (keep the whole conversation on screen)</span></label>
+      <p id="admin-saved" class="admin-saved" role="status"></p>
+      <section class="admin-logs" aria-labelledby="logs-title">
+        <div class="logs-bar">
+          <h3 id="logs-title" data-i18n="logs">Logs</h3>
+          <select id="log-level" aria-label="Level">
+            <option value="" data-i18n="logAll">All</option>
+            <option value="INFO" data-i18n="logInfo">Info</option>
+            <option value="WARNING" data-i18n="logWarnings">Warnings</option>
+            <option value="ERROR" data-i18n="logErrors">Errors</option>
+          </select>
+          <label class="logs-pause"><input type="checkbox" id="log-pause"> <span data-i18n="logPause">Pause</span></label>
+          <button type="button" id="log-copy" data-i18n="logCopy">Copy</button>
+        </div>
+        <pre id="admin-log" class="log-box" tabindex="0" aria-live="off"></pre>
+      </section>
+      <button type="button" id="admin-quit" class="admin-quit" data-i18n="quitApp" hidden>⏻ Close app</button>
+      <div class="admin-actions">
+        <button type="button" class="admin-cancel" data-i18n="close">Close</button>
+        <button type="submit" data-i18n="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
   <template id="reply-tpl">
     <article class="msg guide">
       <div class="text"></div>
+      <div class="photos"></div>
+      <div class="followups"></div>
+      <nav class="maps"></nav>
+      <nav class="photo-links"></nav>
       <ul class="notes"></ul>
       <details class="sources"><summary data-i18n="sources">Sources</summary><ul></ul></details>
       <button type="button" class="listen" data-i18n="listen">▶ Listen</button>
     </article>
   </template>
 
+  <script src="/static/ui-i18n.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

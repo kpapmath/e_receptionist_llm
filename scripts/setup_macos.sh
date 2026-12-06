@@ -24,7 +24,7 @@ mkdir -p vendor
 [ -d vendor/llama.cpp ] || git clone --depth 1 --branch "$LLAMA_CPP_TAG" https://github.com/ggml-org/llama.cpp vendor/llama.cpp
 if [ ! -x vendor/llama.cpp/build/bin/llama-server ]; then
   # Intel Mac: CPU build; Metal is not useful on Intel integrated GPUs.
-  cmake -S vendor/llama.cpp -B vendor/llama.cpp/build -DLLAMA_CURL=OFF -DGGML_METAL=OFF
+  cmake -S vendor/llama.cpp -B vendor/llama.cpp/build -DLLAMA_CURL=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DGGML_METAL=OFF
   cmake --build vendor/llama.cpp/build --config Release -j "$JOBS" --target llama-server llama-cli
 fi
 [ -d vendor/whisper.cpp ] || git clone --depth 1 --branch "$WHISPER_CPP_TAG" https://github.com/ggml-org/whisper.cpp vendor/whisper.cpp

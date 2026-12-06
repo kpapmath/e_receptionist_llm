@@ -11,7 +11,9 @@ from typing import Protocol
 
 from ..text import search_key
 from .db import LATEST_VERSION, connect_ro
-from .models import Notice, OpeningHours, Place, Price, Source
+from .food import link_food
+from .models import (Connection, Event, MenuItem, Notice, OpeningHours, Photo, Place, Price, Rating, Source,
+                     Timetable)
 
 
 @dataclass(frozen=True)
@@ -28,6 +30,8 @@ class Catalog(Protocol):
     def find_by_name(self, text: str) -> list[NameMatch]: ...
     def notices_for(self, place_id: str, day: date) -> list[Notice]: ...
     def source(self, source_id: str) -> Source | None: ...
+    def connections(self) -> list[Connection]: ...
+    def events(self) -> list[Event]: ...
     def snapshot_date(self) -> str | None: ...
 
 
@@ -41,6 +45,8 @@ class SqliteCatalog:
             raise RuntimeError(f"Catalog schema v{version}, app expects v{LATEST_VERSION}. Rebuild the catalog.")
         self._places = self._load_places()
         self._alias_keys = self._load_aliases()
+        self._connections = self._load_connections()
+        self._events = [Event.model_validate(dict(r)) for r in self._rows("SELECT * FROM events ORDER BY start, id")]
 
     # -- loading -----------------------------------------------------------
     def _rows(self, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
@@ -60,6 +66,24 @@ class SqliteCatalog:
             pid = d.pop("place_id")
             d.pop("id")
             prices.setdefault(pid, []).append(Price.model_validate(d))
+        photos: dict[str, list[Photo]] = {}
+        for r in self._rows("SELECT * FROM photos ORDER BY place_id, position"):
+            d = dict(r)
+            pid = d.pop("place_id")
+            d.pop("position")
+            photos.setdefault(pid, []).append(Photo.model_validate(d))
+        menus: dict[str, list[MenuItem]] = {}
+        for r in self._rows("SELECT * FROM menu_items ORDER BY place_id, position"):
+            d = dict(r)
+            pid = d.pop("place_id")
+            d.pop("position")
+            menus.setdefault(pid, []).append(MenuItem.model_validate(d))
+        ratings: dict[str, list[Rating]] = {}
+        for r in self._rows("SELECT * FROM place_ratings ORDER BY place_id, position"):
+            d = dict(r)
+            pid = d.pop("place_id")
+            d.pop("position")
+            ratings.setdefault(pid, []).append(Rating.model_validate(d))
         aliases: dict[str, list[str]] = {}
         for r in self._rows("SELECT place_id, alias FROM aliases"):
             aliases.setdefault(r["place_id"], []).append(r["alias"])
@@ -69,8 +93,30 @@ class SqliteCatalog:
             d["aliases"] = aliases.get(d["id"], [])
             d["hours"] = hours.get(d["id"], [])
             d["prices"] = prices.get(d["id"], [])
+            d["photos"] = photos.get(d["id"], [])
+            d["ratings"] = ratings.get(d["id"], [])
+            d["menu"] = menus.get(d["id"], [])
+            d["rental_kinds"] = [k for k in (d.get("rental_kinds") or "").split(",") if k]
+            d["food_nearby"] = [k for k in (d.get("food_nearby") or "").split(",") if k]
             places[d["id"]] = Place.model_validate(d)
+        link_food(places)
         return places
+
+    def _load_connections(self) -> list[Connection]:
+        times: dict[str, list[Timetable]] = {}
+        for r in self._rows("SELECT * FROM connection_times ORDER BY id"):
+            d = dict(r)
+            cid = d.pop("connection_id")
+            d.pop("id")
+            d["outbound"] = [x for x in d["outbound"].split(",") if x]
+            d["inbound"] = [x for x in d["inbound"].split(",") if x]
+            times.setdefault(cid, []).append(Timetable.model_validate(d))
+        out = []
+        for r in self._rows("SELECT * FROM connections ORDER BY id"):
+            d = dict(r)
+            d["timetables"] = times.get(d["id"], [])
+            out.append(Connection.model_validate(d))
+        return out
 
     def _load_aliases(self) -> list[tuple[str, str, str]]:
         return [(r["key"], r["place_id"], r["alias"]) for r in self._rows("SELECT key, place_id, alias FROM aliases")]
@@ -126,6 +172,12 @@ class SqliteCatalog:
     def source(self, source_id: str) -> Source | None:
         rows = self._rows("SELECT * FROM sources WHERE id = ?", (source_id,))
         return Source.model_validate(dict(rows[0])) if rows else None
+
+    def connections(self) -> list[Connection]:
+        return list(self._connections)
+
+    def events(self) -> list[Event]:
+        return list(self._events)
 
     def snapshot_date(self) -> str | None:
         rows = self._rows("SELECT value FROM meta WHERE key = 'snapshot_date'")

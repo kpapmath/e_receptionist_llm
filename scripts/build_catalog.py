@@ -34,11 +34,13 @@ def main() -> int:
         ap.error("a YAML file is required unless --rollback is given")
     try:
         report = build_catalog(args.yaml, args.out, (s.region.center.lat, s.region.center.lon), s.radius_m,
-                               allow_unverified=args.allow_unverified)
+                               allow_unverified=args.allow_unverified,
+                               photos_dir=s.resolve_path(s.catalog.photos_dir))
     except ImportErrorList as exc:
         print(f"Import rejected: {exc}", file=sys.stderr)
         return 1
-    print(f"Published {args.out}: {report.places} places, {report.prices} prices, {report.notices} notices")
+    print(f"Published {args.out}: {report.places} places, {report.prices} prices, {report.notices} notices, "
+          f"{report.connections} connections, {report.events} events")
     if report.outside_radius:
         print(f"  outside {s.region.radius_km:g} km (kept, never recommended): {', '.join(report.outside_radius)}")
     if report.unverified:

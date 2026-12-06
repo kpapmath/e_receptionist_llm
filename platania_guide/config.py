@@ -80,8 +80,23 @@ class SpeechConfig(BaseModel):
     tts: TTSConfig = TTSConfig()
 
 
+class MonitoringConfig(BaseModel):
+    buffer: int = Field(default=2000, ge=100, le=50000)  # log lines kept in memory for the admin panel
+    file: str | None = "data/logs/guide.log"            # rotating log file (1 MB x 5); null = no file
+    include_messages: bool = False                       # also log guests' question text (off for privacy)
+
+
+class KioskConfig(BaseModel):
+    idle_reset_minutes: float = Field(default=5, ge=0)  # 0 turns the automatic reset off
+
+
+class AdminConfig(BaseModel):
+    path: str = "data/admin.json"  # salted password hash + admin settings (see platania_guide/admin.py)
+
+
 class CatalogConfig(BaseModel):
     path: str = "data/catalog.sqlite"
+    photos_dir: str = "data/photos"  # images referenced by `photos:` in the catalog, served at /photos
     stale_after_days: dict[str, int] = {"price": 365, "hours": 180, "place": 730}
 
 
@@ -90,6 +105,11 @@ class ServerConfig(BaseModel):
     port: int = 8000
     max_message_chars: int = 800
     max_audio_bytes: int = 8_000_000
+
+
+class ReplyConfig(BaseModel):
+    # About one minute of reading at ~200 words per minute, notes included.
+    max_words: int = Field(default=180, ge=40)
 
 
 class Settings(BaseModel):
@@ -101,7 +121,11 @@ class Settings(BaseModel):
     routing: RoutingConfig = RoutingConfig()
     speech: SpeechConfig = SpeechConfig()
     catalog: CatalogConfig = CatalogConfig()
+    admin: AdminConfig = AdminConfig()
+    kiosk: KioskConfig = KioskConfig()
+    monitoring: MonitoringConfig = MonitoringConfig()
     server: ServerConfig = ServerConfig()
+    reply: ReplyConfig = ReplyConfig()
 
     @property
     def radius_m(self) -> float:

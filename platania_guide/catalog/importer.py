@@ -25,6 +25,8 @@ class ImportReport:
     places: int = 0
     prices: int = 0
     notices: int = 0
+    connections: int = 0
+    events: int = 0
     outside_radius: list[str] = field(default_factory=list)
     unverified: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
@@ -39,7 +41,8 @@ def load_catalog_file(path: Path) -> CatalogFile:
         return CatalogFile.model_validate(yaml.safe_load(fh))
 
 
-def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float) -> ImportReport:
+def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float,
+             photos_dir: Path | None = None) -> ImportReport:
     errors: list[str] = []
     report = ImportReport()
     source_ids = {s.id for s in cat.sources}
@@ -60,14 +63,49 @@ def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float) -> 
                 report.warnings.append(f"{p.id}: sample price '{pr.item_en}' will not be used for estimates")
             if pr.valid_to is None and pr.valid_from is None:
                 report.warnings.append(f"{p.id}: undated price '{pr.item_en}'")
-        if p.category != "campsite":
+        if p.category not in ("campsite", "airport"):  # airports are answered as travel hubs at any distance
             d = geodesic_distance_m(center[0], center[1], p.lat, p.lon)
             if not within_radius(d, radius_m):
                 report.outside_radius.append(f"{p.id} ({d / 1000:.1f} km)")
         if p.review_status != "reviewed":
             report.unverified.append(p.id)
+        for ph in p.photos:
+            if photos_dir is not None and not (photos_dir / ph.file).is_file():
+                report.warnings.append(f"{p.id}: photo {ph.file} not found in {photos_dir}; it will not be shown")
+        if not (p.description_en and p.description_el):
+            report.warnings.append(f"{p.id}: missing short description (description_en / description_el)")
+        if p.category == "island" and not (p.getting_there_en and p.getting_there_el):
+            report.warnings.append(f"{p.id}: island without getting_there_en / getting_there_el")
         if not p.aliases:
             report.warnings.append(f"{p.id}: no aliases; only the official names will match")
+    connection_ids: set[str] = set()
+    for c in cat.connections:
+        if c.id in connection_ids:
+            errors.append(f"duplicate connection id {c.id}")
+        connection_ids.add(c.id)
+        if c.source_id not in source_ids:
+            errors.append(f"connection {c.id}: unknown source {c.source_id}")
+        for end in (c.from_id, c.to_id):
+            if end not in place_ids:
+                errors.append(f"connection {c.id}: unknown place {end}")
+        if c.review_status != "reviewed":
+            report.unverified.append(f"connection:{c.id}")
+    event_ids: set[str] = set()
+    for e in cat.events:
+        if e.id in event_ids:
+            errors.append(f"duplicate event id {e.id}")
+        event_ids.add(e.id)
+        if e.source_id not in source_ids:
+            errors.append(f"event {e.id}: unknown source {e.source_id}")
+        if e.place_id not in place_ids:
+            errors.append(f"event {e.id}: unknown place {e.place_id}")
+        if e.review_status != "reviewed":
+            report.unverified.append(f"event:{e.id}")
+    for p in cat.places:
+        if p.category == "rental" and not p.rental_kinds:
+            report.warnings.append(f"{p.id}: rental without rental_kinds")
+        if p.food_nearby and p.category != "beach":
+            report.warnings.append(f"{p.id}: food_nearby is only used on beaches")
     for n in cat.notices:
         if n.source_id not in source_ids:
             errors.append(f"notice {n.id}: unknown source {n.source_id}")
@@ -95,10 +133,19 @@ def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
             )
         for p in cat.places:
             conn.execute(
-                "INSERT INTO places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO places (id, category, name_el, name_en, lat, lon, access_lat, access_lon,"
+                " access_kind, description_el, description_en, accessibility, seasonality, review_status,"
+                " checked_on, source_id, google_rating, google_reviews, google_checked_on, getting_there_el,"
+                " getting_there_en, rental_kinds, trail_km, trail_minutes, trail_ascent_m, trail_difficulty,"
+                " trail_end_lat, trail_end_lon, trail_via_lat, trail_via_lon, trail_url, food_nearby)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (p.id, p.category, p.name_el, p.name_en, p.lat, p.lon, p.access_lat, p.access_lon,
                  p.access_kind, p.description_el, p.description_en, p.accessibility, p.seasonality,
-                 p.review_status, p.checked_on.isoformat(), p.source_id),
+                 p.review_status, p.checked_on.isoformat(), p.source_id, p.google_rating, p.google_reviews,
+                 p.google_checked_on.isoformat() if p.google_checked_on else None,
+                 p.getting_there_el, p.getting_there_en, ",".join(p.rental_kinds), p.trail_km, p.trail_minutes,
+                 p.trail_ascent_m, p.trail_difficulty, p.trail_end_lat, p.trail_end_lon, p.trail_via_lat,
+                 p.trail_via_lon, p.trail_url, ",".join(p.food_nearby)),
             )
             keys: dict[str, str] = {}
             for alias in [p.name_el, p.name_en, *p.aliases]:
@@ -113,6 +160,23 @@ def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
                     " closed, source_id, checked_on) VALUES (?,?,?,?,?,?,?,?,?)",
                     (p.id, h.season_start, h.season_end, h.weekdays, h.opens, h.closes, int(h.closed),
                      h.source_id, h.checked_on.isoformat()),
+                )
+            for pos, mi in enumerate(p.menu):
+                conn.execute(
+                    "INSERT INTO menu_items VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                    (p.id, pos, mi.section, mi.name_el, mi.name_en, mi.price_eur, mi.unit_el, mi.unit_en,
+                     int(mi.from_reviews), mi.source_url, mi.checked_on.isoformat()),
+                )
+            for pos, rt in enumerate(p.ratings):
+                conn.execute(
+                    "INSERT INTO place_ratings VALUES (?,?,?,?,?,?,?,?)",
+                    (p.id, pos, rt.source, rt.value, rt.scale, rt.count, rt.url, rt.checked_on.isoformat()),
+                )
+            for pos, ph in enumerate(p.photos):
+                conn.execute(
+                    "INSERT INTO photos (place_id, position, file, credit, license, source_url, checked_on)"
+                    " VALUES (?,?,?,?,?,?,?)",
+                    (p.id, pos, ph.file, ph.credit, ph.license, ph.source_url, ph.checked_on.isoformat()),
                 )
             for pr in p.prices:
                 conn.execute(
@@ -135,6 +199,28 @@ def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
                  n.source_id, n.checked_on.isoformat()),
             )
             report.notices += 1
+        for c in cat.connections:
+            conn.execute(
+                "INSERT INTO connections VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (c.id, c.mode, c.operator, c.from_id, c.to_id, c.duration_min, c.duration_max, c.summary_el,
+                 c.summary_en, c.phone, c.review_status, c.source_id, c.checked_on.isoformat()),
+            )
+            for tt in c.timetables:
+                conn.execute(
+                    "INSERT INTO connection_times (connection_id, valid_from, valid_to, weekdays, outbound, inbound)"
+                    " VALUES (?,?,?,?,?,?)",
+                    (c.id, tt.valid_from.isoformat(), tt.valid_to.isoformat(), tt.weekdays, ",".join(tt.outbound),
+                     ",".join(tt.inbound)),
+                )
+            report.connections += 1
+        for e in cat.events:
+            conn.execute(
+                "INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (e.id, e.kind, e.name_el, e.name_en, e.place_id, e.start.isoformat(),
+                 e.end.isoformat() if e.end else None, int(e.annual), int(e.date_confirmed), e.when_el, e.when_en,
+                 e.description_el, e.description_en, e.review_status, e.source_id, e.checked_on.isoformat()),
+            )
+            report.events += 1
         conn.commit()
         if conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ImportErrorList("integrity check failed")
@@ -151,9 +237,10 @@ def build_catalog(
     center: tuple[float, float],
     radius_m: float,
     allow_unverified: bool = False,
+    photos_dir: Path | None = None,
 ) -> ImportReport:
     cat = load_catalog_file(yaml_path)
-    report = validate(cat, center, radius_m)
+    report = validate(cat, center, radius_m, photos_dir)
     if report.unverified and not allow_unverified:
         raise ImportErrorList(
             f"{len(report.unverified)} unverified places (e.g. {report.unverified[0]}). "
@@ -170,6 +257,7 @@ def build_catalog(
         shutil.copy2(live_path, live_path.with_suffix(".prev.sqlite"))
     os.replace(staging, live_path)
     report.places, report.prices, report.notices = written.places, written.prices, written.notices
+    report.connections, report.events = written.connections, written.events
     return report
 
 

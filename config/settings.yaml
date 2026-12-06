@@ -21,28 +21,35 @@ region:
   radius_km: 60.0
 
 origin:
-  # Default departure point for directions. Set this to the verified
-  # Camping Louisa guest entrance. Until then it falls back to the village point
-  # and the UI shows that the origin is unverified.
+  # Default departure point for directions, distances and bus/boat connections:
+  # Camping Louisa, Platania, Pelion (OSM node 2213703883, tourism=camp_site,
+  # https://camplouisa.gr). Set as the default by the operator on 2026-12-06.
+  # If the guest entrance differs from this point, move lat/lon to the entrance.
   default:
     id: camping-louisa
     name:
-      el: Κάμπινγκ Λουίζα (είσοδος)
-      en: Camping Louisa (entrance)
-    lat: 39.14102
-    lon: 23.27441
-    verified: false
+      el: Κάμπινγκ Λουίζα (Πλατανιάς Πηλίου)
+      en: Camping Louisa (Platania, Pelion)
+    lat: 39.144231
+    lon: 23.275757
+    verified: true
 
 languages:
-  released: [el, en]
-  planned: [fr, de, it]
+  # Reply texts: platania_guide/i18n.py (el, en) and platania_guide/locales/*.json (the others).
+  released: [el, en, de, fr, it, nl, pl, ro, bg, sr]
+  planned: []
   default: en
-  route_locales:
+  route_locales:            # Valhalla direction languages (it has no Serbian: English steps)
     el: el-GR
     en: en-GB
     fr: fr-FR
     de: de-DE
     it: it-IT
+    nl: nl-NL
+    pl: pl-PL
+    ro: ro-RO
+    bg: bg-BG
+    sr: en-GB
 
 llm:
   # llama_server: llama.cpp server with a Qwen3 GGUF model.
@@ -68,7 +75,8 @@ speech:
     timeout_s: 60
   tts:
     # auto: macOS `say` on Darwin, eSpeak NG elsewhere. none disables speech output.
-    backend: auto
+    # Replies are text only; set auto to bring back the Listen button.
+    backend: none
     timeout_s: 30
     voices:
       say:
@@ -83,17 +91,46 @@ speech:
         fr: fr-fr
         de: de
         it: it
+        nl: nl
+        pl: pl
+        ro: ro
+        bg: bg
+        sr: sr
 
 catalog:
   path: data/catalog.sqlite
+  # Place photos (see data/photos/README.md). Served at /photos/<file>.
+  photos_dir: data/photos
   # Days after which a field checked on a given date is treated as stale.
   stale_after_days:
     price: 365
     hours: 180
     place: 730
 
+reply:
+  # Keep each reply readable in about one minute (~200 words/min). Longer replies,
+  # such as long route step lists, are cut and point to the Google Maps link.
+  max_words: 300
+
 server:
   host: 127.0.0.1
   port: 8000
   max_message_chars: 800
   max_audio_bytes: 8000000
+
+admin:
+  # Password-protected admin settings (e.g. show all answers). Set the password with
+  # scripts/set_admin_password.py; only a salted hash is stored in this file.
+  path: data/admin.json
+
+kiosk:
+  # After this many minutes without a tap or key press, the screen returns to the start page
+  # for the next guest (conversation, choices and language are cleared). 0 turns it off.
+  idle_reset_minutes: 5
+
+monitoring:
+  # Step-by-step logs, shown live in the admin panel (⚙ → Logs) and written to a rotating file.
+  buffer: 2000
+  file: data/logs/guide.log
+  # Guests' questions are not logged word for word unless you turn this on.
+  include_messages: false

@@ -1,0 +1,6 @@
+# Optional: the standalone desktop app (python desktop.py). Install with
+#   .venv/bin/pip install -r requirements-desktop.txt
+pywebview[qt]==6.2.1
+PyQt6==6.12.1
+PyQt6-WebEngine==6.140.1
+QtPy==2.4.3

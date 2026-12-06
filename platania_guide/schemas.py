@@ -6,11 +6,12 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Lang = Literal["el", "en", "fr", "de", "it"]
+Lang = Literal["el", "en", "de", "fr", "it", "nl", "pl", "ro", "bg", "sr"]
 Intent = Literal["recommend", "directions", "visit_details", "visit_cost", "outing", "greeting", "unrelated", "unclear"]
-CategoryField = Literal["beach", "attraction", "village", "trail", "restaurant", "cafe", "bar"]
+CategoryField = Literal["beach", "attraction", "village", "trail", "restaurant", "cafe", "bar", "medical", "atm",
+                       "island", "rental", "activity", "event", "airport"]
 CostItem = Literal["food", "drink", "admission", "parking", "beach_equipment", "transport"]
-ModeField = Literal["driving", "walking"]
+ModeField = Literal["driving", "walking", "public_transport"]
 
 
 class ExtractedRequest(BaseModel):
@@ -33,6 +34,9 @@ class ChatContext(BaseModel):
 
     last_place_id: str | None = Field(default=None, max_length=80)
     party_size: int | None = Field(default=None, ge=1, le=50)
+    # Answers to multiple-choice follow-ups ({"distance": ["walk"], "food": ["seafood"]}).
+    # Unknown groups or options are dropped by personalize.clean().
+    prefs: dict[str, list[str]] = Field(default_factory=dict, max_length=10)
 
 
 class ChatRequest(BaseModel):
@@ -51,7 +55,7 @@ class SourceRef(BaseModel):
 
 
 class RouteView(BaseModel):
-    mode: ModeField
+    mode: Literal["driving", "walking"]
     origin: str
     destination: str
     distance_km: float
@@ -77,6 +81,27 @@ class CostView(BaseModel):
     partial: bool
 
 
+class MapLink(BaseModel):
+    label: str
+    url: str
+
+
+class FollowUpOption(BaseModel):
+    id: str
+    label: str
+    selected: bool = False
+    send: str | None = None  # next-step chip: clicking sends this question instead of recording a choice
+
+
+class FollowUp(BaseModel):
+    """A multiple-choice question offered under an answer; the guest answers with a click."""
+
+    id: str
+    question: str
+    multi: bool
+    options: list[FollowUpOption]
+
+
 class ChatResponse(BaseModel):
     id: str = ""
     language: Lang
@@ -87,5 +112,7 @@ class ChatResponse(BaseModel):
     route: RouteView | None = None
     cost: CostView | None = None
     sources: list[SourceRef] = []
+    maps: list[MapLink] = []
     context: ChatContext = Field(default_factory=ChatContext)
     notes: list[str] = []
+    followups: list[FollowUp] = []

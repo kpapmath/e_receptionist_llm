@@ -8,3 +8,9 @@ data/*.sqlite
 data/valhalla/
 models/
 vendor/
+# Admin password hash and settings (scripts/set_admin_password.py)
+data/admin.json
+# Desktop app browser profile (remembered language)
+data/desktop-profile/
+# Monitoring logs
+data/logs/

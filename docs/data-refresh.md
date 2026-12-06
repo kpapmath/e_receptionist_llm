@@ -73,6 +73,41 @@ Price units: `per_person` and `per_item` are charged to each person. `per_vehicl
 
 If a menu is scanned, use OCR, then check every number and unit against the original. If sources conflict, prefer a dated municipal notice for access and closures, and the business's own current page for venue details. If a conflict can't be resolved, leave the field out; the guide will report it as unknown.
 
+## Google ratings (restaurants, cafés, bars)
+
+Recommendation lists for restaurants (including tavernas), cafés and bars are ordered by Google Maps rating, best first, with more reviews breaking ties. Places without a rating follow in distance order. "Nearest …" directions still use distance. Each rating is shown with its review count and the date it was read.
+
+```bash
+export GOOGLE_MAPS_API_KEY=...                # key with "Places API (New)" enabled
+python scripts/google_ratings.py              # dry run: prints each match with its address
+python scripts/google_ratings.py --write      # writes google_rating / google_reviews / google_checked_on
+python scripts/build_catalog.py data/seed/places.yaml --allow-unverified
+```
+
+Check every printed match. The search only accepts results within `--max-km` (default 3 km) of the recorded position, which is still the village centre for unconfirmed venues. Refresh ratings each season, and check that storing them complies with the Google Maps Platform terms for your deployment.
+
+## Photos
+
+Add `photos:` to a place and put the image in `data/photos/`. That folder's `README.md` has the format and the licence rules. Replies show the first photo whose file exists, with its credit and licence. Places without one show no picture.
+
+## Buses and boats (`connections:`)
+
+Bus, ferry and sea-taxi links between two catalog places go under `connections:` in the catalog YAML. The guide uses them for "by bus" or "by boat" questions, for island directions, and for "what buses are there?". It suggests at most one change, on the mainland.
+
+- **KTEL buses:** copy times from the official KTEL Magnesia timetable PDF ([ktelvolou.gr](https://www.ktelvolou.gr/el/routes/), call centre 24210 33254). Each `timetables` entry has `valid_from`/`valid_to` dates, `weekdays` (Monday = 0), `outbound` (departures from `from_id`) and `inbound` (departures back). The winter 2026–27 timetable runs to 2027-06-21. Add the summer timetable when KTEL publishes it, usually in late June; until then the guide says it has no timetable for those dates.
+- **Ferries and sea taxis:** without a fixed timetable, put frequency, season and booking in `summary_en`/`summary_el`, and typical crossing times in `duration_min`/`duration_max`.
+
+## Distances
+
+Lists and place details show the driving distance from the guest's starting point, from Valhalla, cached in memory. Islands show the distance across the sea. If Valhalla is unavailable, replies show the straight-line distance from Platania, labelled as such, and retry routing after 60 seconds. The 60 km area check always uses straight-line distance.
+
+## Rentals, activities, trails and events
+
+- **Rentals** (`category: rental`): set `rental_kinds` to one or more of car, scooter, motorbike, bicycle, ebike, boat. Replies list what each office rents.
+- **Activities** (`category: activity`): kayaking, diving, horse riding, adventure parks, guided tours.
+- **Trails** (`category: trail`): `lat`/`lon` is the trailhead, with `access_kind: trailhead`. Add `trail_km`, `trail_minutes`, `trail_ascent_m` and `trail_difficulty` (easy, moderate or hard) as the trail source publishes them. Walk each trail before marking it reviewed: storms damage paths.
+- **Events** (`events:`): `kind` is festival, sport or culture, `place_id` is where it happens (directions go there), and `start`/`end` give the dates. Church feasts fall on the same date every year (`annual: true`). Races repeat yearly on dates announced later: keep the last known date with `date_confirmed: false`, and the guide says the new date is not announced yet. For festivals known only roughly, `when_en`/`when_el` replaces the date ("Early August"). The festival list comes from the South Pelion municipality's summer announcement, usually published in June; refresh it each year.
+
 ## Publish, refresh, roll back
 
 ```bash

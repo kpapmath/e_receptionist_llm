@@ -53,18 +53,17 @@ Pin application dependencies and record the runtime versions for each platform. 
 
 ### Application boundaries
 
-```mermaid
-flowchart LR
-    Visitor[Camping Louisa guest] --> Browser[Local browser]
-    Browser --> API[FastAPI]
-    API --> Intent[Local model extracts request fields]
-    Intent --> Scope[Python validates intent and request]
-    Scope -->|Allowed| Tools[Catalog, routing, and cost handlers]
-    Scope -->|Unrelated or unclear| Reply[Localized response templates]
-    Tools --> Catalog[(SQLite catalog)]
-    Tools --> Routing[Local Valhalla]
-    Tools --> Reply
-    Reply --> Browser
+```text
+Camping Louisa guest → Local browser → FastAPI
+  → Local model extracts request fields
+  → Python validates intent and request
+      ├─ Allowed → Catalog, routing, and cost handlers
+      │    ├─ Read from the SQLite catalog
+      │    ├─ Request routes from local Valhalla
+      │    └─ Send results to localized response templates
+      └─ Unrelated or unclear → Localized response templates
+
+Localized response templates → Local browser
 ```
 
 - Keep request schemas, scope policy, catalog access, routing, cost calculations, ingestion, and the browser UI independently testable. Use typed Python interfaces for the catalog and routing engine so later deployments can change backends. Begin with `GET /health` and `POST /chat`. Validate request sizes, structured model output, and handler arguments. Give handlers explicit timeouts and return localized fallback messages when dependencies fail.

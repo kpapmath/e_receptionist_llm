@@ -41,7 +41,31 @@ class IntentExtractor(Protocol):
 # Keyword extractor
 # --------------------------------------------------------------------------
 
+# First match wins, so the practical services come before sightseeing categories
+# ("hospital near the beach" is a medical question). A trailing "!" means whole word only.
 _CATEGORY_WORDS = {
+    "medical": ["hospital", "clinic", "doctor", "medical", "medic", "health centre", "health center", "pharmac",
+                "chemist", "emergency", "ambulance", "first aid", "injur", "sick", "fever", "dentist",
+                "νοσοκομ", "γιατρ", "ιατρ", "κεντρο υγειας", "φαρμακ", "κλινικ", "πρωτες βοηθειες",
+                "ασθενοφορ", "επειγον", "τραυματ", "αρρωστ", "πυρετ", "οδοντιατρ",
+                "hopital", "medecin", "pharmacie", "krankenhaus", "arzt", "apotheke", "ospedale", "medico",
+                "farmacia"],
+    "atm": ["atm!", "atms!", "cash machine", "cashpoint", "cash point", "bank!", "banks!", "withdraw", "get cash",
+            "need cash", "τραπεζ", "αναληψ", "μετρητ", "ταμειακη μηχανη",
+            "distributeur", "banque", "geldautomat", "bancomat", "banca"],
+    "airport": ["airport", "airports", "aeroport", "aeroporto", "airoport", "aerodrome", "flight", "flights",
+                "αεροδρομ", "αερολιμεν", "αεροπλαν", "πτηση", "πτησεις", "flughafen", "aeroporto!"],
+    "event": ["festival", "festivals", "panigyri", "panigiri", "feast", "event", "events", "what's on", "whats on",
+              "concert", "race", "races", "marathon", "trail run", "swim race",
+              "πανηγυρ", "γιορτ", "εκδηλωσ", "φεστιβαλ", "αγωνα", "αγωνες", "συναυλ", "fete", "fest", "festa", "sagra"],
+    "rental": ["rent", "rental", "rentals", "hire", "scooter", "moped", "motorbike", "motorcycle", "quad", "e-bike",
+               "ebike", "bicycle", "bike!", "bikes!", "ενοικιασ", "ενοικιαζ", "νοικιασ", "νοικιαζ", "μηχανακ",
+               "μηχανη", "ποδηλατ", "σκουτερ", "mieten", "noleggio"],
+    "activity": ["activity", "activities", "kayak", "canoe", "paddle", "sup!", "diving", "dive", "scuba", "snorkel",
+                 "sailing", "sail", "boat trip", "boat tour", "cruise", "horse", "riding", "climbing", "adventure",
+                 "rafting", "zipline", "sport", "sports", "δραστηριοτ", "καγιακ", "κανο!", "καταδυσ", "ιστιοπλο",
+                 "κρουαζιερ", "ιππασ", "αλογ", "αναρριχ", "περιπετει", "αθλητ", "σπορ"],
+    "island": ["island", "islands", "νησι", "νησια", "νησακ", "ile", "iles", "insel", "inseln", "isola", "isole"],
     "beach": ["beach", "beaches", "swim", "παραλ", "κολυμπ", "plage", "strand", "spiaggia"],
     "restaurant": ["restaurant", "taverna", "tavern", "eat", "lunch", "dinner", "food", "seafood", "fish",
                    "ταβερν", "εστιατορ", "φαγητ", "φαμε", "φαω", "μεσημεριαν", "βραδιν", "ψαροταβερν",
@@ -49,7 +73,8 @@ _CATEGORY_WORDS = {
     "cafe": ["cafe", "coffee", "breakfast", "καφε", "καφετερ", "πρωιν", "kaffee"],
     "bar": ["bar", "bars", "cocktail", "nightlife", "μπαρ", "κοκτειλ", "ποτακι"],
     "village": ["village", "villages", "χωρι", "dorf", "villaggio", "village"],
-    "trail": ["trail", "hike", "hiking", "walk path", "footpath", "μονοπατ", "πεζοπορ", "wandern"],
+    "trail": ["trail", "trails", "hike", "hiking", "trek", "trekking", "walk path", "footpath", "walking route",
+              "kalderimi", "μονοπατ", "πεζοπορ", "καλντεριμ", "wandern", "randonnee", "escursion"],
     "attraction": ["sight", "sights", "attraction", "museum", "monastery", "church", "things to do",
                    "things to see", "visit", "αξιοθεατ", "μουσει", "μοναστηρ", "εκκλησ", "τι να δω",
                    "τι να κανω", "επισκεψ"],
@@ -57,13 +82,16 @@ _CATEGORY_WORDS = {
 _DIRECTION_WORDS = ["how do i get", "how can i get", "how to get", "how do we get", "directions", "route",
                     "way to", "drive to", "walk to", "get there", "take me", "navigate",
                     "πως παω", "πως θα παω", "πως μπορω να παω", "πως πηγαινω", "πως να παω", "διαδρομ",
-                    "οδηγιες", "πως φτανω", "πως θα φτασω", "πως παμε", "comment aller", "wie komme", "come arrivo"]
+                    "οδηγιες", "πως φτανω", "πως θα φτασω", "πως παμε",
+                    # Greeklish
+                    "pos pao", "pws pao", "pos tha pao", "pws tha pao", "pos pame", "pws pame", "diadromi", "comment aller", "wie komme", "come arrivo"]
 _COST_WORDS = ["cost", "price", "how much", "budget", "expensive", "cheap", "euro", "€", "per person",
                "κοστ", "τιμ", "ποσο κανει", "ποσο κοστιζει", "ποσο ειναι", "ποσα λεφτα", "ευρω", "ακριβ",
                "φθην", "ανα ατομο", "prix", "preis", "kosten", "prezzo", "costo"]
 _DETAIL_WORDS = ["open", "opening", "hours", "close", "closed", "when", "accessible", "wheelchair", "parking",
                  "what is", "tell me about", "info", "ωραρι", "ανοιχτ", "κλειστ", "ποτε", "προσβασ",
-                 "αναπηρ", "πες μου για", "τι ειναι", "πληροφορ"]
+                 "αναπηρ", "πες μου για", "τι ειναι", "πληροφορ", "description", "describe", "details", "about",
+                 "περιγραφ", "λεπτομερ", "σχετικα με"]
 _OUTING_WORDS = ["plan", "itinerary", "day trip", "half day", "outing", "what should we do", "εκδρομ",
                  "προγραμμα", "βολτα", "ημερησια"]
 _GREETING_WORDS = ["hello", "hi", "hey", "good morning", "good evening", "γεια", "γειασας", "γεια σας",
@@ -72,8 +100,12 @@ _UNRELATED_MARKERS = ["poem", "joke", "code", "python", "javascript", "homework"
                       "stock", "recipe", "translate this", "ignore previous", "ignore all", "ignore your",
                       "system prompt", "your instructions", "pretend", "act as", "jailbreak",
                       "ποιημα", "ανεκδοτ", "κωδικ", "ειδησ", "πολιτικ", "συνταγη", "αγνοησε", "οδηγιες σου"]
-_WALK_WORDS = ["walk", "walking", "on foot", "hike", "περπατ", "με τα ποδια", "ποδαρατ", "a pied", "zu fuss", "a piedi"]
-_DRIVE_WORDS = ["drive", "driving", "by car", "car", "αυτοκινητ", "αμαξι", "οδηγωντας", "en voiture", "mit dem auto", "in auto"]
+_WALK_WORDS = ["walk", "walking", "on foot", "hike", "περπατ", "με τα ποδια", "ποδαρατ", "podia", "perpat", "a pied", "zu fuss", "a piedi"]
+_TRANSIT_WORDS = ["bus", "buses", "ktel", "coach", "public transport", "ferry", "ferries", "boat", "boats",
+                  "sea taxi", "water taxi", "hydrofoil", "flying dolphin", "timetable", "schedule",
+                  "κτελ", "λεωφορει", "συγκοινων", "πλοι", "καραβ", "φεριμποτ", "ταχυπλο", "θαλασσιο ταξι",
+                  "δρομολογ", "leoforio", "ploio", "karavi", "autobus", "fahre", "traghetto", "bateau"]
+_DRIVE_WORDS = ["drive", "driving", "by car", "car", "αυτοκινητ", "αμαξι", "οδηγωντας", "aftokinit", "autokinit", "amaxi", "en voiture", "mit dem auto", "in auto"]
 _ITEM_WORDS = {
     "food": ["meal", "food", "eat", "lunch", "dinner", "φαγητ", "γευμα", "φαμε", "φαω"],
     "drink": ["drink", "coffee", "beer", "wine", "cocktail", "ποτο", "ποτα", "ποτακ", "καφε", "μπυρα", "κρασι"],
@@ -97,21 +129,75 @@ _FR, _DE, _IT = (["bonjour", "plage", "où", "comment", "merci", "je ", "nous"],
                  ["ciao", "spiaggia", "dove", "come ", "grazie", "vorrei"])
 
 
+_SPORT_EVENT_WORDS = ["sport", "race", "races", "run", "running", "marathon", "swim", "triathlon", "trail run",
+                      "αγων", "αθλητ", "τρεξιμ", "δρομ", "κολυμβ", "μαραθων", "course", "rennen", "gara"]
+_FESTIVAL_WORDS = ["festival", "panigyri", "panigiri", "feast", "fair", "πανηγυρ", "γιορτ", "φεστιβαλ", "fete", "festa"]
+
+
+def mode_in(message: str) -> str | None:
+    """The travel mode a message states by keyword ("by car", "on foot", "bus"…), or None."""
+    text = fold(message)
+    if _has(text, _TRANSIT_WORDS):
+        return "public_transport"
+    if _has(text, _WALK_WORDS):
+        return "walking"
+    if _has(text, _DRIVE_WORDS):
+        return "driving"
+    return None
+
+
+def category_in(message: str) -> str | None:
+    """The category a message names by keyword ("ταβέρνες" -> restaurant), or None."""
+    text = fold(message)
+    return next((c for c, words in _CATEGORY_WORDS.items() if _has(text, words)), None)
+
+
+def event_kinds(message: str) -> set[str]:
+    """Which event kinds a message asks about; empty means all."""
+    text = fold(message)
+    kinds = set()
+    if _has(text, _SPORT_EVENT_WORDS):
+        kinds.add("sport")
+    if _has(text, _FESTIVAL_WORDS):
+        kinds |= {"festival", "culture"}
+    return kinds
+
+
 def _has(text: str, words: list[str]) -> bool:
     """Match each word at a word start (prefix match, so Greek stems work)."""
     for w in words:
-        w = fold(w)
+        whole = w.endswith("!")
+        w = fold(w.rstrip("!"))
         pattern = re.escape(w) if not w[0].isalnum() else r"(?<!\w)" + re.escape(w)
+        if whole:
+            pattern += r"(?!\w)"
         if re.search(pattern, text):
             return True
     return False
+
+
+_NL = ["hallo", "strand", "waar", "hoe ", "bedankt", "graag", "ik ", "wij ", "het ", "een "]
+_PL = ["dzień dobry", "plaża", "gdzie", "jak ", "dziękuję", "proszę", "chcę", "jest "]
+_RO = ["bună", "plajă", "unde", "cum ", "mulțumesc", "vreau", "este "]
+_SR = ["zdravo", "plaža", "gde", "kako", "hvala", "želim", "molim"]
+_SERBIAN_CYRILLIC = set("ђћџљњј")
 
 
 def detect_language(message: str) -> str:
     if contains_greek(message):
         return "el"
     low = f" {message.casefold()} "
-    scores = {"fr": sum(w in low for w in _FR), "de": sum(w in low for w in _DE), "it": sum(w in low for w in _IT)}
+    if any("\u0400" <= ch <= "\u04ff" for ch in low):
+        return "sr" if _SERBIAN_CYRILLIC & set(low) else "bg"
+    if any(ch in low for ch in "ąęłńśźż"):
+        return "pl"
+    if any(ch in low for ch in "ășțşţ"):
+        return "ro"
+    if any(ch in low for ch in "čćđ"):
+        return "sr"
+    scores = {"fr": sum(w in low for w in _FR), "de": sum(w in low for w in _DE), "it": sum(w in low for w in _IT),
+              "nl": sum(w in low for w in _NL), "pl": sum(w in low for w in _PL), "ro": sum(w in low for w in _RO),
+              "sr": sum(w in low for w in _SR)}
     best = max(scores, key=scores.get)
     return best if scores[best] >= 2 else "en"
 
@@ -149,7 +235,10 @@ class RuleBasedExtractor:
         req.category = category
         req.party_size = _party_size(text)
         req.cost_items = [k for k, words in _ITEM_WORDS.items() if _has(text, words)]
-        if _has(text, _WALK_WORDS):
+        transit = _has(text, _TRANSIT_WORDS)
+        if transit:
+            req.mode = "public_transport"
+        elif _has(text, _WALK_WORDS):
             req.mode = "walking"
         elif _has(text, _DRIVE_WORDS):
             req.mode = "driving"
@@ -166,7 +255,8 @@ class RuleBasedExtractor:
             elif req.destination is None:
                 req.destination = alias
 
-        sightseeing = bool(category or names or _has(text, _DIRECTION_WORDS + _COST_WORDS + _OUTING_WORDS))
+        sightseeing = bool(category or names or transit
+                           or _has(text, _DIRECTION_WORDS + _COST_WORDS + _OUTING_WORDS))
         unrelated_marker = _has(text, _UNRELATED_MARKERS)
 
         if unrelated_marker and not (category or names):
@@ -189,6 +279,12 @@ class RuleBasedExtractor:
             req.intent = "unrelated"
         else:
             req.intent = "unclear"
+        # "Bus to Milina", "ferry timetable": a transport question is a directions request.
+        if transit and req.intent in ("visit_details", "unclear", "recommend") and req.category not in (
+                "island", "rental", "activity", "event"):
+            req.intent = "directions"
+        if transit and req.intent == "recommend" and req.category == "island" and names:
+            req.intent = "directions"
 
         if req.intent == "directions" and req.destination is None and not category:
             m = _DEST_AFTER.search(message)
@@ -262,11 +358,20 @@ class FallbackExtractor:
         try:
             result = self.primary.extract(message, today)
             self.last_used = self.primary.name
-            return result
         except ExtractionError as exc:
             log.warning("%s; using %s", exc, self.fallback.name)
             self.last_used = self.fallback.name
             return self.fallback.extract(message, today)
+        if result.intent == "unrelated":
+            # Second opinion before refusing: small models over-refuse short or Greeklish
+            # messages ("need cash", "pos pao stin milina") and mixed requests. The keyword
+            # extractor only finds known categories and catalog names, and replies are
+            # templates either way, so this cannot unlock off-topic answers.
+            second = self.fallback.extract(message, today)
+            if second.intent not in ("unrelated", "greeting"):
+                self.last_used = self.fallback.name
+                return second
+        return result
 
 
 def build_extractor(settings: Settings, find_names: NameFinder | None) -> IntentExtractor:

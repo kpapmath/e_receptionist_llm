@@ -1,6 +1,7 @@
 # DEVELOPMENT SEED — NOT A REVIEWED CATALOG.
 #
-# Coordinates are approximate village/beach centres for wiring up the app and
+# Village coordinates for Promyri, Lafkos and Milina come from the OSM place nodes
+# (checked 2026-12-06); other coordinates are approximate village/beach centres for wiring up the app and
 # must be confirmed against the OSM import. No opening hours or prices are
 # included: they must come from municipal or business sources through the
 # research workflow in docs/data-refresh.md. Every place is `unverified`,
@@ -17,15 +18,165 @@ sources:
     kind: map
     checked_on: 2026-12-06
 
+  - id: ktel-pelion-winter-2026
+    url: "https://theroute.gr/wp-content/uploads/2026/09/ΧΕΙΜΕΡΙΝΑ-ΔΡΟΜΟΛΟΓΙΑ-ΤΕΛΕΥΤΑΙΑ-2026-2027-ΠΗΛΙΟΥ.pdf"
+    title: KTEL Magnesia winter timetable, Pelion lines (11/9/2026–21/6/2027)
+    kind: business
+    checked_on: 2026-12-06
+    published_on: 2026-09-09
+  - id: visit-platanias-info
+    url: https://visitplataniaspelion.gr/information/
+    title: Visit Platanias Pelion – getting here (sea taxis, Volos ferries)
+    kind: other
+    checked_on: 2026-12-06
+  - id: ferryhopper-volos
+    url: https://www.ferryhopper.com/en/ferries/greece/volos
+    title: Ferryhopper – ferries from Volos (operators, crossing times)
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: osm-extract-2026-12
+    url: https://download.geofabrik.de/europe/greece.html
+    title: OpenStreetMap Greece extract, 2026-12-06 (village positions, businesses)
+    kind: map
+    checked_on: 2026-12-06
+  - id: dnpiliou-festivals-2026
+    url: https://www.onlarissa.gr/2026/06/06/ta-kalokairina-panigyria-sto-notio-pilio-polos-elxis-episkepton/
+    title: Summer festivals of South Pelion 2026 (from taxydromos.gr / South Pelion municipality)
+    kind: municipality
+    checked_on: 2026-12-06
+    published_on: 2026-06-06
+  - id: irun-calendar-2026
+    url: https://irunmag.gr/race-calendar-2026/
+    title: iRun race calendar 2026 (Go Milina – Alatas swim)
+    kind: other
+    checked_on: 2026-12-06
+  - id: ultra-pelion-trail
+    url: https://upt.gr/
+    title: Ultra Pelion Trail (organiser)
+    kind: business
+    checked_on: 2026-12-06
+  - id: agriolefkes-2026
+    url: https://www.kalimera-ellada.gr/pilio-agriolfekes-oreinos-agones-dromou-22-noemvriou-2026/
+    title: Agriolefkes mountain race, 22 November 2026
+    kind: other
+    checked_on: 2026-12-06
+  - id: milina-holidays
+    url: https://www.milina-holidays.com/car-hire.php
+    title: Milina Holidays – car, scooter and bike hire
+    kind: business
+    checked_on: 2026-12-06
+  - id: cycle-plus-hike
+    url: https://www.cycleplushike.gr/
+    title: Cycle+hike Hellas – e-bike rental and tours
+    kind: business
+    checked_on: 2026-12-06
+  - id: bike-or-hike
+    url: https://www.bikeorhike.gr/guided-cycle-tours-pilio.php
+    title: Bike or Hike Pelion – mountain bike rental and tours
+    kind: business
+    checked_on: 2026-12-06
+  - id: ecotourism-kayak
+    url: https://ecotourism-greece.com/tour/sea-kayaking-south-pelion/
+    title: Sea kayaking South Pelion (Ecotourism Greece)
+    kind: business
+    checked_on: 2026-12-06
+  - id: aquacore-divers
+    url: https://www.aquacoredivers.com/
+    title: Aquacore Divers, Agia Kyriaki (Trikeri)
+    kind: business
+    checked_on: 2026-12-06
+  - id: pelion-extreme
+    url: https://pelionextreme.gr/
+    title: Pelion Extreme
+    kind: business
+    checked_on: 2026-12-06
+  - id: greentraveller-pelion
+    url: https://www.greentraveller.co.uk/post/local-activities-in-pelion-greece
+    title: Local activities in Pelion (Green Traveller)
+    kind: other
+    checked_on: 2026-12-06
+  - id: pelionroutes
+    url: https://pelionroutes.com/en/routes/promyri-platanias/
+    title: Pelion Routes – Promyri–Platanias, Milina–Platanias
+    kind: other
+    checked_on: 2026-12-06
+  - id: outdooractive-south-pelion
+    url: https://www.outdooractive.com/en/hikes/%CE%BD%CE%BF%CF%84%CE%AF%CE%BF%CF%85-%CF%80%CE%B7%CE%BB%CE%AF/hikes-in-south-pelion/290991621/
+    title: Outdooractive – hikes in South Pelion
+    kind: other
+    checked_on: 2026-12-06
+  - id: pilionwalks-13
+    url: https://www.pilionwalks.com/english/walks/13.%20platania.eng.pdf
+    title: Pilion Walks no. 13 – Platania circular walk
+    kind: other
+    checked_on: 2026-12-06
+  - id: walking-pelion
+    url: http://walking-pelion.blogspot.com/2022/11/platanias-lafkos-circular.html
+    title: Walking in Pelion – Platanias–Lafkos circular and Milina–Lafkos
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: fotk
+    url: https://friendsofthekalderimi.org/
+    title: Friends of the Kalderimi of South Pelion – walking advice and path care
+    kind: other
+    checked_on: 2026-12-06
+  - id: fotk-lafkos-poster
+    url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    title: Friends of the Kalderimi – Lafkos walks board (2018), distances and times from Lafkos
+    kind: other
+    checked_on: 2026-12-06
+    published_on: 2018-12-12
+  - id: fotk-platania-poster
+    url: "https://friendsofthekalderimi.org/onewebmedia/FOK%20Platania%20board%20140x120.jpg.pdf"
+    title: Friends of the Kalderimi – Platania walks board (the revolutionary path, Platania–Promyri)
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: ktel-airport-2026
+    url: "https://ktelvolou.gr/el/news/Routes-from-Volos-to-Anchialos-Airport.156/&tid=156"
+    title: KTEL Magnesia – buses to and from Nea Anchialos airport (2026)
+    kind: business
+    checked_on: 2026-12-06
+  - id: greekairports-vol
+    url: https://www.greekairports.gr/airports/vol
+    title: Nea Anchialos National Airport (VOL) – distances, transport and taxis
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: athens-airport-bus
+    url: https://athens-international-airport.com/bus/
+    title: Athens Airport bus lines (X93 to the intercity bus terminal)
+    kind: other
+    checked_on: 2026-12-06
+  - id: wiki-kifissos
+    url: https://en.wikipedia.org/wiki/Athens_Kifissos_Bus_Terminal
+    title: Athens intercity bus terminals (Kifissos, Liosion; move to Eleonas)
+    kind: other
+    checked_on: 2026-12-06
+  - id: skg-01x
+    url: https://thessalonikilocal.com/how-to-use-the-skg-makedonia-thessaloniki-airport-bus/
+    title: Thessaloniki airport bus 01X to KTEL Macedonia
+    kind: other
+    checked_on: 2026-12-06
+  - id: wiki-volos-rail
+    url: https://en.wikipedia.org/wiki/Volos_railway_station
+    title: Volos railway station (trains to Larissa, Athens, Thessaloniki)
+    kind: other
+    checked_on: 2026-12-06
+
 places:
   - id: camping-louisa
     category: campsite
     name_el: Κάμπινγκ Λουίζα
     name_en: Camping Louisa
-    aliases: [Louisa, Λουίζα, campsite, camping, the campsite, το κάμπινγκ, κάμπινγκ]
-    lat: 39.14102
-    lon: 23.27441
-    review_status: unverified
+    aliases: [Louisa, Λουίζα, campsite, camping, the campsite, το κάμπινγκ, κάμπινγκ, Camping Louisa Platania]
+    description_en: "Campsite by Platania beach, the starting point for directions."
+    description_el: "Κάμπινγκ δίπλα στην παραλία της Πλατανιάς, αφετηρία για τις οδηγίες."
+    lat: 39.144231
+    lon: 23.275757
+    review_status: reviewed
     checked_on: 2026-12-06
 
   - id: platania-beach
@@ -33,8 +184,11 @@ places:
     name_el: Παραλία Πλατανιά
     name_en: Platania Beach
     aliases: [Platania beach, Plataniá beach, Πλατανιάς παραλία]
+    description_en: "The village beach, with tavernas along the waterfront."
+    description_el: "Η παραλία του χωριού, με ταβέρνες στο παραλιακό μέτωπο."
     lat: 39.1408
     lon: 23.2760
+    food_nearby: [canteen]  # local knowledge: a canteen on the beach
     access_kind: centre
     review_status: unverified
     checked_on: 2026-12-06
@@ -45,6 +199,8 @@ places:
     name_el: Πλατανιάς
     name_en: Platania
     aliases: [Platanias, Πλατανιά]
+    description_en: "Seaside fishing village and small harbour of South Pelion."
+    description_el: "Παραθαλάσσιο ψαροχώρι με μικρό λιμάνι στο Νότιο Πήλιο."
     lat: 39.14102
     lon: 23.27441
     access_kind: centre
@@ -57,8 +213,10 @@ places:
     name_el: Προμύρι
     name_en: Promyri
     aliases: [Promiri]
-    lat: 39.1681
-    lon: 23.2497
+    description_en: "Traditional hill village above Platania, known for meat tavernas."
+    description_el: "Παραδοσιακό ορεινό χωριό πάνω από την Πλατανιά, γνωστό για τις ταβέρνες με κρέας."
+    lat: 39.19031
+    lon: 23.28643
     access_kind: centre
     review_status: unverified
     checked_on: 2026-12-06
@@ -69,8 +227,10 @@ places:
     name_el: Λαύκος
     name_en: Lafkos
     aliases: [Lavkos, Λαύκο]
-    lat: 39.1606
-    lon: 23.2393
+    description_en: "Hill village whose square is lined with tavernas and cafés."
+    description_el: "Ορεινό χωριό με πλατεία γεμάτη ταβέρνες και καφέ."
+    lat: 39.17795
+    lon: 23.24665
     access_kind: centre
     review_status: unverified
     checked_on: 2026-12-06
@@ -78,11 +238,14 @@ places:
 
   - id: milina
     category: village
+    photos: [{"file": "milina.jpg", "credit": "Prince Roy", "license": "CC BY 2.0", "source_url": "https://www.flickr.com/photos/17352537@N00/7289121106", "checked_on": "2026-12-06"}]
     name_el: Μηλίνα
     name_en: Milina
     aliases: [Milína]
-    lat: 39.1653
-    lon: 23.2183
+    description_en: "Seaside village with a waterfront of tavernas and cafés."
+    description_el: "Παραθαλάσσιο χωριό με παραλιακό μέτωπο από ταβέρνες και καφέ."
+    lat: 39.17126
+    lon: 23.22044
     access_kind: centre
     review_status: unverified
     checked_on: 2026-12-06
@@ -90,9 +253,12 @@ places:
 
   - id: argalasti
     category: village
+    photos: [{"file": "argalasti.jpg", "credit": "Prince Roy", "license": "CC BY 2.0", "source_url": "https://www.flickr.com/photos/17352537@N00/7289129686", "checked_on": "2026-12-06"}]
     name_el: Αργαλαστή
     name_en: Argalasti
     aliases: [Argalastí]
+    description_en: "Main village of South Pelion, with shops, ATMs and a health centre."
+    description_el: "Κεντρικό χωριό του Νότιου Πηλίου, με καταστήματα, ATM και κέντρο υγείας."
     lat: 39.2262
     lon: 23.2183
     access_kind: centre
@@ -105,6 +271,8 @@ places:
     name_el: Τρίκερι
     name_en: Trikeri
     aliases: [Trikeri village, Τρικέρι]
+    description_en: "Hilltop village at the tip of the peninsula, with views over the Pagasetic Gulf."
+    description_el: "Χωριό στην άκρη της χερσονήσου, με θέα στον Παγασητικό."
     lat: 39.1006
     lon: 23.0769
     access_kind: centre
@@ -117,19 +285,24 @@ places:
     name_el: Παραλία Μούρτιας
     name_en: Mourtias Beach
     aliases: [Mourtias, Μούρτιας, Mourtia]
-    lat: 39.1440
-    lon: 23.2990
+    description_en: "Small cove on the Aegean side with a couple of tavernas and a view of Skiathos."
+    description_el: "Μικρός όρμος με δύο ταβέρνες και θέα στη Σκιάθο."
+    lat: 39.20988
+    lon: 23.33335
     review_status: unverified
     checked_on: 2026-12-06
     source_id: osm
 
   - id: potistika-beach
     category: beach
+    photos: [{"file": "potistika-beach.jpg", "credit": "Prince Roy", "license": "CC BY 2.0", "source_url": "https://www.flickr.com/photos/17352537@N00/7289130150", "checked_on": "2026-12-06"}]
     name_el: Παραλία Ποτιστικά
     name_en: Potistika Beach
     aliases: [Potistika, Ποτιστικά]
-    lat: 39.2060
-    lon: 23.3000
+    description_en: "Long sandy beach on the Aegean side."
+    description_el: "Μεγάλη αμμουδιά στην πλευρά του Αιγαίου."
+    lat: 39.2648
+    lon: 23.2921
     review_status: unverified
     checked_on: 2026-12-06
     source_id: osm
@@ -139,6 +312,8 @@ places:
     name_el: Τσαγκαράδα
     name_en: Tsagarada
     aliases: [Tsagkarada, Tsangarada]
+    description_en: "Mountain village of East Pelion among chestnut and plane trees."
+    description_el: "Ορεινό χωριό του Ανατολικού Πηλίου ανάμεσα σε καστανιές και πλατάνια."
     lat: 39.3920
     lon: 23.1810
     access_kind: centre
@@ -151,6 +326,8 @@ places:
     name_el: Μακρινίτσα
     name_en: Makrinitsa
     aliases: [Makrynitsa]
+    description_en: "Traditional village above Volos, called the balcony of Pelion."
+    description_el: "Παραδοσιακό χωριό πάνω από τον Βόλο, το «μπαλκόνι του Πηλίου»."
     lat: 39.4000
     lon: 22.9850
     access_kind: centre
@@ -160,11 +337,1873 @@ places:
 
   - id: volos
     category: village
+    photos: [{"file": "volos.jpg", "credit": "Tsints", "license": "CC BY-SA 3.0", "source_url": "https://commons.wikimedia.org/w/index.php?curid=87480158", "checked_on": "2026-12-06"}]
     name_el: Βόλος
     name_en: Volos
     aliases: [Volos city, Βόλο]
+    description_en: "Port city at the foot of Pelion, known for its seafront tsipouro bars."
+    description_el: "Πόλη-λιμάνι στους πρόποδες του Πηλίου, γνωστή για τα τσιπουράδικα."
     lat: 39.3620
     lon: 22.9420
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  # --- Islands (Northern Sporades) -----------------------------------------
+  # No road route: directions show getting_there_* instead. Position is the main
+  # port town. Journey times are typical ranges, not a timetable; confirm the
+  # season's ferries (Volos port authority, operators) and whether Platania boat
+  # taxis run before marking these reviewed.
+
+  - id: skiathos
+    category: island
+    photos: [{"file": "skiathos.jpg", "credit": "Son of Groucho", "license": "CC BY 2.0", "source_url": "https://www.flickr.com/photos/23401669@N00/4884667678", "checked_on": "2026-12-06"}]
+    name_el: "Σκιάθος"
+    name_en: "Skiathos"
+    aliases: ["Skiathos island", "Skiathos town", "Σκιάθο", "νησί Σκιάθος"]
+    description_en: "The closest Sporades island, across the channel from the tip of Pelion. Known for more than 60 beaches, including Koukounaries and Lalaria, the lively harbour town with the Bourtzi peninsula, and the house of writer Alexandros Papadiamantis."
+    description_el: "Το πιο κοντινό νησί των Σποράδων, απέναντι από την άκρη του Πηλίου. Γνωστό για τις πάνω από 60 παραλίες του, όπως οι Κουκουναριές και τα Λαλάρια, τη ζωντανή χώρα με το Μπούρτζι και το σπίτι του Αλέξανδρου Παπαδιαμάντη."
+    getting_there_en: "No scheduled ferry from Platania: in summer, private sea taxis leave the Platania jetty on request (shortest crossing from Katigiorgis). Regular ferries and fast boats run from Volos port (about 1¼–2¾ hours); KTEL buses link Platania and Volos. Check current timetables before planning."
+    getting_there_el: "Δεν υπάρχει τακτικό πλοίο από την Πλατανιά: το καλοκαίρι ιδιωτικά θαλάσσια ταξί φεύγουν από τον μόλο κατόπιν συνεννόησης (η πιο σύντομη διαδρομή είναι από τον Κατηγιώργη). Τακτικά πλοία και ταχύπλοα από το λιμάνι του Βόλου (περίπου 1¼–2¾ ώρες)· λεωφορεία ΚΤΕΛ συνδέουν Πλατανιά και Βόλο. Ελέγξτε τα τρέχοντα δρομολόγια."
+    lat: 39.1625
+    lon: 23.4906
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: skopelos
+    category: island
+    photos: [{"file": "skopelos.jpg", "credit": "Titanas", "license": "CC BY-SA 2.0", "source_url": "https://www.flickr.com/photos/96437548@N00/1206917311", "checked_on": "2026-12-06"}]
+    name_el: "Σκόπελος"
+    name_en: "Skopelos"
+    aliases: ["Skopelos island", "Skopelos town", "Σκόπελο", "νησί Σκόπελος"]
+    description_en: "Green, pine-covered island with an amphitheatrical white town (Chora), the village of Glossa and many monasteries. The chapel of Agios Ioannis sto Kastri on its rock became famous from the film Mamma Mia!"
+    description_el: "Καταπράσινο νησί με πευκοδάση, αμφιθεατρική λευκή Χώρα, το χωριό Γλώσσα και πολλά μοναστήρια. Το εκκλησάκι του Αγίου Ιωάννη στο Κάστρι, πάνω στον βράχο, έγινε διάσημο από την ταινία Mamma Mia!"
+    getting_there_en: "Ferries and fast boats from Volos port, usually calling at Skiathos first (about 2⅓–4 hours to Skopelos town; some boats stop at Glossa/Loutraki). KTEL buses link Platania and Volos. Check current timetables before planning."
+    getting_there_el: "Πλοία και ταχύπλοα από το λιμάνι του Βόλου, συνήθως μέσω Σκιάθου (περίπου 2⅓–4 ώρες ως τη Χώρα· κάποια δρομολόγια πιάνουν Γλώσσα/Λουτράκι). Λεωφορεία ΚΤΕΛ συνδέουν Πλατανιά και Βόλο. Ελέγξτε τα τρέχοντα δρομολόγια."
+    lat: 39.1222
+    lon: 23.7267
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: alonissos
+    category: island
+    photos: [{"file": "alonissos.jpg", "credit": "Handrian", "license": "CC BY-SA 3.0", "source_url": "https://commons.wikimedia.org/w/index.php?curid=2356947", "checked_on": "2026-12-06"}]
+    name_el: "Αλόννησος"
+    name_en: "Alonissos"
+    aliases: ["Alonysos", "Alonisos", "Alonnisos", "Alonnisos island", "Alonissos island", "Patitiri", "Πατητήρι", "Αλόννησο", "Αλονησος", "νησί Αλόννησος"]
+    description_en: "Quiet island at the heart of the National Marine Park of Alonissos and the Northern Sporades, home of the Mediterranean monk seal. Boats leave the port of Patitiri for the park's islets, and the restored Old Village (Chora) sits on the hill above."
+    description_el: "Ήσυχο νησί στην καρδιά του Εθνικού Θαλάσσιου Πάρκου Αλοννήσου – Βορείων Σποράδων, όπου ζει η μεσογειακή φώκια. Από το λιμάνι, το Πατητήρι, φεύγουν σκάφη για τις νησίδες του πάρκου, και πάνω στον λόφο βρίσκεται το αναστηλωμένο Παλιό Χωριό (Χώρα)."
+    getting_there_en: "Ferries and fast boats from Volos port via Skiathos and Skopelos (about 3–4¾ hours to Patitiri). Too far for a comfortable day trip from Platania: plan at least one night. Check current timetables before planning."
+    getting_there_el: "Πλοία και ταχύπλοα από το λιμάνι του Βόλου μέσω Σκιάθου και Σκοπέλου (περίπου 3–4¾ ώρες ως το Πατητήρι). Είναι μακριά για άνετη ημερήσια εκδρομή από την Πλατανιά· υπολογίστε τουλάχιστον μία διανυκτέρευση. Ελέγξτε τα τρέχοντα δρομολόγια."
+    lat: 39.145
+    lon: 23.865
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  # --- Beaches of Pelion and Volos (OpenStreetMap natural=beach, named; extract 2026-12-06) ---
+  # Access from the distance to the nearest drivable road in OSM: over 400 m = on foot or by
+  # boat only; 150–400 m = short walk. Facilities (tavernas, sunbeds) are not recorded yet.
+
+  - id: beach-agioi-saranta
+    category: beach
+    name_el: "Παραλία Άγιοι Σαράντα"
+    name_en: "Agioi Saranta Beach"
+    aliases: ["Άγιοι Σαράντα", "Agioi Saranta"]
+    description_en: "Beach near Agioi Saranta. Reachable by road."
+    description_el: "Παραλία κοντά σε: Άγιοι Σαράντα. Φτάνει δρόμος."
+    lat: 39.44157
+    lon: 23.13682
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-tzasteni
+    category: beach
+    name_el: "Παραλία Τζάστενη"
+    name_en: "Tzasteni Beach"
+    aliases: ["Tzasteni", "Τζάστενη", "Tzasteni beach"]
+    description_en: "Beach near Marathias. Reachable by road."
+    description_el: "Παραλία κοντά σε: Μαραθιάς. Φτάνει δρόμος."
+    lat: 39.12655
+    lon: 23.16284
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-izgoud
+    category: beach
+    name_el: "Παραλία Izgoud"
+    name_en: "Izgoud Beach"
+    aliases: ["Izgoud"]
+    description_en: "Beach near Pythos. No road reaches it: get there on foot along a path or by boat."
+    description_el: "Παραλία κοντά σε: Πύθος. Δεν φτάνει δρόμος: πηγαίνετε με τα πόδια από μονοπάτι ή με σκάφος."
+    lat: 39.1425
+    lon: 23.09292
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-lithos
+    category: beach
+    name_el: "Παραλία Λίθος"
+    name_en: "Lithos Beach"
+    aliases: ["Λίθος", "Lithos"]
+    description_en: "Rocky beach near Lampinou. A short walk from the nearest road or track."
+    description_el: "Βραχώδης παραλία κοντά σε: Λαμπινού. Λίγα λεπτά με τα πόδια από τον πλησιέστερο δρόμο ή χωματόδρομο."
+    lat: 39.35666
+    lon: 23.22024
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-anavros
+    category: beach
+    name_el: "Παραλία Άναυρος"
+    name_en: "Anavros Beach"
+    aliases: ["Άναυρος", "Anavros"]
+    description_en: "Sandy beach near Iolkos. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Ιωλκός. Φτάνει δρόμος."
+    lat: 39.35012
+    lon: 22.96294
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-gourna
+    category: beach
+    name_el: "Παραλία Γούρνα"
+    name_en: "Gourna Beach"
+    aliases: ["Γούρνα", "Gourna"]
+    description_en: "Sandy beach near Lefokastro. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Λεφόκαστρο. Φτάνει δρόμος."
+    lat: 39.24652
+    lon: 23.1824
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-abovos
+    category: beach
+    name_el: "Παραλία Αμποβός"
+    name_en: "Abovós Beach"
+    aliases: ["Αμποβός", "Abovós"]
+    description_en: "Sandy beach near Profitis Ilias. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Προφήτης Ηλίας. Φτάνει δρόμος."
+    lat: 39.26709
+    lon: 23.16653
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-lefokastro
+    category: beach
+    name_el: "Παραλία Λεφόκαστρο"
+    name_en: "Lefokastro Beach"
+    aliases: ["Λεφόκαστρο", "Lefokastro"]
+    description_en: "Sandy beach near Lefokastro. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Λεφόκαστρο. Φτάνει δρόμος."
+    lat: 39.24938
+    lon: 23.18168
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-agia-thymia
+    category: beach
+    name_el: "Παραλία Αγιά Θυμιά"
+    name_en: "Agia Thymia Beach"
+    aliases: ["Αγιά Θυμιά", "Agia Thymia"]
+    description_en: "Sandy beach near Lefokastro. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Λεφόκαστρο. Φτάνει δρόμος."
+    lat: 39.25647
+    lon: 23.17578
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-razi
+    category: beach
+    name_el: "Παραλία Ραζή"
+    name_en: "Razi Beach"
+    aliases: ["Ραζή", "Razi"]
+    description_en: "Pebble beach near Profitis Ilias. Reachable by road."
+    description_el: "Βοτσαλωτή παραλία κοντά σε: Προφήτης Ηλίας. Φτάνει δρόμος."
+    lat: 39.26003
+    lon: 23.17335
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-paltsi
+    category: beach
+    name_el: "Παραλία Πάλτση"
+    name_en: "Paltsi Beach"
+    aliases: ["Πάλτση", "Paltsi"]
+    description_en: "Sandy beach near Paltsi. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Πάλτση. Φτάνει δρόμος."
+    lat: 39.23678
+    lon: 23.31546
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-lyri
+    category: beach
+    name_el: "Παραλία Λύρη"
+    name_en: "Lyri Beach"
+    aliases: ["Λύρη", "Lyri"]
+    description_en: "Beach near Lyri. Reachable by road."
+    description_el: "Παραλία κοντά σε: Λύρη. Φτάνει δρόμος."
+    lat: 39.20182
+    lon: 23.33764
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-kastri
+    category: beach
+    name_el: "Παραλία Καστρί"
+    name_en: "Kastri Beach"
+    aliases: ["Καστρί", "Kastri"]
+    description_en: "Beach near Kastri. Reachable by road."
+    description_el: "Παραλία κοντά σε: Καστρί. Φτάνει δρόμος."
+    lat: 39.14278
+    lon: 23.30616
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-katigiorgis
+    category: beach
+    name_el: "Παραλία Κατηγιώργη"
+    name_en: "Katigiorgis Beach"
+    aliases: ["Katigiorgis beach", "Παραλία Κατηγιώργης"]
+    description_en: "The village beach of Katigiorgis, facing Skiathos, with several places to eat and drink close by."
+    description_el: "Η παραλία του Κατηγιώργη, απέναντι από τη Σκιάθο, με αρκετά μαγαζιά για φαγητό και ποτό κοντά."
+    lat: 39.17287
+    lon: 23.34256
+    food_nearby: [restaurant, beach_bar]  # local knowledge: several establishments; position = village point, to confirm
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-vromoneri
+    category: beach
+    name_el: "Παραλία Βρωμονέρι"
+    name_en: "Vromoneri Beach"
+    aliases: ["Βρωμονέρι", "Vromoneri"]
+    description_en: "Beach near Katigiorgis. Reachable by road. A restaurant at Menagia is close by."
+    description_el: "Παραλία κοντά σε: Κατηγιώργης. Φτάνει δρόμος. Κοντά υπάρχει εστιατόριο στα Μενάγια."
+    lat: 39.16381
+    lon: 23.33383
+    food_nearby: [restaurant]  # local knowledge: restaurant at Menagia
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-vathia-spilia
+    category: beach
+    name_el: "Παραλία Βαθιά Σπηλιά"
+    name_en: "Vathia Spilia Beach"
+    aliases: ["Βαθιά Σπηλιά", "Vathia Spilia"]
+    description_en: "Beach near Milina. Reachable by road."
+    description_el: "Παραλία κοντά σε: Μηλίνα. Φτάνει δρόμος."
+    lat: 39.18083
+    lon: 23.22269
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-melani
+    category: beach
+    name_el: "Παραλία Μελανή"
+    name_en: "Melani Beach"
+    aliases: ["Μελανή", "Melani"]
+    description_en: "Beach near Potistika. Reachable by road."
+    description_el: "Παραλία κοντά σε: Ποτιστικά. Φτάνει δρόμος."
+    lat: 39.26007
+    lon: 23.29693
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-mylopotamos
+    category: beach
+    name_el: "Παραλία Μυλοπόταμος"
+    name_en: "Mylopotamos Beach"
+    aliases: ["Μυλοπόταμος", "Mylopotamos"]
+    description_en: "Sandy beach near Mylopotamos. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Μυλοπόταμος. Φτάνει δρόμος."
+    lat: 39.37529
+    lon: 23.20292
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-limionas
+    category: beach
+    name_el: "Παραλία Λημνιώνας"
+    name_en: "Limionas Beach"
+    aliases: ["Λημνιώνας", "Limionas"]
+    description_en: "Beach near Lampinou. Reachable by road."
+    description_el: "Παραλία κοντά σε: Λαμπινού. Φτάνει δρόμος."
+    lat: 39.36406
+    lon: 23.20739
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-damouchari
+    category: beach
+    name_el: "Παραλία Νταμούχαρη"
+    name_en: "Damouchari Beach"
+    aliases: ["Νταμούχαρη", "Damouchari"]
+    description_en: "Pebble beach near Damouchari. Reachable by road."
+    description_el: "Βοτσαλωτή παραλία κοντά σε: Νταμούχαρη. Φτάνει δρόμος."
+    lat: 39.40377
+    lon: 23.18147
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-papa-nero
+    category: beach
+    name_el: "Παραλία Παπά Νερό"
+    name_en: "Papa Nero Beach"
+    aliases: ["Παπά Νερό", "Papa Nero"]
+    description_en: "Sandy beach near Agios Ioannis Mouresiou. A short walk from the nearest road or track."
+    description_el: "Αμμουδιά κοντά σε: Άγιος Ιωάννης Μουρεσίου. Λίγα λεπτά με τα πόδια από τον πλησιέστερο δρόμο ή χωματόδρομο."
+    lat: 39.40901
+    lon: 23.16929
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-plaka
+    category: beach
+    name_el: "Παραλία Πλάκα"
+    name_en: "Plaka Beach"
+    aliases: ["Πλάκα", "Plaka"]
+    description_en: "Beach near Agios Ioannis Agiou Dimitriou. Reachable by road."
+    description_el: "Παραλία κοντά σε: Άγιος Ιωάννης Αγίου Δημητρίου. Φτάνει δρόμος."
+    lat: 39.42293
+    lon: 23.15648
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-fakistra
+    category: beach
+    name_el: "Παραλία Φακίστρα"
+    name_en: "Fakistra Beach"
+    aliases: ["Φακίστρα", "Fakistra"]
+    description_en: "Beach near Mylopotamos. Reachable by road."
+    description_el: "Παραλία κοντά σε: Μυλοπόταμος. Φτάνει δρόμος."
+    lat: 39.3897
+    lon: 23.19343
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-chorevto
+    category: beach
+    name_el: "Παραλία Χορευτό"
+    name_en: "Chorevto Beach"
+    aliases: ["Χορευτό", "Chorevto"]
+    description_en: "Sandy beach near Chorevto. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Χορευτό. Φτάνει δρόμος."
+    lat: 39.45428
+    lon: 23.12225
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-parisaina
+    category: beach
+    name_el: "Παραλία Παρίσαινα"
+    name_en: "Parisaina Beach"
+    aliases: ["Παρίσαινα", "Parisaina"]
+    description_en: "Sandy beach near Chorevto. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Χορευτό. Φτάνει δρόμος."
+    lat: 39.46115
+    lon: 23.11616
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-brianou
+    category: beach
+    name_el: "Παραλία Μπριάνου"
+    name_en: "Brianou Beach"
+    aliases: ["Μπριάνου", "Brianou"]
+    description_en: "Beach near Agioi Saranta. Reachable by road."
+    description_el: "Παραλία κοντά σε: Άγιοι Σαράντα. Φτάνει δρόμος."
+    lat: 39.43753
+    lon: 23.14082
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-elitsa
+    category: beach
+    name_el: "Παραλία Ελίτσα"
+    name_en: "Elitsa Beach"
+    aliases: ["Ελίτσα", "Elitsa"]
+    description_en: "Beach near Analipsi. Reachable by road."
+    description_el: "Παραλία κοντά σε: Ανάληψη. Φτάνει δρόμος."
+    lat: 39.47594
+    lon: 23.10956
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-analipsis
+    category: beach
+    name_el: "Παραλία Ανάληψης"
+    name_en: "Analipsis Beach"
+    aliases: ["Ανάληψης", "Analipsis"]
+    description_en: "Beach near Analipsi. Reachable by road."
+    description_el: "Παραλία κοντά σε: Ανάληψη. Φτάνει δρόμος."
+    lat: 39.46862
+    lon: 23.11196
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-tourkopigi
+    category: beach
+    name_el: "Παραλία Τουρκοπηγής"
+    name_en: "Tourkopigi Beach"
+    aliases: ["Τουρκοπηγής", "Tourkopigi"]
+    description_en: "Beach near Analipsi. Reachable by road."
+    description_el: "Παραλία κοντά σε: Ανάληψη. Φτάνει δρόμος."
+    lat: 39.46691
+    lon: 23.1131
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-sykitsa
+    category: beach
+    name_el: "Παραλία Συκίτσα"
+    name_en: "Sykitsa Beach"
+    aliases: ["Sykitsa", "Συκίτσα"]
+    description_en: "Beach near Amaliapoli. Reachable by road."
+    description_el: "Παραλία κοντά σε: Αμαλιάπολη. Φτάνει δρόμος."
+    lat: 39.16623
+    lon: 22.89339
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-alykes
+    category: beach
+    name_el: "Παραλία Αλυκές"
+    name_en: "Alykes Beach"
+    aliases: ["Αλυκές", "Alykes"]
+    description_en: "Beach near Pefkakia. Reachable by road."
+    description_el: "Παραλία κοντά σε: Πευκάκια. Φτάνει δρόμος."
+    lat: 39.32383
+    lon: 22.92671
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-potoki
+    category: beach
+    name_el: "Παραλία Ποτόκι"
+    name_en: "Potoki Beach"
+    aliases: ["Ποτόκι", "Potoki"]
+    description_en: "Beach near Potistika. Reachable by road."
+    description_el: "Παραλία κοντά σε: Ποτιστικά. Φτάνει δρόμος."
+    lat: 39.27448
+    lon: 23.28289
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-labinou
+    category: beach
+    name_el: "Παραλία Λαμπινού"
+    name_en: "Labinou Beach"
+    aliases: ["Λαμπινού", "Labinou"]
+    description_en: "Beach near Lampinou. Reachable by road."
+    description_el: "Παραλία κοντά σε: Λαμπινού. Φτάνει δρόμος."
+    lat: 39.36093
+    lon: 23.21302
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-olive-bay
+    category: beach
+    name_el: "Παραλία Olive Bay"
+    name_en: "Olive Bay Beach"
+    aliases: ["Olive Bay"]
+    description_en: "Beach near Chorto. Reachable by road."
+    description_el: "Παραλία κοντά σε: Χόρτο. Φτάνει δρόμος."
+    lat: 39.18572
+    lon: 23.21944
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-theotokos
+    category: beach
+    name_el: "Παραλία Θεοτόκος"
+    name_en: "Theotokos Beach"
+    aliases: ["Θεοτόκος", "Theotokos"]
+    description_en: "Sandy beach near Lyri. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Λύρη. Φτάνει δρόμος."
+    lat: 39.1922
+    lon: 23.34354
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-vlachorema
+    category: beach
+    name_el: "Παραλία Βλαχόρεμα"
+    name_en: "Vlachorema Beach"
+    aliases: ["Βλαχόρεμα", "Vlachorema"]
+    description_en: "Sandy beach near Katigiorgis. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Κατηγιώργης. Φτάνει δρόμος."
+    lat: 39.1676
+    lon: 23.33705
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-komos
+    category: beach
+    name_el: "Παραλία Κομός"
+    name_en: "Komos Beach"
+    aliases: ["Κομός", "Komos"]
+    description_en: "Beach near Potistika. Reachable by road."
+    description_el: "Παραλία κοντά σε: Ποτιστικά. Φτάνει δρόμος."
+    lat: 39.27076
+    lon: 23.2861
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-klossou
+    category: beach
+    name_el: "Παραλία Κλωσσού"
+    name_en: "Klossou Beach"
+    aliases: ["Κλωσσού", "Klossou"]
+    description_en: "Beach near Agios Dimitrios. Reachable by road."
+    description_el: "Παραλία κοντά σε: Αγιος Δημήτριος. Φτάνει δρόμος."
+    lat: 39.31835
+    lon: 23.26854
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-soutrali
+    category: beach
+    name_el: "Παραλία Σουτραλί"
+    name_en: "Soutrali Beach"
+    aliases: ["Σουτραλί", "Soutrali"]
+    description_en: "Sandy beach near Agios Apostolos o Neos. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Αγιος Απόστολος ο Νέος. Φτάνει δρόμος."
+    lat: 39.32597
+    lon: 23.01411
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-karnagio
+    category: beach
+    name_el: "Παραλία Καρνάγιο"
+    name_en: "Karnagio Beach"
+    aliases: ["Καρνάγιο", "Karnagio"]
+    description_en: "Sandy beach near Agios Minas. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Άγιος Μηνάς. Φτάνει δρόμος."
+    lat: 39.31933
+    lon: 23.01596
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-kalamies
+    category: beach
+    name_el: "Παραλία Καλαμιές"
+    name_en: "Kalamies Beach"
+    aliases: ["Καλαμιές", "Kalamies"]
+    description_en: "Sandy beach near Agios Minas. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Άγιος Μηνάς. Φτάνει δρόμος."
+    lat: 39.32023
+    lon: 23.01491
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-mortitsa
+    category: beach
+    name_el: "Παραλία Μορτίτσα"
+    name_en: "Mortitsa Beach"
+    aliases: ["Μορτίτσα", "Mortitsa"]
+    description_en: "Beach near Potistika. Reachable by road."
+    description_el: "Παραλία κοντά σε: Ποτιστικά. Φτάνει δρόμος."
+    lat: 39.26866
+    lon: 23.2888
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-mikro
+    category: beach
+    name_el: "Παραλία Μικρό"
+    name_en: "Mikro Beach"
+    aliases: ["Μικρό", "Mikro"]
+    description_en: "Sandy beach near Mikro. Reachable by road."
+    description_el: "Αμμουδιά κοντά σε: Μικρό. Φτάνει δρόμος."
+    lat: 39.13671
+    lon: 23.26366
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-chondri-ammos
+    category: beach
+    name_el: "Παραλία Χονδρή Άμμος"
+    name_en: "Chondri Ammos Beach"
+    aliases: ["Χονδρή Άμμος", "Chondri Ammos"]
+    description_en: "Beach near Chondri Ammos. Reachable by road."
+    description_el: "Παραλία κοντά σε: Χονδρή Άμμος. Φτάνει δρόμος."
+    lat: 39.13214
+    lon: 23.22132
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-lepetous
+    category: beach
+    name_el: "Παραλία Λεπετούς"
+    name_en: "Lepetous Beach"
+    aliases: ["Λεπετούς", "Lepetous"]
+    description_en: "Beach near Kastri. A short walk from the nearest road or track."
+    description_el: "Παραλία κοντά σε: Καστρί. Λίγα λεπτά με τα πόδια από τον πλησιέστερο δρόμο ή χωματόδρομο."
+    lat: 39.14626
+    lon: 23.31249
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-ftelia
+    category: beach
+    name_el: "Παραλία Φτελιά"
+    name_en: "Ftelia Beach"
+    aliases: ["Φτελιά", "Ftelia"]
+    description_en: "Beach near Kastri. A short walk from the nearest road or track."
+    description_el: "Παραλία κοντά σε: Καστρί. Λίγα λεπτά με τα πόδια από τον πλησιέστερο δρόμο ή χωματόδρομο."
+    lat: 39.14115
+    lon: 23.29337
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-kalamaki
+    category: beach
+    name_el: "Παραλία Καλαμάκι"
+    name_en: "Kalamaki Beach"
+    aliases: ["Καλαμάκι", "Kalamaki"]
+    description_en: "Beach near Kalamaki. Reachable by road."
+    description_el: "Παραλία κοντά σε: Καλαμάκι. Φτάνει δρόμος."
+    lat: 39.34857
+    lon: 23.22635
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-kornelia
+    category: beach
+    name_el: "Παραλία Κορνέλια"
+    name_en: "Kornelia Beach"
+    aliases: ["Κορνέλια", "Kornelia"]
+    description_en: "Beach near Chorto. Reachable by road."
+    description_el: "Παραλία κοντά σε: Χόρτο. Φτάνει δρόμος."
+    lat: 39.19492
+    lon: 23.20619
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-koropi
+    category: beach
+    name_el: "Παραλία Κορόπη"
+    name_en: "Koropi Beach"
+    aliases: ["Koropi beach", "Κορόπη παραλία"]
+    description_en: "Beach near Koropi. Reachable by road."
+    description_el: "Παραλία κοντά σε: Κορόπη. Φτάνει δρόμος."
+    lat: 39.28952
+    lon: 23.14322
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-kritharia
+    category: beach
+    name_el: "Παραλία Κριθάρια"
+    name_en: "Kritharia Beach"
+    aliases: ["Κριθάρια", "Kritharia", "Paralia Kritharia"]
+    description_en: "Beach near Kritharia. Reachable by road."
+    description_el: "Παραλία κοντά σε: Κριθαριά. Φτάνει δρόμος."
+    lat: 39.29458
+    lon: 22.90505
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-banikas
+    category: beach
+    name_el: "Παραλία Μπάνικας"
+    name_en: "Banikas Beach"
+    aliases: ["Μπάνικας", "Banikas"]
+    description_en: "Beach near Agioi Saranta. Reachable by road."
+    description_el: "Παραλία κοντά σε: Άγιοι Σαράντα. Φτάνει δρόμος."
+    lat: 39.43591
+    lon: 23.14378
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-kallifteri
+    category: beach
+    name_el: "Παραλία Καλλιφτέρη"
+    name_en: "Kallifteri Beach"
+    aliases: ["Καλλιφτέρη", "Kallifteri"]
+    description_en: "Beach near Afissos. Reachable by road."
+    description_el: "Παραλία κοντά σε: Άφησσος. Φτάνει δρόμος."
+    lat: 39.27736
+    lon: 23.1574
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-nies
+    category: beach
+    name_el: "Παραλία Νηές"
+    name_en: "Nies Beach"
+    aliases: ["Νηές", "Nies"]
+    description_en: "Beach near Nies. Reachable by road."
+    description_el: "Παραλία κοντά σε: Νηές. Φτάνει δρόμος."
+    lat: 39.1097
+    lon: 22.93419
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: beach-agios-ioannis
+    category: beach
+    name_el: "Παραλία Άγιος Ιωάννης"
+    name_en: "Agios Ioannis Beach"
+    aliases: ["Άγιος Ιωάννης", "Agios Ioannis"]
+    description_en: "Rocky beach near Agios Ioannis Agiou Dimitriou. Reachable by road."
+    description_el: "Βραχώδης παραλία κοντά σε: Άγιος Ιωάννης Αγίου Δημητρίου. Φτάνει δρόμος."
+    lat: 39.41573
+    lon: 23.16349
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  # --- More villages (event and trail locations; positions from the OSM extract) ---
+
+  - id: neochori
+    category: village
+    name_el: "Νεοχώρι"
+    name_en: "Neochori"
+    aliases: ["Neochori Pelion", "Νεοχώρι Πηλίου"]
+    description_en: "Mountain village of South Pelion between Afissos and Argalasti."
+    description_el: "Ορεινό χωριό του Νότιου Πηλίου ανάμεσα σε Άφησσο και Αργαλαστή."
+    lat: 39.30544
+    lon: 23.22018
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: afissos
+    category: village
+    name_el: "Άφησσος"
+    name_en: "Afissos"
+    aliases: ["Afisos", "Άφησσο"]
+    description_en: "Seaside village on the Pagasetic Gulf with a lively waterfront."
+    description_el: "Παραθαλάσσιο χωριό στον Παγασητικό με ζωντανό παραλιακό μέτωπο."
+    lat: 39.27224
+    lon: 23.16465
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: afetes
+    category: village
+    photos: [{"file": "afetes.jpg", "credit": "C messier", "license": "CC BY-SA 4.0", "source_url": "https://commons.wikimedia.org/w/index.php?curid=148211269", "checked_on": "2026-12-06"}]
+    name_el: "Αφέτες"
+    name_en: "Afetes"
+    aliases: ["Αφέτες Πηλίου"]
+    description_en: "Traditional village above Afissos, known for its summer fruit festival."
+    description_el: "Παραδοσιακό χωριό πάνω από την Άφησσο, γνωστό για τη γιορτή φρούτων."
+    lat: 39.2832
+    lon: 23.18103
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: lefokastro
+    category: village
+    photos: [{"file": "lefokastro.jpg", "credit": "Eleni Alexiou", "license": "CC BY-SA 4.0", "source_url": "https://commons.wikimedia.org/w/index.php?curid=90613521", "checked_on": "2026-12-06"}]
+    name_el: "Λεφόκαστρο"
+    name_en: "Lefokastro"
+    aliases: ["Λεφόκαστρο Πηλίου"]
+    description_en: "Small seaside settlement on the Pagasetic Gulf."
+    description_el: "Μικρός παραθαλάσσιος οικισμός στον Παγασητικό."
+    lat: 39.25084
+    lon: 23.18136
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: kalamos
+    category: village
+    name_el: "Κάλαμος"
+    name_en: "Kalamos"
+    aliases: ["Κάλαμο"]
+    description_en: "Seaside settlement below Argalasti."
+    description_el: "Παραθαλάσσιος οικισμός κάτω από την Αργαλαστή."
+    lat: 39.22373
+    lon: 23.18621
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: chorto
+    category: village
+    name_el: "Χόρτο"
+    name_en: "Chorto"
+    aliases: ["Horto", "Χόρτο Πηλίου"]
+    description_en: "Seaside village next to Milina, home of the Angelini Foundation summer festival."
+    description_el: "Παραθαλάσσιο χωριό δίπλα στη Μηλίνα, έδρα του θερινού φεστιβάλ του Ιδρύματος Αγγελίνη."
+    lat: 39.19076
+    lon: 23.21792
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: syki
+    category: village
+    name_el: "Συκή"
+    name_en: "Syki"
+    aliases: ["Siki", "Συκή Πηλίου"]
+    description_en: "Mountain village of South Pelion facing the Aegean."
+    description_el: "Ορεινό χωριό του Νότιου Πηλίου με θέα στο Αιγαίο."
+    lat: 39.28482
+    lon: 23.26067
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: paltsi
+    category: village
+    name_el: "Πάλτση"
+    name_en: "Paltsi"
+    aliases: ["Paltsi beach", "Πάλτση"]
+    description_en: "Small settlement above an Aegean beach."
+    description_el: "Μικρός οικισμός πάνω από παραλία του Αιγαίου."
+    lat: 39.23495
+    lon: 23.31318
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: lyri
+    category: village
+    name_el: "Λύρη"
+    name_en: "Lyri"
+    aliases: ["Liri"]
+    description_en: "Hamlet on the Aegean side, north of Promyri."
+    description_el: "Οικισμός στην πλευρά του Αιγαίου, βόρεια του Προμυρίου."
+    lat: 39.19286
+    lon: 23.32822
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: mousgies
+    category: village
+    name_el: "Μούσγες"
+    name_en: "Mousgies"
+    aliases: ["Μούσγιες", "Mousges"]
+    description_en: "Hamlet just above Platania."
+    description_el: "Οικισμός λίγο πάνω από την Πλατανιά."
+    lat: 39.15829
+    lon: 23.2811
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: katigiorgis
+    category: village
+    photos: [{"file": "katigiorgis.jpg", "credit": "Annatsach", "license": "CC BY-SA 4.0", "source_url": "https://commons.wikimedia.org/w/index.php?curid=115651226", "checked_on": "2026-12-06"}]
+    name_el: "Κατηγιώργης"
+    name_en: "Katigiorgis"
+    aliases: ["Katigiorgis", "Katiyiorgis", "Κατηγιώργη"]
+    description_en: "Fishing hamlet facing Skiathos, with fish tavernas and the shortest sea-taxi crossing."
+    description_el: "Ψαροχώρι απέναντι από τη Σκιάθο, με ψαροταβέρνες και τη συντομότερη διαδρομή με θαλάσσιο ταξί."
+    lat: 39.17287
+    lon: 23.34256
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: palaio-trikeri
+    category: village
+    name_el: "Παλαιό Τρίκερι"
+    name_en: "Palaio Trikeri island"
+    aliases: ["Paleo Trikeri", "Palio Trikeri", "Παλιό Τρίκερι", "Νησί Τρικερίου"]
+    description_en: "Small car-free island in the Pagasetic Gulf, reached by boat from Agia Kyriaki or Alogoporos."
+    description_el: "Μικρό νησάκι χωρίς αυτοκίνητα στον Παγασητικό· πηγαίνετε με καΐκι από την Αγία Κυριακή ή τον Αλογόπορο."
+    lat: 39.15486
+    lon: 23.07645
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: agia-kyriaki
+    category: village
+    name_el: "Αγία Κυριακή"
+    name_en: "Agia Kyriaki"
+    aliases: ["Agia Kiriaki", "Αγία Κυριακή Τρικερίου"]
+    description_en: "Fishing harbour below Trikeri, at the tip of the peninsula."
+    description_el: "Ψαρολιμάνι κάτω από το Τρίκερι, στην άκρη της χερσονήσου."
+    lat: 39.09347
+    lon: 23.06906
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: milies
+    category: village
+    photos: [{"file": "milies.jpg", "credit": "Πεζοπορικός Όμιλος", "license": "CC BY-SA 2.0", "source_url": "https://commons.wikimedia.org/w/index.php?curid=126308164", "checked_on": "2026-12-06"}]
+    name_el: "Μηλιές"
+    name_en: "Milies"
+    aliases: ["Milies Pelion", "Μηλιές Πηλίου"]
+    description_en: "Traditional village with the Pelion railway terminus and stone mansions."
+    description_el: "Παραδοσιακό χωριό με τον τερματικό σταθμό του τρένου του Πηλίου και πέτρινα αρχοντικά."
+    lat: 39.32831
+    lon: 23.14956
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: vyzitsa
+    category: village
+    name_el: "Βυζίτσα"
+    name_en: "Vyzitsa"
+    aliases: ["Vizitsa", "Βυζίτσα Πηλίου"]
+    description_en: "Preserved traditional village with stone mansions above Kala Nera."
+    description_el: "Διατηρητέος παραδοσιακός οικισμός με πέτρινα αρχοντικά πάνω από τα Καλά Νερά."
+    lat: 39.33391
+    lon: 23.13179
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: pinakates
+    category: village
+    name_el: "Πινακάτες"
+    name_en: "Pinakates"
+    aliases: ["Πινακάτες Πηλίου"]
+    description_en: "Traditional village with a plane-shaded square above Kala Nera."
+    description_el: "Παραδοσιακό χωριό με πλατεία κάτω από πλατάνια, πάνω από τα Καλά Νερά."
+    lat: 39.33641
+    lon: 23.1174
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: agios-georgios-nileias
+    category: village
+    name_el: "Άγιος Γεώργιος Νηλείας"
+    name_en: "Agios Georgios Nileias"
+    aliases: ["Agios Georgios Nilias", "Άγιο Γεώργιο Νηλείας"]
+    description_en: "Mountain village with a large plane-tree square."
+    description_el: "Ορεινό χωριό με μεγάλη πλατεία με πλατάνια."
+    lat: 39.34454
+    lon: 23.08497
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: kato-gatzea
+    category: village
+    name_el: "Κάτω Γατζέα"
+    name_en: "Kato Gatzea"
+    aliases: ["Gatzea", "Γατζέα"]
+    description_en: "Seaside village on the Pagasetic Gulf."
+    description_el: "Παραθαλάσσιο χωριό στον Παγασητικό."
+    lat: 39.31086
+    lon: 23.10175
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: kalamaki
+    category: village
+    name_el: "Καλαμάκι"
+    name_en: "Kalamaki"
+    aliases: ["Καλαμάκι Πηλίου"]
+    description_en: "Mountain village known for its summer Stone Festival."
+    description_el: "Ορεινό χωριό γνωστό για τη θερινή Γιορτή Πέτρας."
+    lat: 39.33974
+    lon: 23.21231
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: hania
+    category: village
+    name_el: "Χάνια"
+    name_en: "Hania (Pelion)"
+    aliases: ["Hania", "Chania Pelion", "Χάνια Πηλίου", "Pelion ski centre"]
+    description_en: "Mountain pass near the top of Pelion and the ski centre."
+    description_el: "Ορεινό πέρασμα κοντά στην κορυφή του Πηλίου και στο χιονοδρομικό."
+    lat: 39.39616
+    lon: 23.06109
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  # --- Rentals and activities --------------------------------------------------
+  # From the businesses' own sites and the OSM extract; prices are indicative and
+  # undated. Confirm opening months and prices before marking reviewed.
+
+  - id: milina-holidays-rental
+    category: rental
+    name_el: "Milina Holidays"
+    name_en: "Milina Holidays"
+    aliases: ["Milina Holidays", "car hire Milina", "scooter Milina"]
+    description_en: "Rental office in Milina for cars, scooters and mountain bikes; scooters from about €20. Tel. +30 24230 65020, 42 Olisonos St."
+    description_el: "Γραφείο ενοικιάσεων στη Μηλίνα για αυτοκίνητα, σκούτερ και ποδήλατα βουνού· σκούτερ από περίπου €20. Τηλ. 24230 65020, Ολισώνος 42."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    rental_kinds: [car, scooter, bicycle]
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: milina-holidays
+
+  - id: cycle-plus-hike
+    category: rental
+    name_el: "Cycle+hike Hellas"
+    name_en: "Cycle+hike Hellas"
+    aliases: ["Cycle plus hike", "Cycle+hike", "e-bike Pelion"]
+    description_en: "E-mountain-bike rental (about €35 a day) delivered all over Pelion, plus guided half-day e-bike tours in South Pelion."
+    description_el: "Ενοικίαση ηλεκτρικών ποδηλάτων βουνού (περίπου €35 την ημέρα) με παράδοση σε όλο το Πήλιο, και ξεναγήσεις με ηλεκτρικό ποδήλατο στο Νότιο Πήλιο."
+    lat: 39.362
+    lon: 22.942
+    access_kind: centre
+    rental_kinds: [ebike]
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: cycle-plus-hike
+
+  - id: bike-or-hike
+    category: rental
+    name_el: "Bike or Hike"
+    name_en: "Bike or Hike"
+    aliases: ["Bike or Hike", "Bikeorhike"]
+    description_en: "Family business in Portaria renting mountain bikes and e-mountain bikes with equipment, and running guided tours, including Volos to Trikeri."
+    description_el: "Οικογενειακή επιχείρηση στην Πορταριά που νοικιάζει ποδήλατα βουνού και ηλεκτρικά ποδήλατα με εξοπλισμό και οργανώνει ξεναγήσεις, όπως Βόλος–Τρίκερι."
+    lat: 39.39058
+    lon: 22.99859
+    access_kind: centre
+    rental_kinds: [bicycle, ebike]
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: bike-or-hike
+
+  - id: hertz-volos
+    category: rental
+    name_el: "Hertz Βόλου"
+    name_en: "Hertz Volos"
+    aliases: ["Hertz", "car rental Volos"]
+    description_en: "International car rental office in Volos city centre."
+    description_el: "Γραφείο διεθνούς εταιρείας ενοικίασης αυτοκινήτων στο κέντρο του Βόλου."
+    lat: 39.36178
+    lon: 22.93841
+    access_kind: entrance
+    rental_kinds: [car]
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: volos-car-rental-desks
+    category: rental
+    name_el: "Ενοικιάσεις αυτοκινήτων Βόλου (Alamo, National, Global)"
+    name_en: "Volos car rental desks (Alamo, National, Global)"
+    aliases: ["Alamo", "National car rental", "Global car rental"]
+    description_en: "Car rental offices next to each other in western Volos."
+    description_el: "Γραφεία ενοικίασης αυτοκινήτων το ένα δίπλα στο άλλο στο δυτικό Βόλο."
+    lat: 39.37155
+    lon: 22.91341
+    access_kind: entrance
+    rental_kinds: [car]
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-extract-2026-12
+
+  - id: sea-kayak-platania
+    category: activity
+    name_el: "Θαλάσσιο καγιάκ Πλατανιά"
+    name_en: "Sea kayaking Platania"
+    aliases: ["sea kayak", "kayak Platania", "καγιάκ Πλατανιά"]
+    description_en: "Guided sea-kayak trips (Ecotourism Greece) based on Platania beach, paddling to the nearby beaches of Kastri and Mikro. Book in advance."
+    description_el: "Ξεναγήσεις με θαλάσσιο καγιάκ με βάση την παραλία της Πλατανιάς, προς τις κοντινές παραλίες Καστρί και Μικρό. Κράτηση από πριν."
+    lat: 39.1408
+    lon: 23.276
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: ecotourism-kayak
+
+  - id: aquacore-divers
+    category: activity
+    name_el: "Aquacore Divers"
+    name_en: "Aquacore Divers"
+    aliases: ["Aquacore", "diving Trikeri", "καταδύσεις Τρίκερι"]
+    description_en: "Diving centre in the fishing harbour of Agia Kyriaki at the tip of the peninsula. Tel. +30 698 062 9498."
+    description_el: "Καταδυτικό κέντρο στο ψαρολιμάνι της Αγίας Κυριακής, στην άκρη της χερσονήσου. Τηλ. 698 062 9498."
+    lat: 39.09283
+    lon: 23.06847
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: aquacore-divers
+
+  - id: ifom-horse-riding
+    category: activity
+    name_el: "Ιππασία IFOM"
+    name_en: "IFOM horse riding"
+    aliases: ["IFOM", "horse riding Milies", "ιππασία Μηλιές"]
+    description_en: "Guided horse rides from Milies through olive groves and plane trees down towards the sea at Kala Nera."
+    description_el: "Ιππασία με συνοδό από τις Μηλιές μέσα από ελαιώνες και πλατάνια προς τη θάλασσα στα Καλά Νερά."
+    lat: 39.32831
+    lon: 23.14956
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: greentraveller-pelion
+
+  - id: pelion-extreme
+    category: activity
+    name_el: "Pelion Extreme"
+    name_en: "Pelion Extreme"
+    aliases: ["Pelion Extreme", "Chorefto adventure"]
+    description_en: "Outdoor adventure park near Chorefto beach on the Aegean side. Tel. +30 697 409 9078."
+    description_el: "Πάρκο υπαίθριων δραστηριοτήτων κοντά στην παραλία του Χορευτού, στην πλευρά του Αιγαίου. Τηλ. 697 409 9078."
+    lat: 39.45198
+    lon: 23.1233
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: pelion-extreme
+
+  # --- Walking trails (trailhead positions; figures as published by each source) ---
+  # Paths may be overgrown or damaged after storms (the Promyri–Platania path was
+  # reported cut after floods). Walk each one before marking reviewed.
+  # trail_end / trail_via build the Google Maps walking link; the monastery of Agios
+  # Spyridon is at the OSM position of 'Μονή Αγίου Σπυρίδωνα' (way 511962376).
+
+  - id: trail-promyri-platania
+    category: trail
+    name_el: "Προμύρι – Πλατανιάς (επαναστατικό μονοπάτι)"
+    name_en: "Promyri – Platania (revolutionary path)"
+    aliases: ["Promyri Platania path", "Promyri Platanias trail", "καλντερίμι Προμύρι", "revolutionary path", "επαναστατικό μονοπάτι"]
+    description_en: "The \"revolutionary path\": the old stone kalderimi between Promyri and the harbour of Platania, named for Promyri's part in the 1821 War of Independence. Mostly downhill from Promyri, suitable for families; cleared and waymarked by the Friends of the Kalderimi."
+    description_el: "Το «επαναστατικό μονοπάτι»: το παλιό λιθόστρωτο καλντερίμι ανάμεσα στο Προμύρι και το λιμάνι του Πλατανιά, που πήρε το όνομά του από τη συμμετοχή του Προμυρίου στην Επανάσταση του 1821. Κυρίως κατηφορικό από το Προμύρι, κατάλληλο για οικογένειες· καθαρισμένο και σηματοδοτημένο από τους Φίλους των Καλντεριμιών."
+    lat: 39.19031
+    lon: 23.28643
+    access_kind: trailhead
+    trail_end_lat: 39.14102
+    trail_end_lon: 23.27441
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/FOK%20Platania%20board%20140x120.jpg.pdf"
+    trail_km: 6.0
+    trail_minutes: 135
+    trail_difficulty: moderate
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-platania-poster
+
+  - id: trail-platania-agios-spyridon
+    category: trail
+    name_el: "Πλατανιάς – Μονή Αγίου Σπυρίδωνα"
+    name_en: "Platania – Agios Spyridon monastery"
+    aliases: ["Agios Spyridon path", "Agios Spiridon monastery walk", "Άγιος Σπυρίδων μονοπάτι"]
+    description_en: "Cobbled path from the harbour of Platania up to the monastery of Agios Spyridon."
+    description_el: "Καλντερίμι από το λιμάνι του Πλατανιά ως τη μονή του Αγίου Σπυρίδωνα."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: trailhead
+    trail_end_lat: 39.163709
+    trail_end_lon: 23.269257
+    trail_km: 4.2
+    trail_minutes: 90
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: outdooractive-south-pelion
+
+  - id: trail-platania-circular
+    category: trail
+    name_el: "Κυκλική διαδρομή Πλατανιά"
+    name_en: "Platania circular walk"
+    aliases: ["Platania circular", "Platanias circular walk"]
+    description_en: "Circular walk from Platania using the old cobbled path towards Promyri, which has largely been cleared."
+    description_el: "Κυκλική διαδρομή από τον Πλατανιά με το παλιό καλντερίμι προς το Προμύρι, που έχει σε μεγάλο βαθμό καθαριστεί."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: trailhead
+    trail_url: https://www.pilionwalks.com/english/walks/13.%20platania.eng.pdf
+    trail_km: 10.5
+    trail_minutes: 150
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: pilionwalks-13
+
+  - id: trail-milina-lafkos
+    category: trail
+    name_el: "Μηλίνα – Λαύκος (με επιστροφή)"
+    name_en: "Milina – Lafkos and back"
+    aliases: ["Milina Lafkos path", "Milina Lafkos trail"]
+    description_en: "From Milina's seaside church up to Lafkos square and back the same way."
+    description_el: "Από την παραθαλάσσια εκκλησία της Μηλίνας ως την πλατεία του Λαύκου και επιστροφή από τον ίδιο δρόμο."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: trailhead
+    trail_via_lat: 39.17795
+    trail_via_lon: 23.24665
+    trail_km: 7.1
+    trail_minutes: 120
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: walking-pelion
+
+  - id: trail-milina-platania
+    category: trail
+    name_el: "Μηλίνα – Πλατανιάς"
+    name_en: "Milina – Platania"
+    aliases: ["Milina Platania path", "Milina Platanias trail"]
+    description_en: "Coast-to-coast path from Milina over the hills to Platania; dense vegetation in places."
+    description_el: "Μονοπάτι από τη Μηλίνα πάνω από τους λόφους ως τον Πλατανιά· σε σημεία με πυκνή βλάστηση."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: trailhead
+    trail_end_lat: 39.14102
+    trail_end_lon: 23.27441
+    trail_url: https://pelionroutes.com/en/routes/milina-platanias/
+    trail_km: 7.8
+    trail_minutes: 180
+    trail_ascent_m: 330
+    trail_difficulty: moderate
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: pelionroutes
+
+  - id: trail-lafkos-platania-circular
+    category: trail
+    name_el: "Κυκλική Πλατανιάς – Λαύκος"
+    name_en: "Platania – Lafkos circular"
+    aliases: ["Platanias Lafkos circular", "Lafkos Platania loop"]
+    description_en: "Long circular walk from Platania up to Lafkos and back; about 5 hours with stops."
+    description_el: "Μεγάλη κυκλική διαδρομή από τον Πλατανιά ως τον Λαύκο και πίσω· περίπου 5 ώρες με στάσεις."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: trailhead
+    trail_via_lat: 39.17795
+    trail_via_lon: 23.24665
+    trail_url: http://walking-pelion.blogspot.com/2022/11/platanias-lafkos-circular.html
+    trail_km: 13.6
+    trail_minutes: 240
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: walking-pelion
+
+  # --- Friends of the Kalderimi: waymarked walks from Lafkos ----------------------
+  # Distances and times from the Friends of the Kalderimi Lafkos board (Dec 2018).
+  # Descriptions are our own summaries. Some paths were damaged in the 2023 storms.
+
+  - id: trail-fotk-lafkos-argalasti
+    category: trail
+    name_el: "Λαύκος – Αργαλαστή (καλντερίμι)"
+    name_en: "Lafkos – Argalasti (kalderimi)"
+    aliases: ["Lafkos Argalasti path", "Lafkos to Argalasti", "Λαύκος Αργαλαστή"]
+    description_en: "Waymarked kalderimi from Lafkos square to the main village of South Pelion. Signed by the Friends of the Kalderimi with yellow signs and red paint marks."
+    description_el: "Σηματοδοτημένο καλντερίμι από την πλατεία του Λαύκου στο κεντρικό χωριό του Νότιου Πηλίου. Σήμανση από τους Φίλους των Καλντεριμιών με κίτρινες πινακίδες και κόκκινα σημάδια."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: trailhead
+    trail_end_lat: 39.22599
+    trail_end_lon: 23.21945
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    trail_km: 7.0
+    trail_minutes: 135
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-lafkos-poster
+
+  - id: trail-fotk-lafkos-horto
+    category: trail
+    name_el: "Λαύκος – Χόρτο (καλντερίμι)"
+    name_en: "Lafkos – Horto (kalderimi)"
+    aliases: ["Lafkos Horto path", "Lafkos to Horto", "Λαύκος Χόρτο"]
+    description_en: "Waymarked kalderimi from Lafkos square to the seaside village of Horto on the Pagasetic Gulf. Signed by the Friends of the Kalderimi with yellow signs and red paint marks."
+    description_el: "Σηματοδοτημένο καλντερίμι από την πλατεία του Λαύκου στο παραθαλάσσιο Χόρτο στον Παγασητικό. Σήμανση από τους Φίλους των Καλντεριμιών με κίτρινες πινακίδες και κόκκινα σημάδια."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: trailhead
+    trail_end_lat: 39.19076
+    trail_end_lon: 23.21792
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    trail_km: 5.5
+    trail_minutes: 80
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-lafkos-poster
+
+  - id: trail-fotk-lafkos-metochi
+    category: trail
+    name_el: "Λαύκος – Μετόχι (καλντερίμι)"
+    name_en: "Lafkos – Metochi (kalderimi)"
+    aliases: ["Lafkos Metochi path", "Lafkos to Metochi", "Λαύκος Μετόχι"]
+    description_en: "Waymarked kalderimi from Lafkos square to the hamlet of Metochi above the gulf. Signed by the Friends of the Kalderimi with yellow signs and red paint marks."
+    description_el: "Σηματοδοτημένο καλντερίμι από την πλατεία του Λαύκου στο Μετόχι πάνω από τον κόλπο. Σήμανση από τους Φίλους των Καλντεριμιών με κίτρινες πινακίδες και κόκκινα σημάδια."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: trailhead
+    trail_end_lat: 39.20767
+    trail_end_lon: 23.22146
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    trail_km: 5.5
+    trail_minutes: 100
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-lafkos-poster
+
+  - id: trail-fotk-lafkos-milina
+    category: trail
+    name_el: "Λαύκος – Μηλίνα (καλντερίμι)"
+    name_en: "Lafkos – Milina (kalderimi)"
+    aliases: ["Lafkos Milina path", "Lafkos to Milina", "Λαύκος Μηλίνα"]
+    description_en: "Waymarked kalderimi from Lafkos square to the harbour of Milina, the old route Lafkos villagers took to catch the boat to Volos. Signed by the Friends of the Kalderimi with yellow signs and red paint marks."
+    description_el: "Σηματοδοτημένο καλντερίμι από την πλατεία του Λαύκου στο λιμάνι της Μηλίνας, τον παλιό δρόμο των Λαυκιωτών για το καΐκι προς τον Βόλο. Σήμανση από τους Φίλους των Καλντεριμιών με κίτρινες πινακίδες και κόκκινα σημάδια."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: trailhead
+    trail_end_lat: 39.17126
+    trail_end_lon: 23.22044
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    trail_km: 3.5
+    trail_minutes: 60
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-lafkos-poster
+
+  - id: trail-fotk-lafkos-promyri
+    category: trail
+    name_el: "Λαύκος – Προμύρι (καλντερίμι)"
+    name_en: "Lafkos – Promyri (kalderimi)"
+    aliases: ["Lafkos Promyri path", "Lafkos to Promyri", "Λαύκος Προμύρι"]
+    description_en: "Waymarked kalderimi from Lafkos square to Promyri across the hills to the east. Signed by the Friends of the Kalderimi with yellow signs and red paint marks."
+    description_el: "Σηματοδοτημένο καλντερίμι από την πλατεία του Λαύκου στο Προμύρι, πάνω από τους λόφους προς τα ανατολικά. Σήμανση από τους Φίλους των Καλντεριμιών με κίτρινες πινακίδες και κόκκινα σημάδια."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: trailhead
+    trail_end_lat: 39.19031
+    trail_end_lon: 23.28643
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    trail_km: 8.0
+    trail_minutes: 150
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-lafkos-poster
+
+  - id: trail-fotk-lafkos-platania
+    category: trail
+    name_el: "Λαύκος – Πλατανιάς (καλντερίμι)"
+    name_en: "Lafkos – Platania (kalderimi)"
+    aliases: ["Lafkos Platania path", "Lafkos to Platania", "Λαύκος Πλατανιάς"]
+    description_en: "Waymarked kalderimi from Lafkos square to the sea at Platania. Signed by the Friends of the Kalderimi with yellow signs and red paint marks."
+    description_el: "Σηματοδοτημένο καλντερίμι από την πλατεία του Λαύκου ως τη θάλασσα στον Πλατανιά. Σήμανση από τους Φίλους των Καλντεριμιών με κίτρινες πινακίδες και κόκκινα σημάδια."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: trailhead
+    trail_end_lat: 39.14102
+    trail_end_lon: 23.27441
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    trail_km: 6.5
+    trail_minutes: 120
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-lafkos-poster
+
+  - id: trail-fotk-lafkos-katigiorgis
+    category: trail
+    name_el: "Λαύκος – Κατηγιώργης (καλντερίμι)"
+    name_en: "Lafkos – Katigiorgis (kalderimi)"
+    aliases: ["Lafkos Katigiorgis path", "Lafkos to Katigiorgis", "Λαύκος Κατηγιώργης"]
+    description_en: "Waymarked kalderimi from Lafkos square to the fishing hamlet of Katigiorgis on the Aegean side, a long full-day walk. Signed by the Friends of the Kalderimi with yellow signs and red paint marks."
+    description_el: "Σηματοδοτημένο καλντερίμι από την πλατεία του Λαύκου στο ψαροχώρι του Κατηγιώργη στην πλευρά του Αιγαίου, μεγάλη ολοήμερη πεζοπορία. Σήμανση από τους Φίλους των Καλντεριμιών με κίτρινες πινακίδες και κόκκινα σημάδια."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: trailhead
+    trail_end_lat: 39.17287
+    trail_end_lon: 23.34256
+    trail_url: "https://friendsofthekalderimi.org/onewebmedia/Poster%20final%20-%20Lakos.pdf"
+    trail_km: 13.5
+    trail_minutes: 270
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: fotk-lafkos-poster
+
+  # --- Airport (position: OSM aerodrome way 555957138; terminal way 210209222) ---
+  - id: volos-airport
+    category: airport
+    name_el: "Αεροδρόμιο Νέας Αγχιάλου (Βόλος)"
+    name_en: "Volos Airport (Nea Anchialos, VOL)"
+    aliases: ["Volos airport", "Volos aeroport", "Nea Anchialos airport", "Anchialos airport", "Nea Anchialos", "VOL", "αεροδρόμιο Βόλου", "αεροδρόμιο Αγχιάλου", "αεροδρόμιο Νέας Αγχιάλου"]
+    description_en: "Volos' airport, about 24 km south-west of Volos, used mainly by seasonal charter flights. KTEL buses from Volos are timed to the flights; a taxi from Volos costs roughly €35–45 (estimates vary)."
+    description_el: "Το αεροδρόμιο του Βόλου, περίπου 24 χλμ. νοτιοδυτικά της πόλης, κυρίως για εποχικές πτήσεις τσάρτερ. Τα λεωφορεία ΚΤΕΛ από τον Βόλο συνδέονται με τις πτήσεις· ταξί από τον Βόλο κοστίζει περίπου €35–45 (οι εκτιμήσεις διαφέρουν)."
+    lat: 39.223637
+    lon: 22.799073
+    access_lat: 39.222495
+    access_lon: 22.768371
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: greekairports-vol
+
+  # --- Main international airports (outside the 60 km area; answered as travel hubs) ---
+  - id: athens-airport
+    category: airport
+    name_el: "Διεθνής Αερολιμένας Αθηνών «Ελευθέριος Βενιζέλος»"
+    name_en: "Athens International Airport (ATH)"
+    aliases: ["Athens airport", "Athens International Airport", "ATH", "Eleftherios Venizelos", "Venizelos airport", "αεροδρόμιο Αθήνας", "αεροδρόμιο Αθηνών", "Ελευθέριος Βενιζέλος", "Athens aeroport"]
+    description_en: "Greece's main international airport. Car rental desks of all the major companies are in the arrivals hall. By road it is about 330–345 km to Volos (about 3½–4 hours on the A1 motorway, with tolls), then about an hour more to Platania."
+    description_el: "Το κύριο διεθνές αεροδρόμιο της χώρας. Στον χώρο αφίξεων υπάρχουν γραφεία όλων των μεγάλων εταιρειών ενοικίασης αυτοκινήτων. Οδικώς είναι περίπου 330–345 χλμ. ως τον Βόλο (περίπου 3½–4 ώρες από την Εθνική Οδό Α1, με διόδια), και περίπου μία ώρα ακόμη ως την Πλατανιά."
+    lat: 37.9364
+    lon: 23.9445
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: athens-airport-bus
+
+  - id: thessaloniki-airport
+    category: airport
+    name_el: "Αεροδρόμιο Θεσσαλονίκης «Μακεδονία»"
+    name_en: "Thessaloniki Airport (SKG)"
+    aliases: ["Thessaloniki airport", "Makedonia airport", "Macedonia airport", "SKG", "αεροδρόμιο Θεσσαλονίκης", "αεροδρόμιο Μακεδονία", "Thessaloniki aeroport"]
+    description_en: "Northern Greece's main airport. Car rental desks of the major companies are in the arrivals hall. Volos is reached on the A1 motorway (tolls); the road distance and time from your starting point are shown above."
+    description_el: "Το κύριο αεροδρόμιο της Βόρειας Ελλάδας. Στον χώρο αφίξεων υπάρχουν γραφεία των μεγάλων εταιρειών ενοικίασης αυτοκινήτων. Προς τον Βόλο από την Εθνική Οδό Α1 (με διόδια)· η οδική απόσταση και ο χρόνος από το σημείο αφετηρίας σας φαίνονται παραπάνω."
+    lat: 40.5197
+    lon: 22.9709
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: skg-01x
+
+  # --- Practical services -------------------------------------------------
+  # PLACEHOLDERS. Positions are village or city centres, not the actual buildings.
+  # Before release, confirm each facility, its exact entrance, its hours and (for
+  # ATMs) which banks operate there, and add any closer ones (summer surgeries,
+  # pharmacies or ATMs in Platania, Milina or Lafkos). See docs/data-refresh.md.
+
+  - id: argalasti-health-centre
+    category: medical
+    name_el: Κέντρο Υγείας Αργαλαστής
+    name_en: Argalasti Health Centre
+    aliases: [Argalasti health center, Κέντρο Υγείας Αργαλαστή, Κ.Υ. Αργαλαστής]
+    description_en: Public health centre serving South Pelion. Confirm opening hours and on-call service.
+    description_el: Δημόσιο κέντρο υγείας της Νότιας Πηλίου. Επιβεβαιώστε ωράριο και εφημερία.
+    lat: 39.2266
+    lon: 23.2192
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: argalasti-pharmacies
+    category: medical
+    name_el: Φαρμακεία Αργαλαστής
+    name_en: Argalasti pharmacies
+    aliases: [pharmacy Argalasti, φαρμακείο Αργαλαστή]
+    description_en: Pharmacies in the village centre. Confirm which one is on duty.
+    description_el: Φαρμακεία στο κέντρο του χωριού. Επιβεβαιώστε ποιο εφημερεύει.
+    lat: 39.2266
+    lon: 23.2192
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: volos-hospital
+    category: medical
+    name_el: Γενικό Νοσοκομείο Βόλου «Αχιλλοπούλειο»
+    name_en: Volos General Hospital (Achillopouleio)
+    aliases: [Volos hospital, Achillopouleio, Achillopoulio, Νοσοκομείο Βόλου, Αχιλλοπούλειο]
+    description_en: The nearest general hospital with an emergency department.
+    description_el: Το πλησιέστερο γενικό νοσοκομείο με τμήμα επειγόντων.
+    lat: 39.3703
+    lon: 22.9573
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: argalasti-atm
+    category: atm
+    name_el: ATM Αργαλαστής (κέντρο)
+    name_en: Argalasti ATMs (village centre)
+    aliases: [ATM Argalasti, bank Argalasti, τράπεζα Αργαλαστή]
+    description_en: Bank ATMs in the village centre. Confirm which banks are there.
+    description_el: ATM τραπεζών στο κέντρο του χωριού. Επιβεβαιώστε ποιες τράπεζες υπάρχουν.
+    lat: 39.2266
+    lon: 23.2192
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: volos-banks
+    category: atm
+    name_el: Τράπεζες κέντρου Βόλου
+    name_en: Volos city centre banks
+    aliases: [banks Volos, ATM Volos, τράπεζες Βόλου]
+    description_en: Bank branches and ATMs along the Volos city centre streets.
+    description_el: Καταστήματα και ATM τραπεζών στο κέντρο του Βόλου.
+    lat: 39.3622
+    lon: 22.9425
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  # --- Food and drink: restaurants, tavernas, cafés, bars -------------------
+  # LEADS ONLY. Names come from travel guides and directories and are NOT yet
+  # confirmed with the business. Positions are the village centre, not the
+  # venue. Tavernas use category `restaurant`. Recommendation lists order these
+  # by rating (Google if present, else the first `ratings` entry: Tripadvisor or
+  # Restaurant Guru figures copied from search results on 2026-12-06; best first,
+  # more reviews breaking ties); fill the
+  # google_rating / google_reviews / google_checked_on fields with
+  #   python scripts/google_ratings.py --write
+  # and never type a rating in without the date it was read on Google Maps.
+  # Menus: `menu` items with a price come from the venue's own menu (En Plo: prices
+  # quoted from enplomilina.com/menu in search results; the site's certificate is
+  # broken, so the page itself could not be opened). Items with from_reviews: true
+  # are dishes guests name in reviews and are shown without prices.
+
+  - id: theano-platania
+    category: restaurant
+    ratings: [{"source": "Google (via Restaurant Guru)", "value": 4.4, "count": 119, "url": "https://restaurantguru.com/Theano-taverna-Greece", "checked_on": "2026-12-06"}]
+    name_el: "Ταβέρνα Θεανώ"
+    name_en: "Theano Taverna"
+    aliases: ["Theano", "Θεανώ"]
+    description_en: "Taverna in Platania."
+    description_el: "Ταβέρνα στην Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: eleni-platania
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 4.4, "count": 84, "url": "https://www.tripadvisor.com/Restaurants-g4600624-Platanias_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Ταβέρνα Ελένη"
+    name_en: "Eleni Tavern"
+    aliases: ["Eleni", "Ελένη", "Taverna Eleni"]
+    description_en: "Taverna in Platania."
+    description_el: "Ταβέρνα στην Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: drosero-akrogiali-platania
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 4.0, "count": 31, "url": "https://www.tripadvisor.com/Restaurant_Review-g4600624-d13834201-Reviews-or10-Drosero_Akrogiali-Platanias_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Δροσερό Ακρογιάλι"
+    name_en: "Drosero Akrogiali"
+    aliases: ["Drosero Akrogiali"]
+    description_en: "Seaside fish taverna in Platania."
+    description_el: "Ψαροταβέρνα δίπλα στη θάλασσα στην Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: pyrofani-platania
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 3.7, "count": 12, "url": "https://www.tripadvisor.com/Restaurant_Review-g4600624-d17579129-Reviews-Restaurant_Pyrofani-Platanias_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Πυροφάνι"
+    name_en: "Pyrofani"
+    aliases: []
+    description_en: "Restaurant in Platania."
+    description_el: "Εστιατόριο στην Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: steki-house-platania
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 4.2, "count": 59, "url": "https://www.tripadvisor.com/Restaurants-g4600624-Platanias_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Steki House"
+    name_en: "Steki House"
+    aliases: ["Steki", "Στέκι"]
+    description_en: "Grill house in Platania."
+    description_el: "Ψησταριά στην Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: platanos-mikro
+    category: restaurant
+    name_el: "Ταβέρνα Πλάτανος (Μικρό)"
+    name_en: "Platanos Taverna (Mikro beach)"
+    aliases: ["Platanos", "Πλάτανος", "Platanos Mikro"]
+    description_en: "Taverna on the sand at the east end of Mikro beach, where the path from Platania ends."
+    description_el: "Ταβέρνα πάνω στην άμμο, στην ανατολική άκρη της παραλίας Μικρό, όπου τελειώνει το μονοπάτι από την Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: aramis-platania
+    category: cafe
+    name_el: "Aramis Καφέ & Σνακ Μπαρ"
+    name_en: "Aramis Cafe & Snack Bar"
+    aliases: ["Aramis", "Άραμις"]
+    description_en: "Café and snack bar in Platania."
+    description_el: "Καφέ και σνακ μπαρ στην Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: aiolos-mikro
+    category: bar
+    ratings: [{"source": "Tripadvisor", "value": 4.4, "count": 40, "url": "https://www.tripadvisor.com/Restaurant_Review-g6368964-d10750791-Reviews-Aiolos_Cafe_Bar_Restaurant-Mikro_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Αίολος Καφέ Μπαρ (Μικρό)"
+    name_en: "Aiolos Cafe Bar Restaurant (Mikro)"
+    aliases: ["Aiolos", "Αίολος", "Aiolos Mikro"]
+    description_en: "Café-bar with seafood near Mikro beach, close to Platania."
+    description_el: "Καφέ-μπαρ με θαλασσινά στην παραλία Μικρό, κοντά στην Πλατανιά."
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: argo-milina
+    category: restaurant
+    menu:
+      - {"section": "seafood", "name_en": "Grilled shrimp", "name_el": "Γαρίδες σχάρας", "from_reviews": true, "source_url": "https://www.tripadvisor.ca/Restaurant_Review-g1188095-d12740676-Reviews-Restaurant_Argo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+      - {"section": "salad", "name_en": "Argo salad", "name_el": "Σαλάτα Αργώ", "from_reviews": true, "source_url": "https://www.tripadvisor.ca/Restaurant_Review-g1188095-d12740676-Reviews-Restaurant_Argo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+      - {"section": "seafood", "name_en": "Octopus", "name_el": "Χταπόδι", "from_reviews": true, "source_url": "https://www.tripadvisor.ca/Restaurant_Review-g1188095-d12740676-Reviews-Restaurant_Argo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+      - {"section": "seafood", "name_en": "Grilled squid", "name_el": "Καλαμάρι σχάρας", "from_reviews": true, "source_url": "https://www.tripadvisor.ca/Restaurant_Review-g1188095-d12740676-Reviews-Restaurant_Argo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+      - {"section": "fish", "name_en": "Sea bass", "name_el": "Λαβράκι", "from_reviews": true, "source_url": "https://www.tripadvisor.ca/Restaurant_Review-g1188095-d12740676-Reviews-Restaurant_Argo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+      - {"section": "starter", "name_en": "Fava dip", "name_el": "Φάβα", "from_reviews": true, "source_url": "https://www.tripadvisor.ca/Restaurant_Review-g1188095-d12740676-Reviews-Restaurant_Argo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+    ratings: [{"source": "Restaurant Guru", "value": 4.8, "count": 961, "url": "https://restaurantguru.com/Milina", "checked_on": "2026-12-06"}]
+    name_el: "Εστιατόριο Αργώ"
+    name_en: "Argo Restaurant"
+    aliases: ["Argo", "Αργώ"]
+    description_en: "Seafood restaurant in Milina."
+    description_el: "Εστιατόριο με θαλασσινά στη Μηλίνα."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: gibraltar-milina
+    category: restaurant
+    ratings: [{"source": "Restaurant Guru", "value": 4.5, "count": 88, "url": "https://restaurantguru.com/Gibraltar-Cafe-Restaurant-Milina-Pelion-Milina", "checked_on": "2026-12-06"}]
+    name_el: "Ταβέρνα Γιβραλτάρ"
+    name_en: "Gibraltar Taverna"
+    aliases: ["Gibraltar", "Γιβραλτάρ"]
+    description_en: "Taverna and café in Milina."
+    description_el: "Ταβέρνα και καφέ στη Μηλίνα."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: pigkouinos-milina
+    category: restaurant
+    name_el: "Ο Πιγκουίνος"
+    name_en: "O Pigkouinos"
+    aliases: ["Pigkouinos", "Penguin", "Πιγκουίνος"]
+    description_en: "Fish taverna in Milina."
+    description_el: "Ψαροταβέρνα στη Μηλίνα."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: en-plo-milina
+    category: restaurant
+    menu:
+      - {"section": "starter", "name_en": "Saganaki cheese", "name_el": "Σαγανάκι", "price_eur": 8.0, "source_url": "http://enplomilina.com/menu/", "checked_on": "2026-12-06"}
+      - {"section": "starter", "name_en": "Tzatziki", "name_el": "Τζατζίκι", "price_eur": 6.5, "source_url": "http://enplomilina.com/menu/", "checked_on": "2026-12-06"}
+      - {"section": "drink", "name_en": "Beer", "name_el": "Μπύρα", "price_eur": 4.0, "unit_en": "0.5 l", "unit_el": "0,5 λ.", "source_url": "http://enplomilina.com/menu/", "checked_on": "2026-12-06"}
+      - {"section": "other", "name_en": "Bread and dip", "name_el": "Ψωμί και ντιπ", "price_eur": 1.0, "unit_en": "per person", "unit_el": "ανά άτομο", "source_url": "http://enplomilina.com/menu/", "checked_on": "2026-12-06"}
+    ratings: [{"source": "Tripadvisor", "value": 4.1, "count": 127, "url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d7072645-Reviews-En_Plo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Εν Πλω"
+    name_en: "En Plo"
+    aliases: ["En Plo Milina"]
+    description_en: "Restaurant in Milina."
+    description_el: "Εστιατόριο στη Μηλίνα."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: drosia-lafkos
+    category: restaurant
+    menu:
+      - {"section": "starter", "name_en": "Tirokafteri (spicy cheese dip)", "name_el": "Τυροκαυτερή", "from_reviews": true, "source_url": "https://www.tripadvisor.com/Restaurant_Review-g3526427-d6950557-Reviews-Taverna_Drosia-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+      - {"section": "main", "name_en": "Revithada (oven-baked chickpeas)", "name_el": "Ρεβιθάδα", "from_reviews": true, "source_url": "https://www.tripadvisor.com/Restaurant_Review-g3526427-d6950557-Reviews-Taverna_Drosia-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+      - {"section": "salad", "name_en": "Green salad", "name_el": "Πράσινη σαλάτα", "from_reviews": true, "source_url": "https://www.tripadvisor.com/Restaurant_Review-g3526427-d6950557-Reviews-Taverna_Drosia-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}
+    ratings: [{"source": "Tripadvisor", "value": 4.5, "count": 91, "url": "https://www.tripadvisor.com/Restaurant_Review-g3526427-d6950557-Reviews-Taverna_Drosia-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Ταβέρνα η Δροσιά"
+    name_en: "Taverna Drosia"
+    aliases: ["Drosia", "Δροσιά"]
+    description_en: "Taverna on the village square in Lafkos."
+    description_el: "Ταβέρνα στην πλατεία του χωριού στον Λαύκο."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: ki-opou-to-pei-lafkos
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 4.5, "count": 104, "url": "https://www.tripadvisor.co.nz/Restaurants-g3526427-c28-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Κι Όπου το Πει"
+    name_en: "Ki Opou To Pei"
+    aliases: []
+    description_en: "Restaurant in Lafkos."
+    description_el: "Εστιατόριο στον Λαύκο."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: magda-lafkos
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 4.6, "count": 12, "url": "https://www.tripadvisor.co.nz/Restaurants-g3526427-c28-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Ταβέρνα Μάγδα"
+    name_en: "Taverna Magda"
+    aliases: ["Magda", "Μάγδα"]
+    description_en: "Taverna in Lafkos."
+    description_el: "Ταβέρνα στον Λαύκο."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: aphrodite-lafkos
+    category: cafe
+    ratings: [{"source": "Tripadvisor", "value": 4.6, "count": 33, "url": "https://www.tripadvisor.com/Restaurant_Review-g3526427-d10744031-Reviews-Aphrodite_Cafe_Restaurant-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Αφροδίτη Καφέ-Εστιατόριο"
+    name_en: "Aphrodite Cafe-Restaurant"
+    aliases: ["Aphrodite", "Αφροδίτη"]
+    description_en: "Café-restaurant in Lafkos."
+    description_el: "Καφέ-εστιατόριο στον Λαύκο."
+    lat: 39.17795
+    lon: 23.24665
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: klimataria-leonida-argalasti
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 4.5, "count": 13, "url": "https://www.tripadvisor.com/Restaurants-g966801-c23-Argalasti_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Η Κληματαριά του Λεωνίδα"
+    name_en: "Klimataria tou Leonida"
+    aliases: ["Klimataria", "Κληματαριά"]
+    description_en: "Taverna in Argalasti."
+    description_el: "Ταβέρνα στην Αργαλαστή."
+    lat: 39.2262
+    lon: 23.2183
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: koinotiko-argalasti
+    category: restaurant
+    ratings: [{"source": "Tripadvisor", "value": 4.4, "count": 22, "url": "https://www.tripadvisor.com/Restaurants-g966801-c23-Argalasti_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    name_el: "Το Κοινοτικό"
+    name_en: "To Koinotiko"
+    aliases: ["Koinotiko", "Κοινοτικό"]
+    description_en: "Taverna in Argalasti."
+    description_el: "Ταβέρνα στην Αργαλαστή."
+    lat: 39.2262
+    lon: 23.2183
     access_kind: centre
     review_status: unverified
     checked_on: 2026-12-06
@@ -176,8 +2215,622 @@ places:
     name_el: Μετέωρα
     name_en: Meteora
     aliases: [Meteora monasteries, Μονές Μετεώρων]
+    description_en: "Monasteries on rock pillars in western Thessaly."
+    description_el: "Μοναστήρια πάνω σε βράχους στη Δυτική Θεσσαλία."
     lat: 39.7217
     lon: 21.6306
     review_status: unverified
     checked_on: 2026-12-06
     source_id: osm
+
+# Public transport. Bus times are copied from the official KTEL Magnesia winter
+# timetable (source ktel-pelion-winter-2026): "outbound" = departures from Volos,
+# "inbound" = departures from the village. Weekdays use Monday = 0; the timetable's
+# daily column is read as Monday–Friday because Saturday and Sunday have their own.
+# Ferries and sea taxis have no fixed timetable here: the summary gives frequency.
+# Add the summer timetable (from late June) when KTEL publishes it.
+connections:
+
+  - id: ktel-volos-platania
+    mode: bus
+    from_id: volos
+    to_id: platania-village
+    summary_en: "Leaves from the KTEL intercity bus station in Volos. Buy tickets at the station or on board. Winter timetable; the summer timetable usually starts in late June."
+    summary_el: "Αναχωρεί από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο. Εισιτήρια στον σταθμό ή στο λεωφορείο. Χειμερινά δρομολόγια· τα θερινά ξεκινούν συνήθως τέλη Ιουνίου."
+    phone: 24210 33254, 24210 25527
+    timetables:
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "01234",
+         outbound: ["04:15", "12:30"], inbound: ["07:15", "15:15"]}
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "56",
+         outbound: ["12:30"], inbound: ["15:15"]}
+    review_status: unverified
+    source_id: ktel-pelion-winter-2026
+    checked_on: 2026-12-06
+
+  - id: ktel-volos-promyri
+    mode: bus
+    from_id: volos
+    to_id: promyri
+    summary_en: "Leaves from the KTEL intercity bus station in Volos. Buy tickets at the station or on board. Winter timetable; the summer timetable usually starts in late June."
+    summary_el: "Αναχωρεί από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο. Εισιτήρια στον σταθμό ή στο λεωφορείο. Χειμερινά δρομολόγια· τα θερινά ξεκινούν συνήθως τέλη Ιουνίου."
+    phone: 24210 33254, 24210 25527
+    timetables:
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "01234",
+         outbound: ["04:15", "12:30", "16:30"], inbound: ["07:30", "16:10", "19:00"]}
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "56",
+         outbound: ["12:30"], inbound: ["16:10"]}
+    review_status: unverified
+    source_id: ktel-pelion-winter-2026
+    checked_on: 2026-12-06
+
+  - id: ktel-volos-argalasti
+    mode: bus
+    from_id: volos
+    to_id: argalasti
+    summary_en: "Leaves from the KTEL intercity bus station in Volos. Buy tickets at the station or on board. Winter timetable; the summer timetable usually starts in late June."
+    summary_el: "Αναχωρεί από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο. Εισιτήρια στον σταθμό ή στο λεωφορείο. Χειμερινά δρομολόγια· τα θερινά ξεκινούν συνήθως τέλη Ιουνίου."
+    phone: 24210 33254, 24210 25527
+    timetables:
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "01234",
+         outbound: ["04:00", "04:15", "06:30", "12:30", "14:30", "16:30"], inbound: ["08:15", "10:00", "15:00", "17:00", "19:00", "19:30"]}
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "56",
+         outbound: ["12:30", "14:30"], inbound: ["17:00", "19:00"]}
+    review_status: unverified
+    source_id: ktel-pelion-winter-2026
+    checked_on: 2026-12-06
+
+  - id: ktel-volos-milina
+    mode: bus
+    from_id: volos
+    to_id: milina
+    summary_en: "Leaves from the KTEL intercity bus station in Volos. Buy tickets at the station or on board. Winter timetable; the summer timetable usually starts in late June. Lafkos is not listed separately: ask KTEL whether these buses stop there."
+    summary_el: "Αναχωρεί από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο. Εισιτήρια στον σταθμό ή στο λεωφορείο. Χειμερινά δρομολόγια· τα θερινά ξεκινούν συνήθως τέλη Ιουνίου. Ο Λαύκος δεν αναφέρεται χωριστά: ρωτήστε το ΚΤΕΛ αν σταματούν εκεί."
+    phone: 24210 33254, 24210 25527
+    timetables:
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "01234",
+         outbound: ["04:00", "12:30", "14:30"], inbound: ["07:40", "14:45", "16:30", "18:40"]}
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "56",
+         outbound: ["12:30", "14:30"], inbound: ["16:30", "18:40"]}
+    review_status: unverified
+    source_id: ktel-pelion-winter-2026
+    checked_on: 2026-12-06
+
+  - id: ktel-volos-trikeri
+    mode: bus
+    from_id: volos
+    to_id: trikeri
+    summary_en: "Leaves from the KTEL intercity bus station in Volos. Buy tickets at the station or on board. Winter timetable; the summer timetable usually starts in late June."
+    summary_el: "Αναχωρεί από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο. Εισιτήρια στον σταθμό ή στο λεωφορείο. Χειμερινά δρομολόγια· τα θερινά ξεκινούν συνήθως τέλη Ιουνίου."
+    phone: 24210 33254, 24210 25527
+    timetables:
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "01234",
+         outbound: ["04:00", "14:30"], inbound: ["07:00", "18:00"]}
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "56",
+         outbound: ["14:30"], inbound: ["18:00"]}
+    review_status: unverified
+    source_id: ktel-pelion-winter-2026
+    checked_on: 2026-12-06
+
+  - id: ktel-volos-tsagarada
+    mode: bus
+    from_id: volos
+    to_id: tsagarada
+    summary_en: "Leaves from the KTEL intercity bus station in Volos. Buy tickets at the station or on board. Winter timetable; the summer timetable usually starts in late June."
+    summary_el: "Αναχωρεί από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο. Εισιτήρια στον σταθμό ή στο λεωφορείο. Χειμερινά δρομολόγια· τα θερινά ξεκινούν συνήθως τέλη Ιουνίου."
+    phone: 24210 33254, 24210 25527
+    timetables:
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "01234",
+         outbound: ["05:30", "08:30", "13:30"], inbound: ["08:00", "14:45"]}
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "56",
+         outbound: ["08:30"], inbound: ["14:45"]}
+    review_status: unverified
+    source_id: ktel-pelion-winter-2026
+    checked_on: 2026-12-06
+
+  - id: ktel-volos-makrinitsa
+    mode: bus
+    from_id: volos
+    to_id: makrinitsa
+    summary_en: "Leaves from the KTEL intercity bus station in Volos. Buy tickets at the station or on board. Winter timetable; the summer timetable usually starts in late June. Only one direct evening bus on weekdays; buses to nearby Portaria run more often."
+    summary_el: "Αναχωρεί από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο. Εισιτήρια στον σταθμό ή στο λεωφορείο. Χειμερινά δρομολόγια· τα θερινά ξεκινούν συνήθως τέλη Ιουνίου. Μόνο ένα απευθείας βραδινό δρομολόγιο τις καθημερινές· προς την κοντινή Πορταριά υπάρχουν περισσότερα."
+    phone: 24210 33254, 24210 25527
+    timetables:
+      - {valid_from: 2026-09-11, valid_to: 2027-06-21, weekdays: "01234",
+         outbound: ["21:00"], inbound: ["21:45"]}
+    review_status: unverified
+    source_id: ktel-pelion-winter-2026
+    checked_on: 2026-12-06
+
+  - id: ktel-volos-airport
+    mode: bus
+    from_id: volos
+    to_id: volos-airport
+    duration_min: 50
+    duration_max: 60
+    summary_en: "Timed to flights: buses leave the KTEL intercity station in Volos about 2 hours before each departure and meet arrivals, mostly in the charter season (spring to autumn). Fare about €5 (confirm with KTEL). Info: 24210 33254."
+    summary_el: "Συνδέονται με τις πτήσεις: τα λεωφορεία φεύγουν από τον σταθμό του υπεραστικού ΚΤΕΛ στον Βόλο περίπου 2 ώρες πριν από κάθε αναχώρηση και περιμένουν τις αφίξεις, κυρίως την περίοδο των τσάρτερ (άνοιξη έως φθινόπωρο). Εισιτήριο περίπου €5 (επιβεβαιώστε με το ΚΤΕΛ). Πληροφορίες: 24210 33254."
+    phone: 24210 33254, 24210 25527
+    review_status: unverified
+    source_id: ktel-airport-2026
+    checked_on: 2026-12-06
+  - id: athens-airport-volos
+    mode: bus
+    from_id: volos
+    to_id: athens-airport
+    duration_min: 300
+    duration_max: 390
+    summary_en: "No direct bus. From the airport take the X93 express bus to the Athens intercity bus terminal (about 1 hour, every 40 minutes or so), then a KTEL Magnesia bus to Volos (about 4 hours, roughly every 2–3 hours). Athens' intercity terminals are moving to the new Eleonas terminal: check where Volos buses leave. Train alternative: Athens–Larissa, then the Larissa–Volos train (about 50 minutes); one direct Athens–Volos train a day."
+    summary_el: "Δεν υπάρχει απευθείας λεωφορείο. Από το αεροδρόμιο πάρτε το Χ93 ως τον σταθμό υπεραστικών λεωφορείων της Αθήνας (περίπου 1 ώρα, κάθε 40 λεπτά περίπου) και μετά λεωφορείο ΚΤΕΛ Μαγνησίας για Βόλο (περίπου 4 ώρες, κάθε 2–3 ώρες περίπου). Οι σταθμοί ΚΤΕΛ της Αθήνας μεταφέρονται στον νέο σταθμό του Ελαιώνα: ελέγξτε από πού φεύγουν τα λεωφορεία για Βόλο. Εναλλακτικά τρένο Αθήνα–Λάρισα και μετά Λάρισα–Βόλος (περίπου 50 λεπτά)· ένα απευθείας τρένο Αθήνα–Βόλος την ημέρα."
+    review_status: unverified
+    source_id: wiki-kifissos
+    checked_on: 2026-12-06
+  - id: thessaloniki-airport-volos
+    mode: bus
+    from_id: volos
+    to_id: thessaloniki-airport
+    duration_min: 240
+    duration_max: 280
+    summary_en: "No direct bus. From the airport take bus 01X to the KTEL Macedonia intercity station (about 50 minutes, every 20–25 minutes, 06:10–22:40), then a KTEL bus to Volos (roughly every 2–3 hours). Train alternative: Thessaloniki–Larissa (about 1½ hours), then Larissa–Volos (about 50 minutes); some trains run through to Volos."
+    summary_el: "Δεν υπάρχει απευθείας λεωφορείο. Από το αεροδρόμιο πάρτε το 01Χ ως τον σταθμό ΚΤΕΛ Μακεδονία (περίπου 50 λεπτά, κάθε 20–25 λεπτά, 06:10–22:40) και μετά λεωφορείο ΚΤΕΛ για Βόλο (κάθε 2–3 ώρες περίπου). Εναλλακτικά τρένο Θεσσαλονίκη–Λάρισα (περίπου 1½ ώρα) και μετά Λάρισα–Βόλος (περίπου 50 λεπτά)· ορισμένα τρένα πάνε απευθείας ως τον Βόλο."
+    review_status: unverified
+    source_id: skg-01x
+    checked_on: 2026-12-06
+  - id: ferry-volos-skiathos
+    mode: ferry
+    operator: Seajets / Blue Star / Aegean Flying Dolphins
+    from_id: volos
+    to_id: skiathos
+    duration_min: 75
+    duration_max: 165
+    summary_en: "Daily in season. Seajets, Blue Star Ferries and Aegean Flying Dolphins. In summer up to four sailings a day to Skiathos (first around 07:30, last around 18:15); fewer in winter. Fast boats are quicker; conventional ferries carry cars. Book online or at the agencies on the Volos waterfront."
+    summary_el: "Καθημερινά την περίοδο. Seajets, Blue Star Ferries και Aegean Flying Dolphins. Το καλοκαίρι έως τέσσερα δρομολόγια την ημέρα για Σκιάθο (πρώτο γύρω στις 07:30, τελευταίο γύρω στις 18:15)· λιγότερα τον χειμώνα. Τα ταχύπλοα είναι πιο γρήγορα· τα συμβατικά πλοία παίρνουν αυτοκίνητα. Εισιτήρια online ή στα πρακτορεία στην παραλία του Βόλου."
+    review_status: unverified
+    source_id: visit-platanias-info
+    checked_on: 2026-12-06
+
+  - id: ferry-volos-skopelos
+    mode: ferry
+    operator: Seajets / Blue Star / Aegean Flying Dolphins
+    from_id: volos
+    to_id: skopelos
+    duration_min: 140
+    duration_max: 230
+    summary_en: "Usually via Skiathos; some boats also call at Glossa (Loutraki). Seajets, Blue Star Ferries and Aegean Flying Dolphins. In summer up to four sailings a day to Skiathos (first around 07:30, last around 18:15); fewer in winter. Fast boats are quicker; conventional ferries carry cars. Book online or at the agencies on the Volos waterfront."
+    summary_el: "Συνήθως μέσω Σκιάθου· κάποια δρομολόγια πιάνουν και Γλώσσα (Λουτράκι). Seajets, Blue Star Ferries και Aegean Flying Dolphins. Το καλοκαίρι έως τέσσερα δρομολόγια την ημέρα για Σκιάθο (πρώτο γύρω στις 07:30, τελευταίο γύρω στις 18:15)· λιγότερα τον χειμώνα. Τα ταχύπλοα είναι πιο γρήγορα· τα συμβατικά πλοία παίρνουν αυτοκίνητα. Εισιτήρια online ή στα πρακτορεία στην παραλία του Βόλου."
+    review_status: unverified
+    source_id: ferryhopper-volos
+    checked_on: 2026-12-06
+
+  - id: ferry-volos-alonissos
+    mode: ferry
+    operator: Seajets / Blue Star / Aegean Flying Dolphins
+    from_id: volos
+    to_id: alonissos
+    duration_min: 180
+    duration_max: 285
+    summary_en: "Via Skiathos and Skopelos to Patitiri; plan at least one night. Seajets, Blue Star Ferries and Aegean Flying Dolphins. In summer up to four sailings a day to Skiathos (first around 07:30, last around 18:15); fewer in winter. Fast boats are quicker; conventional ferries carry cars. Book online or at the agencies on the Volos waterfront."
+    summary_el: "Μέσω Σκιάθου και Σκοπέλου ως το Πατητήρι· υπολογίστε τουλάχιστον μία διανυκτέρευση. Seajets, Blue Star Ferries και Aegean Flying Dolphins. Το καλοκαίρι έως τέσσερα δρομολόγια την ημέρα για Σκιάθο (πρώτο γύρω στις 07:30, τελευταίο γύρω στις 18:15)· λιγότερα τον χειμώνα. Τα ταχύπλοα είναι πιο γρήγορα· τα συμβατικά πλοία παίρνουν αυτοκίνητα. Εισιτήρια online ή στα πρακτορεία στην παραλία του Βόλου."
+    review_status: unverified
+    source_id: ferryhopper-volos
+    checked_on: 2026-12-06
+
+  - id: sea-taxi-platania-skiathos
+    mode: sea_taxi
+    from_id: platania-village
+    to_id: skiathos
+    summary_en: "No scheduled ferry from Platania. In summer, private sea taxis leave the Platania jetty on request (also for Mikro, Trikeri and Alatas islet); agree time and price with the skipper. The shortest crossing to Skiathos is from Katigiorgis, about 15 minutes."
+    summary_el: "Δεν υπάρχει τακτικό πλοίο από την Πλατανιά. Το καλοκαίρι ιδιωτικά θαλάσσια ταξί φεύγουν από το μόλο της Πλατανιάς κατόπιν συνεννόησης (και για Μικρό, Τρίκερι και νησίδα Αλάτας)· συμφωνήστε ώρα και τιμή με τον καπετάνιο. Η πιο σύντομη διαδρομή για Σκιάθο είναι από τον Κατηγιώργη, περίπου 15 λεπτά."
+    review_status: unverified
+    source_id: visit-platanias-info
+    checked_on: 2026-12-06
+
+# Events. Church feasts fall on the same date every year (annual: true); dates are
+# from the 2026 South Pelion festival list. Sports events repeat yearly but the 2027
+# dates are not announced yet (date_confirmed: false shows them as "expected").
+events:
+
+  - id: argalasti-petros-pavlos
+    kind: festival
+    name_en: "Feast of Saints Peter and Paul"
+    name_el: "Πανηγύρι Αγίων Πέτρου και Παύλου"
+    place_id: argalasti
+    start: 2027-06-29
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: neochori-anargyroi
+    kind: festival
+    name_en: "Feast of the Holy Unmercenaries (Agioi Anargyroi)"
+    name_el: "Πανηγύρι Αγίων Αναργύρων"
+    place_id: neochori
+    start: 2027-06-30
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: vyzitsa-apostoloi
+    kind: festival
+    name_en: "Feast of the Holy Apostles"
+    name_el: "Πανηγύρι Αγίων Αποστόλων"
+    place_id: vyzitsa
+    start: 2027-06-30
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: platania-anargyroi
+    kind: festival
+    name_en: "Feast of Agioi Anargyroi"
+    name_el: "Πανηγύρι Αγίων Αναργύρων"
+    place_id: platania-village
+    start: 2027-07-01
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: pinakates-agia-kyriaki
+    kind: festival
+    name_en: "Feast of Agia Kyriaki"
+    name_el: "Πανηγύρι Αγίας Κυριακής"
+    place_id: pinakates
+    start: 2027-07-06
+    end: 2027-07-07
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: afissos-agia-marina
+    kind: festival
+    name_en: "Feast of Agia Marina"
+    name_el: "Πανηγύρι Αγίας Μαρίνας"
+    place_id: afissos
+    start: 2027-07-17
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: argalasti-profitis-ilias
+    kind: festival
+    name_en: "Feast of the Prophet Elijah"
+    name_el: "Πανηγύρι Προφήτη Ηλία"
+    place_id: argalasti
+    start: 2027-07-19
+    end: 2027-07-20
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: agios-georgios-profitis-ilias
+    kind: festival
+    name_en: "Feast of the Prophet Elijah"
+    name_el: "Πανηγύρι Προφήτη Ηλία"
+    place_id: agios-georgios-nileias
+    start: 2027-07-19
+    end: 2027-07-20
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: afetes-profitis-ilias
+    kind: festival
+    name_en: "Feast of the Prophet Elijah"
+    name_el: "Πανηγύρι Προφήτη Ηλία"
+    place_id: afetes
+    start: 2027-07-21
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: lafkos-agia-paraskevi
+    kind: festival
+    name_en: "Feast of Agia Paraskevi"
+    name_el: "Πανηγύρι Αγίας Παρασκευής"
+    place_id: lafkos
+    start: 2027-07-26
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: milies-agia-paraskevi
+    kind: festival
+    name_en: "Feast of Agia Paraskevi"
+    name_el: "Πανηγύρι Αγίας Παρασκευής"
+    place_id: milies
+    start: 2027-07-26
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: kalamos-agia-paraskevi
+    kind: festival
+    name_en: "Feast of Agia Paraskevi"
+    name_el: "Πανηγύρι Αγίας Παρασκευής"
+    place_id: kalamos
+    start: 2027-07-26
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: lefokastro-panteleimon
+    kind: festival
+    name_en: "Feast of Agios Panteleimon"
+    name_el: "Πανηγύρι Αγίου Παντελεήμονα"
+    place_id: lefokastro
+    start: 2027-07-27
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: palaio-trikeri-fishermen
+    kind: festival
+    name_en: "Fishermen's Night"
+    name_el: "Ψαράδικη Βραδιά"
+    place_id: palaio-trikeri
+    start: 2027-08-01
+    annual: false
+    date_confirmed: true
+    when_en: "First Sunday of August (2027-08-01)"
+    when_el: "Πρώτη Κυριακή του Αυγούστου (2027-08-01)"
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: afetes-fruit-festival
+    kind: culture
+    name_en: "Fruit Festival"
+    name_el: "Γιορτή Φρούτων"
+    place_id: afetes
+    start: 2027-08-01
+    end: 2027-08-10
+    annual: true
+    date_confirmed: false
+    when_en: "Early August (first ten days)"
+    when_el: "Αρχές Αυγούστου (πρώτο δεκαήμερο)"
+    description_en: "Local summer celebration with music and local products."
+    description_el: "Τοπική καλοκαιρινή γιορτή με μουσική και τοπικά προϊόντα."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: kalamaki-stone-festival
+    kind: culture
+    name_en: "Stone Festival"
+    name_el: "Γιορτή Πέτρας"
+    place_id: kalamaki
+    start: 2027-08-01
+    end: 2027-08-15
+    annual: true
+    date_confirmed: false
+    when_en: "First half of August"
+    when_el: "Πρώτο δεκαπενθήμερο του Αυγούστου"
+    description_en: "Local summer celebration with music and local products."
+    description_el: "Τοπική καλοκαιρινή γιορτή με μουσική και τοπικά προϊόντα."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: chorto-angelini-festival
+    kind: culture
+    name_en: "Angelini Foundation Festival"
+    name_el: "Φεστιβάλ Ιδρύματος Αγγελίνη"
+    place_id: chorto
+    start: 2027-07-01
+    end: 2027-08-31
+    annual: true
+    date_confirmed: false
+    when_en: "July–August"
+    when_el: "Ιούλιος–Αύγουστος"
+    description_en: "Summer cultural festival."
+    description_el: "Θερινό πολιτιστικό φεστιβάλ."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: promyri-panagia
+    kind: festival
+    name_en: "Feast of the Dormition (Panagia)"
+    name_el: "Πανηγύρι της Παναγίας"
+    place_id: promyri
+    start: 2027-08-15
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: neochori-panagia
+    kind: festival
+    name_en: "Feast of the Dormition (Panagia)"
+    name_el: "Πανηγύρι της Παναγίας"
+    place_id: neochori
+    start: 2027-08-15
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: lyri-panagia
+    kind: festival
+    name_en: "Feast of the Panagia"
+    name_el: "Πανηγύρι της Παναγίας"
+    place_id: lyri
+    start: 2027-08-23
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: syki-prodromos
+    kind: festival
+    name_en: "Feast of Saint John the Baptist"
+    name_el: "Πανηγύρι Τιμίου Προδρόμου"
+    place_id: syki
+    start: 2027-08-29
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: agios-georgios-taxiarches
+    kind: festival
+    name_en: "Feast of the Archangels (Taxiarches)"
+    name_el: "Πανηγύρι Ταξιαρχών"
+    place_id: agios-georgios-nileias
+    start: 2027-09-05
+    end: 2027-09-06
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: paltsi-taxiarches
+    kind: festival
+    name_en: "Feast of the Archangels (Taxiarches)"
+    name_el: "Πανηγύρι Ταξιαρχών"
+    place_id: paltsi
+    start: 2027-09-06
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: mousgies-panagia
+    kind: festival
+    name_en: "Nativity of the Virgin"
+    name_el: "Πανηγύρι Γενεσίου της Θεοτόκου"
+    place_id: mousgies
+    start: 2027-09-08
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: lafkos-panagia
+    kind: festival
+    name_en: "Feast of the Panagia"
+    name_el: "Πανηγύρι της Παναγίας"
+    place_id: lafkos
+    start: 2027-09-08
+    end: 2027-09-10
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: pinakates-stavros
+    kind: festival
+    name_en: "Feast of the Holy Cross"
+    name_el: "Πανηγύρι Τιμίου Σταυρού"
+    place_id: pinakates
+    start: 2027-09-14
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: kato-gatzea-stavros
+    kind: festival
+    name_en: "Feast of the Holy Cross"
+    name_el: "Πανηγύρι Τιμίου Σταυρού"
+    place_id: kato-gatzea
+    start: 2027-09-14
+    annual: true
+    date_confirmed: true
+    description_en: "Church service followed by a village feast with live traditional music, dancing, tsipouro, wine and local food."
+    description_el: "Λειτουργία και πανηγύρι με ζωντανή παραδοσιακή μουσική, χορό, τσίπουρο, κρασί και τοπικά φαγητά."
+    source_id: dnpiliou-festivals-2026
+    checked_on: 2026-12-06
+
+  - id: go-milina-alatas
+    kind: sport
+    name_en: "Go Milina – Alatas open-water swim"
+    name_el: "Go Milina – Αλάτας (κολύμβηση ανοιχτής θάλασσας)"
+    place_id: milina
+    start: 2026-09-27
+    annual: true
+    date_confirmed: false
+    description_en: "Open-water swim from Milina with 8.5 km, 3 km and 1.5 km races."
+    description_el: "Κολύμβηση ανοιχτής θάλασσας από τη Μηλίνα με αγώνες 8,5, 3 και 1,5 χλμ."
+    source_id: irun-calendar-2026
+    checked_on: 2026-12-06
+
+  - id: ultra-pelion-trail
+    kind: sport
+    name_en: "Ultra Pelion Trail"
+    name_el: "Ultra Pelion Trail"
+    place_id: hania
+    start: 2026-08-30
+    annual: true
+    date_confirmed: false
+    description_en: "Mountain trail race with 23 km (1,350 m ascent) and 10 km (600 m ascent) courses, start and finish at Hania."
+    description_el: "Ορεινός αγώνας με διαδρομές 23 χλμ. (1.350 μ. ανάβαση) και 10 χλμ. (600 μ.), αφετηρία και τερματισμός στα Χάνια."
+    source_id: ultra-pelion-trail
+    checked_on: 2026-12-06
+
+  - id: agriolefkes-race
+    kind: sport
+    name_en: "Agriolefkes mountain race"
+    name_el: "Αγώνας ορεινού δρόμου «Αγριολεύκες»"
+    place_id: hania
+    start: 2026-11-22
+    annual: true
+    date_confirmed: false
+    description_en: "Mountain running event with 5 km and 10 km courses at the Pelion ski centre."
+    description_el: "Αγώνας ορεινού τρεξίματος με διαδρομές 5 και 10 χλμ. στο Χιονοδρομικό Κέντρο Πηλίου."
+    source_id: agriolefkes-2026
+    checked_on: 2026-12-06

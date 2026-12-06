@@ -8,12 +8,15 @@ import threading
 from collections import OrderedDict
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
+from . import monitor, personalize
+from .admin import AdminStore
+from .i18n import t
 from .catalog.repository import Catalog, SqliteCatalog
 from .config import Settings, get_settings
 from .guide import Guide
@@ -25,6 +28,14 @@ from .speech.tts import SynthesisError, TextToSpeech, build_tts
 
 log = logging.getLogger(__name__)
 WEB_DIR = Path(__file__).parent / "web"
+
+
+class AdminLogin(BaseModel):
+    password: str = Field(min_length=1, max_length=200)
+
+
+class AdminSettings(BaseModel):
+    show_all_answers: bool | None = None
 
 
 class SpeakRequest(BaseModel):
@@ -61,6 +72,8 @@ def create_app(
     tts: TextToSpeech | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
+    monitor.install(settings.monitoring.buffer,
+                    settings.resolve_path(settings.monitoring.file) if settings.monitoring.file else None)
     catalog = catalog or SqliteCatalog(settings.resolve_path(settings.catalog.path))
 
     def find_names(text: str) -> list[tuple[str, str]]:
@@ -75,6 +88,16 @@ def create_app(
 
     app = FastAPI(title="Camping Louisa local guide", docs_url=None, redoc_url=None)
     app.state.guide = guide
+    log.info("startup catalog=%s places=%d llm=%s routing=%s stt=%s tts=%s languages=%s",
+             catalog.snapshot_date(), len(catalog.all_places()), extractor.name, router.name,
+             stt.available(), getattr(tts, "name", "none"), ",".join(settings.languages.released))
+    admin = AdminStore(settings.resolve_path(settings.admin.path))
+    app.state.admin = admin
+
+    def require_admin(authorization: str | None) -> None:
+        token = (authorization or "").removeprefix("Bearer ").strip()
+        if not admin.valid(token):
+            raise HTTPException(401, "admin login required")
 
     @app.get("/health")
     def health() -> dict:
@@ -104,7 +127,46 @@ def create_app(
             "origins": origins,
             "voice_input": stt.available(),
             "voice_output": tts.available(),
+            "ui": {**admin.settings(), "idle_reset_minutes": settings.kiosk.idle_reset_minutes},
         }
+
+    @app.get("/api/start")
+    def start(lang: str = "en") -> dict:
+        """Start-screen tiles: topics with the quick questions asked before answering."""
+        lang = lang if lang in settings.languages.released else settings.languages.default
+        return {"title": t(lang, "start_title"), "topics": personalize.start_topics(lang)}
+
+    @app.post("/api/admin/login")
+    def admin_login(body: AdminLogin) -> dict:
+        if not admin.password_set():
+            raise HTTPException(503, "admin password not set: run scripts/set_admin_password.py")
+        token = admin.login(body.password)
+        log.info("admin login %s", "ok" if token else ("locked" if admin.locked() else "failed"))
+        if token is None:
+            raise HTTPException(429 if admin.locked() else 401,
+                                "too many attempts, wait a minute" if admin.locked() else "wrong password")
+        return {"token": token, "settings": admin.settings()}
+
+    @app.get("/api/admin/settings")
+    def admin_get(authorization: str | None = Header(default=None)) -> dict:
+        require_admin(authorization)
+        return admin.settings()
+
+    @app.post("/api/admin/settings")
+    def admin_set(body: AdminSettings, authorization: str | None = Header(default=None)) -> dict:
+        require_admin(authorization)
+        changes = body.model_dump(exclude_none=True)
+        log.info("admin settings changed %s", changes)
+        return admin.update(changes)
+
+    @app.get("/api/admin/logs")
+    def admin_logs(since: int = 0, level: str = "", limit: int = 500,
+                   authorization: str | None = Header(default=None)) -> dict:
+        """Monitoring log lines after sequence number `since` (admin only), for the live log view."""
+        require_admin(authorization)
+        buf = monitor.handler()
+        items = buf.since(since, level or None, max(1, min(limit, 2000))) if buf else []
+        return {"items": items, "last": buf.seq if buf else 0}
 
     @app.post("/chat", response_model=ChatResponse)
     def chat(req: ChatRequest) -> ChatResponse:
@@ -143,9 +205,25 @@ def create_app(
             raise HTTPException(503, "speech output unavailable") from exc
         return Response(content=audio, media_type="audio/wav")
 
+    @app.middleware("http")
+    async def revalidate_ui(request, call_next):
+        # Browsers must re-check the page, script and stylesheet on every load (cheap: unchanged
+        # files answer 304 via ETag), so an updated guide is never hidden behind a cached copy.
+        response = await call_next(request)
+        if request.url.path == "/" or request.url.path.startswith("/static/"):
+            response.headers["Cache-Control"] = "no-cache"
+        return response
+
+    @app.get("/_close_popup")
+    def close_popup() -> Response:
+        return Response("<!doctype html><title>…</title>", media_type="text/html")
+
     @app.get("/")
     def index() -> FileResponse:
         return FileResponse(WEB_DIR / "index.html")
 
     app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
+    # check_dir=False: the guide still starts before any photos have been added.
+    app.mount("/photos", StaticFiles(directory=settings.resolve_path(settings.catalog.photos_dir), check_dir=False),
+              name="photos")
     return app
