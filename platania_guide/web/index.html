@@ -21,6 +21,7 @@
         <span data-i18n="origin">Start from</span>
         <select id="origin"></select>
       </label>
+      <button type="button" id="previous" class="reset-btn" data-i18n="previous" disabled>← Previous</button>
       <button type="button" id="reset" class="reset-btn" data-i18n="newStart">⟲ New start</button>
       <button type="button" id="admin-open" class="admin-link" data-i18n-title="admin" title="Admin"
               aria-haspopup="dialog">⚙</button>
@@ -30,17 +31,23 @@
   <main>
     <section id="start" class="start" aria-labelledby="start-title">
       <div id="start-flags" class="flags" role="group" aria-label="Language"></div>
-      <p id="start-title" class="start-title"></p>
+      <div id="start-intro" class="start-intro">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/static/e-receptionist.png">
+          <img src="/static/e-receptionist.gif" width="195" height="200" alt="">
+        </picture>
+        <p id="start-title" class="start-title"></p>
+      </div>
       <div id="start-topics" class="start-topics"></div>
       <div id="start-wizard" class="wizard" hidden>
         <div class="wizard-head">
           <span id="wizard-topic" class="wizard-topic"></span>
           <span id="wizard-step" class="wizard-step"></span>
         </div>
+        <progress id="wizard-progress" class="wizard-progress" aria-labelledby="wizard-step"></progress>
         <p id="wizard-question" class="wizard-question"></p>
         <div id="wizard-options" class="fu-chips"></div>
         <div class="wizard-actions">
-          <button type="button" id="wizard-back" class="wizard-link" data-i18n="back">← Topics</button>
           <button type="button" id="wizard-skip" class="wizard-link" data-i18n="skip">Skip</button>
           <button type="button" id="wizard-next" class="apply" data-i18n="next" hidden>Next →</button>
         </div>
@@ -55,7 +62,10 @@
     <button type="button" id="mic" class="icon" aria-pressed="false" title="Hold to talk" data-i18n-title="mic">🎤</button>
     <textarea id="message" rows="2" maxlength="800" required data-i18n-placeholder="placeholder"
               placeholder="Ask about beaches, villages, food, directions or costs…"></textarea>
+    <button type="button" id="keyboard-toggle" class="icon" aria-expanded="false"
+            aria-controls="keyboard" aria-label="On-screen keyboard" title="On-screen keyboard">⌨</button>
     <button type="submit" id="send" data-i18n="send">Send</button>
+    <div id="keyboard" role="group" aria-labelledby="keyboard-toggle" hidden></div>
   </form>
 
   <dialog id="admin-dialog" aria-labelledby="admin-title">
@@ -110,6 +120,7 @@
   </template>
 
   <script src="/static/ui-i18n.js"></script>
+  <script src="/static/keyboard.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>

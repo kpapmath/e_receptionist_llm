@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 import threading
 from dataclasses import dataclass
@@ -11,7 +12,9 @@ from typing import Protocol
 
 from ..text import search_key
 from .db import LATEST_VERSION, connect_ro
+from .establishments import EstablishmentProfile
 from .food import link_food
+from .review_analytics import ReviewInsight
 from .models import (Connection, Event, MenuItem, Notice, OpeningHours, Photo, Place, Price, Rating, Source,
                      Timetable)
 
@@ -41,9 +44,13 @@ class SqliteCatalog:
         self._conn = connect_ro(path)
         self._lock = threading.Lock()
         version = self._conn.execute("PRAGMA user_version").fetchone()[0]
-        if version != LATEST_VERSION:
+        if version not in (13, 14, LATEST_VERSION):
             raise RuntimeError(f"Catalog schema v{version}, app expects v{LATEST_VERSION}. Rebuild the catalog.")
         self._places = self._load_places()
+        if version >= 14:
+            self._load_beach_profiles()
+        if version >= 15:
+            self._load_establishments()
         self._alias_keys = self._load_aliases()
         self._connections = self._load_connections()
         self._events = [Event.model_validate(dict(r)) for r in self._rows("SELECT * FROM events ORDER BY start, id")]
@@ -102,6 +109,25 @@ class SqliteCatalog:
         link_food(places)
         return places
 
+    def _load_beach_profiles(self) -> None:
+        from .beaches import BeachProfile, FacilityEvidence
+
+        evidence = {}
+        for row in self._rows("SELECT * FROM beach_evidence ORDER BY id"):
+            evidence.setdefault((row["beach_id"], row["section_id"]), []).append(
+                FacilityEvidence.model_validate({**json.loads(row["metadata"]), "attribute": row["attribute"],
+                                                 "source_id": row["source_id"], "available": row["available"]}))
+        sections = {}
+        for row in self._rows("SELECT * FROM beach_sections ORDER BY id"):
+            sections.setdefault(row["beach_id"], []).append(
+                {**json.loads(row["metadata"]), "id": row["id"], "venue_id": row["venue_id"],
+                 "evidence": evidence.get((row["beach_id"], row["id"]), [])})
+        for row in self._rows("SELECT * FROM beach_profiles"):
+            beach = self._places[row["beach_id"]]
+            beach.beach_profile = BeachProfile.model_validate(
+                {**json.loads(row["metadata"]), "evidence": evidence.get((beach.id, None), []),
+                 "sections": sections.get(beach.id, [])})
+
     def _load_connections(self) -> list[Connection]:
         times: dict[str, list[Timetable]] = {}
         for r in self._rows("SELECT * FROM connection_times ORDER BY id"):
@@ -117,6 +143,25 @@ class SqliteCatalog:
             d["timetables"] = times.get(d["id"], [])
             out.append(Connection.model_validate(d))
         return out
+
+    def _load_establishments(self) -> None:
+        profiles = {r["place_id"]: json.loads(r["metadata"])
+                    for r in self._rows("SELECT * FROM establishment_profiles")}
+        tables = [
+            ("establishment_evidence", "facts", ("source_id", "attribute")),
+            ("poi_external_ids", "external_ids", ("provider", "external_id", "source_id")),
+            ("poi_relationships", "relationships", ("related_place_id", "kind", "source_id")),
+        ]
+        for table, field, keys in tables:
+            for row in self._rows(f"SELECT * FROM {table} ORDER BY rowid"):
+                item = {**json.loads(row["metadata"]), **{key: row[key] for key in keys}}
+                if table == "poi_relationships":
+                    item["place_id"] = item.pop("related_place_id")
+                profiles[row["place_id"]].setdefault(field, []).append(item)
+        for pid, profile in profiles.items():
+            self._places[pid].establishment = EstablishmentProfile.model_validate(profile)
+        for row in self._rows("SELECT * FROM review_insights"):
+            self._places[row["place_id"]].review_insight = ReviewInsight.model_validate_json(row["aggregate"])
 
     def _load_aliases(self) -> list[tuple[str, str, str]]:
         return [(r["key"], r["place_id"], r["alias"]) for r in self._rows("SELECT key, place_id, alias FROM aliases")]

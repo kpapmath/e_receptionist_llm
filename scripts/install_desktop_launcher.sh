@@ -15,6 +15,7 @@ Comment=Local guide for Platania, Pelion
 Exec="$ROOT/.venv/bin/python" "$ROOT/desktop.py" $ARGS
 Path=$ROOT
 Icon=$ROOT/platania_guide/web/icon.png
+StartupWMClass=camping-louisa-guide
 Terminal=false
 Categories=Education;Geography;
 DESKTOP

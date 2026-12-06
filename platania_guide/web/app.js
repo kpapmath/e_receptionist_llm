@@ -10,7 +10,7 @@ const UI = {
     thinking: "Thinking…", noVoice: "Voice input is not available on this installation.",
     micDenied: "Microphone access was denied.", error: "Something went wrong. Please try again.",
     checked: "checked", maps: "Directions in Google Maps", photo: "Photo",
-    back: "← Topics", skip: "Skip", next: "Next →", topics: "Topics", step: "Question {n} of {total}",
+    previous: "← Previous", skip: "Skip", next: "Next →", topics: "Topics", step: "Question {n} of {total}",
     newStart: "⟲ New start",
     quitApp: "⏻ Close app", logs: "Logs", logAll: "All", logInfo: "Info", logWarnings: "Warnings",
     logErrors: "Errors", logPause: "Pause", logCopy: "Copy", logCopied: "Copied.",
@@ -32,7 +32,7 @@ const UI = {
     thinking: "Σκέφτομαι…", noVoice: "Η φωνητική εισαγωγή δεν είναι διαθέσιμη σε αυτή την εγκατάσταση.",
     micDenied: "Δεν επιτράπηκε η πρόσβαση στο μικρόφωνο.", error: "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
     checked: "έλεγχος", maps: "Οδηγίες στο Google Maps", photo: "Φωτογραφία",
-    back: "← Θέματα", skip: "Παράλειψη", next: "Επόμενο →", topics: "Θέματα", step: "Ερώτηση {n} από {total}",
+    previous: "← Προηγούμενο", skip: "Παράλειψη", next: "Επόμενο →", topics: "Θέματα", step: "Ερώτηση {n} από {total}",
     newStart: "⟲ Από την αρχή",
     quitApp: "⏻ Κλείσιμο εφαρμογής", logs: "Καταγραφές", logAll: "Όλα", logInfo: "Πληροφορίες", logWarnings: "Προειδοποιήσεις",
     logErrors: "Σφάλματα", logPause: "Παύση", logCopy: "Αντιγραφή", logCopied: "Αντιγράφηκε.",
@@ -53,12 +53,13 @@ const LANG_NAMES = { el: "Ελληνικά", en: "English", de: "Deutsch", fr: "
 
 const $ = (id) => document.getElementById(id);
 const state = { config: null, context: {}, uiLang: "en", viaVoice: false, recorder: null, showAll: false,
-  lastMessage: "", history: [] };
+  lastMessage: "", history: [], historyStart: 0 };
 
 function ui(key) { return (UI[state.uiLang] || UI.en)[key] || UI.en[key]; }
 
 function applyUi() {
   document.documentElement.lang = state.uiLang;
+  updateKeyboardLanguage(state.uiLang);
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = ui(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = ui(el.dataset.i18nPlaceholder); });
   document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = ui(el.dataset.i18nTitle); });
@@ -74,8 +75,8 @@ function applyUi() {
 
 function setStatus(text) { $("status").textContent = text || ""; }
 
-// --- Start screen: topic tiles, then up to three quick questions, then the answer. ---
-const wizard = { topic: null, step: 0, prefs: {}, message: "" };
+// --- Start screen: topic tiles, quick questions, then the answer. ---
+const wizard = { topic: null, step: 0, answers: {} };
 
 async function loadStart() {
   try {
@@ -134,6 +135,7 @@ function setLanguage(code) {
 // --- New start: clears the conversation for the next guest (button, or automatically when idle) ---
 function resetGuide() {
   state.history = [];
+  state.historyStart = 0;
   try { sessionStorage.removeItem("guide.restore"); } catch (_) { /* storage unavailable */ }
   state.context = {};
   state.lastMessage = "";
@@ -165,66 +167,142 @@ setInterval(() => {
 
 function showStart(show) {
   $("start").hidden = !show;
-  if (show) { $("start-topics").hidden = false; $("start-wizard").hidden = true; }
+  $("log").hidden = show;
+  if (show) {
+    $("start-intro").hidden = false;
+    $("start-topics").hidden = false;
+    $("start-wizard").hidden = true;
+  }
+  updatePrevious();
 }
 
-function startTopic(tp) {
-  Object.assign(wizard, { topic: tp, step: 0, prefs: {}, message: tp.message });
-  if (!tp.questions.length) { finishTopic(); return; }
+function updatePrevious() {
+  const atTopics = !$("start").hidden && !$("start-topics").hidden;
+  $("previous").disabled = atTopics || $("send").disabled;
+}
+
+function openWizard() {
+  $("start").hidden = false;
+  $("log").hidden = true;
+  $("start-intro").hidden = true;
   $("start-topics").hidden = true;
   $("start-wizard").hidden = false;
   renderStep();
+  updatePrevious();
+}
+
+function startTopic(tp) {
+  Object.assign(wizard, { topic: tp, step: 0, answers: {} });
+  if (!tp.questions.length) { finishTopic(); return; }
+  openWizard();
+}
+
+function wizardQuestions() {
+  const walking = wizard.answers.outing_mode?.[0] === "walking";
+  return wizard.topic.questions.filter((q) => !walking || q.id !== "outing_distance");
 }
 
 function renderStep() {
   const tp = wizard.topic;
-  const q = tp.questions[wizard.step];
+  const questions = wizardQuestions();
+  const q = questions[wizard.step];
   $("wizard-topic").textContent = `${tp.icon} ${tp.label}`;
-  $("wizard-step").textContent = ui("step").replace("{n}", wizard.step + 1).replace("{total}", tp.questions.length);
+  $("wizard-step").textContent = ui("step").replace("{n}", wizard.step + 1).replace("{total}", questions.length);
+  $("wizard-progress").max = questions.length;
+  $("wizard-progress").value = wizard.step + 1;
   $("wizard-question").textContent = q.question;
   const box = $("wizard-options");
   box.replaceChildren();
+  $("wizard-next").hidden = !q.multi;
   q.options.forEach((o) => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "chip big";
     b.textContent = o.label;
     b.dataset.option = o.id;
-    b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-pressed", String((wizard.answers[q.id] || []).includes(o.id)));
     b.addEventListener("click", () => {
       if (q.multi) {
         b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
         return;
       }
-      if (o.message) wizard.message = o.message;   // a destination: changes the question sent
-      else wizard.prefs[q.id] = [o.id];
-      nextStep();
+      nextStep([o.id]);
     });
     box.appendChild(b);
   });
-  $("wizard-next").hidden = !q.multi;
   box.querySelector(".chip").focus();
 }
 
-function nextStep() {
-  const q = wizard.topic.questions[wizard.step];
-  if (q.multi) {
-    const on = [...$("wizard-options").querySelectorAll('.chip[aria-pressed="true"]')].map((c) => c.dataset.option);
-    if (on.length) wizard.prefs[q.id] = on;
+function nextStep(selected) {
+  const q = wizardQuestions()[wizard.step];
+  wizard.answers[q.id] = selected;
+  if (wizard.step + 1 < wizardQuestions().length) {
+    wizard.step += 1;
+    renderStep();
+  } else {
+    finishTopic();
   }
-  wizard.step += 1;
-  if (wizard.step < wizard.topic.questions.length) renderStep();
-  else finishTopic();
 }
 
 function finishTopic() {
+  if ($("send").disabled) return;
+  const prefs = {};
+  let message = wizard.topic.message;
+  for (const q of wizardQuestions()) {
+    const selected = wizard.answers[q.id] || [];
+    const destination = q.options.find((o) => o.message && selected.includes(o.id));
+    if (destination) message = destination.message;
+    else if (selected.length) prefs[q.id] = selected;
+  }
   state.context = state.context || {};
-  state.context.prefs = { ...(state.context.prefs || {}), ...wizard.prefs };
-  state.lastMessage = wizard.message;
+  const savedPrefs = { ...state.context.prefs };
+  if (wizard.topic.id === "outing") {
+    for (const q of wizard.topic.questions) delete savedPrefs[q.id];
+    if (!prefs.outing_distance) prefs.outing_distance = ["any"];
+  }
+  state.context = { ...state.context, prefs: { ...savedPrefs, ...prefs } };
+  state.lastMessage = message;
+  const previousWizard = wizard.topic.questions.length ? { ...wizard, answers: { ...wizard.answers } } : null;
+  const request = wizard.topic.id === "outing" ? {
+    ...chatPayload(message, true), origin_id: state.config.origins[0].id,
+  } : null;
   showStart(false);
-  postChat(wizard.message, `${wizard.topic.icon} ${wizard.topic.label}`, true);
+  postChat(message, `${wizard.topic.icon} ${wizard.topic.label}`, true, request, previousWizard);
 }
 
+function goPrevious() {
+  if ($("previous").disabled) return;
+  if (!$("start-wizard").hidden && !$("start").hidden) {
+    if (wizard.step > 0) {
+      wizard.step -= 1;
+      renderStep();
+      return;
+    }
+    showStart(true);
+    return;
+  }
+
+  const log = $("log");
+  if (state.history.at(-1)?.r) {
+    state.history.pop();
+    log.lastElementChild?.remove();
+  }
+  const guest = state.history.pop();
+  log.lastElementChild?.remove();
+  const previous = state.history.slice(state.historyStart).reverse().find((entry) => entry.r);
+  state.context = previous?.r.context || {};
+  state.lastMessage = previous?.request?.message || "";
+  setStatus("");
+  if (guest?.previousWizard) {
+    Object.assign(wizard, guest.previousWizard);
+    openWizard();
+  } else if (state.history.length > state.historyStart) {
+    applyHistoryMode();
+    log.lastElementChild?.scrollIntoView({ block: "end" });
+  } else {
+    showStart(true);
+  }
+}
 // Only the latest question and answer are visible unless the admin setting "show all answers" is on.
 function applyHistoryMode() {
   const msgs = [...$("log").children];
@@ -250,8 +328,8 @@ async function loadConfig() {
   if (micProblem) { $("mic").disabled = true; $("mic").dataset.i18nTitle = micProblem; $("mic").title = ui(micProblem); }
 }
 
-function addGuest(text, replay = false) {
-  if (!replay) state.history.push({ g: text });
+function addGuest(text, replay = false, previousWizard = null) {
+  if (!replay) state.history.push({ g: text, previousWizard });
   const el = document.createElement("article");
   el.className = "msg guest";
   el.textContent = text;
@@ -260,8 +338,8 @@ function addGuest(text, replay = false) {
   el.scrollIntoView({ behavior: "smooth", block: "end" });
 }
 
-function addReply(resp, replay = false) {
-  if (!replay) state.history.push({ r: resp });
+function addReply(resp, replay = false, request = null) {
+  if (!replay) state.history.push({ r: resp, request });
   const node = $("reply-tpl").content.firstElementChild.cloneNode(true);
   node.lang = resp.language;
   node.querySelector(".text").textContent = resp.text;
@@ -299,7 +377,13 @@ function addReply(resp, replay = false) {
   });
   if (!pl.children.length) pl.remove();
   const fu = node.querySelector(".followups");
-  if (resp.followups && resp.followups.length) renderFollowups(fu, resp.followups);
+  if (resp.followups && resp.followups.length) {
+    const previous = request && { ...request, context: resp.context, language: resp.language };
+    if (previous && resp.followups.some((g) => g.id === "outing_first_stop")) {
+      previous.origin_id = state.config.origins[0].id;
+    }
+    renderFollowups(fu, resp.followups, previous);
+  }
   else fu.remove();
   const listen = node.querySelector(".listen");
   if (state.config.voice_output && resp.id) {
@@ -343,8 +427,10 @@ function openInApp(url, title = "") {
   }
   if (!api || !api.prepare_external) { window.open(url, "_blank", "noopener"); return; }
   try {
+    const firstSaved = Math.max(0, state.history.length - 40);
     sessionStorage.setItem("guide.restore", JSON.stringify({
-      history: state.history.slice(-40), context: state.context, lastMessage: state.lastMessage,
+      history: state.history.slice(firstSaved), historyStart: Math.max(0, state.historyStart - firstSaved),
+      context: state.context, lastMessage: state.lastMessage,
       lang: $("language").value, origin: $("origin").value, startHidden: $("start").hidden }));
   } catch (_) { /* storage unavailable: the guide simply starts fresh on return */ }
   const idle = state.config && state.config.ui ? state.config.ui.idle_reset_minutes : 5;
@@ -364,7 +450,8 @@ function restoreAfterOutside() {
   state.context = saved.context || {};
   state.lastMessage = saved.lastMessage || "";
   state.history = saved.history || [];
-  state.history.forEach((h) => (h.g !== undefined ? addGuest(h.g, true) : addReply(h.r, true)));
+  state.historyStart = saved.historyStart || 0;
+  state.history.forEach((h) => (h.g !== undefined ? addGuest(h.g, true) : addReply(h.r, true, h.request)));
   showStart(!saved.startHidden);
   const last = $("log").lastElementChild;
   if (last) last.scrollIntoView({ block: "end" });
@@ -381,7 +468,7 @@ document.addEventListener("click", (ev) => {
 });
 
 // Multiple-choice follow-ups: a click records the choice in the context and refreshes the answer.
-function renderFollowups(box, groups) {
+function renderFollowups(box, groups, previous) {
   const title = document.createElement("p");
   title.className = "fu-title";
   title.textContent = ui("personalise");
@@ -390,6 +477,7 @@ function renderFollowups(box, groups) {
     const wrap = document.createElement("div");
     wrap.className = "fu-group";
     wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", g.question);
     const q = document.createElement("p");
     q.className = "fu-question";
     q.textContent = g.question;
@@ -402,6 +490,14 @@ function renderFollowups(box, groups) {
       b.className = "chip";
       b.textContent = o.label;
       b.dataset.option = o.id;
+      if (o.browse && previous) {
+        b.classList.add("next");
+        b.addEventListener("click", () => postChat(previous.message, o.label, true, {
+          ...previous, browse: o.browse, via_voice: false,
+        }));
+        chips.appendChild(b);
+        return;
+      }
       if (o.send) {
         // Next-step chip: sends a ready-made question as the guest's next message.
         b.classList.add("next");
@@ -417,7 +513,7 @@ function renderFollowups(box, groups) {
           if (apply) { apply.classList.add("ready"); apply.disabled = false; }
         } else {
           chips.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-          choose(g.id, [o.id], [o.label]);
+          choose(g.id, [o.id], [o.label], previous);
         }
       });
       chips.appendChild(b);
@@ -432,7 +528,7 @@ function renderFollowups(box, groups) {
       apply.disabled = true;
       apply.addEventListener("click", () => {
         const on = [...chips.querySelectorAll('.chip[aria-pressed="true"]')];
-        choose(g.id, on.map((c) => c.dataset.option), on.map((c) => c.textContent));
+        choose(g.id, on.map((c) => c.dataset.option), on.map((c) => c.textContent), previous);
       });
       chips.appendChild(apply);
     }
@@ -440,11 +536,20 @@ function renderFollowups(box, groups) {
   });
 }
 
-function choose(group, ids, labels) {
-  state.context = state.context || {};
-  state.context.prefs = { ...(state.context.prefs || {}), [group]: ids };
-  if (!state.lastMessage) return;
-  postChat(state.lastMessage, labels.length ? `✓ ${labels.join(", ")}` : "✓", true);
+function choose(group, ids, labels, previous) {
+  const message = previous ? previous.message : state.lastMessage;
+  if (!message || $("send").disabled) return;
+  const context = (previous ? previous.context : state.context) || {};
+  const updated = { ...context, prefs: { ...(context.prefs || {}), [group]: ids } };
+  const label = labels.length ? `✓ ${labels.join(", ")}` : "✓";
+  if (previous) {
+    const wide = previous.browse?.wide && !["distance", "outing_distance", "outing_mode", "trail_start"].includes(group);
+    postChat(message, label, true, { ...previous, context: updated, browse: wide ? { wide } : null,
+      via_voice: false });
+  } else {
+    state.context = updated;
+    postChat(message, label, true);
+  }
 }
 
 async function playReply(id, button) {
@@ -463,36 +568,54 @@ async function playReply(id, button) {
 
 async function send(ev) {
   ev.preventDefault();
+  if ($("send").disabled) return;
   const message = $("message").value.trim();
   if (!message) return;
   $("message").value = "";
   state.lastMessage = message;
+  const previousWizard = !$("start").hidden && !$("start-wizard").hidden
+    ? { ...wizard, answers: { ...wizard.answers } } : null;
   showStart(false);
-  await postChat(message, message);
+  await postChat(message, message, false, null, previousWizard);
 }
 
 // Sends `message` with the current context; `shown` is what appears as the guest's bubble
 // (the question itself, or "✓ Fish & seafood" when a follow-up choice refreshes the answer).
-async function postChat(message, shown, fromChip = false) {
-  addGuest(shown);
+function chatPayload(message, fromChip) {
+  return { message, origin_id: $("origin").value,
+    language: fromChip && $("language").value === "auto" ? state.uiLang : $("language").value,
+    context: state.context, via_voice: state.viaVoice };
+}
+
+async function postChat(message, shown, fromChip = false, request = null, previousWizard = null) {
+  if ($("send").disabled) return;
+  const history = state.history;
+  const payload = request || chatPayload(message, fromChip);
+  addGuest(shown, false, previousWizard);
   $("send").disabled = true;
+  updatePrevious();
   setStatus(ui("thinking"));
   try {
     const r = await fetch("/chat", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, origin_id: $("origin").value,
-        // Chip and topic questions are written in English or Greek; ask for the reply in the guest's language.
-        language: fromChip && $("language").value === "auto" ? state.uiLang : $("language").value,
-        context: state.context, via_voice: state.viaVoice }) });
+      body: JSON.stringify(payload) });
     if (!r.ok) throw new Error(r.status);
     const resp = await r.json();
+    if (history !== state.history) return;
     state.context = resp.context || {};
     if ($("language").value === "auto" && UI[resp.language] && resp.language !== state.uiLang) {
       state.uiLang = resp.language; applyUi(); loadStart();
     }
-    addReply(resp);
+    addReply(resp, false, payload);
     setStatus("");
-  } catch (_) { setStatus(ui("error")); }
-  finally { $("send").disabled = false; state.viaVoice = false; $("message").focus(); }
+  } catch (_) {
+    if (history === state.history) setStatus(ui("error"));
+  }
+  finally {
+    $("send").disabled = false;
+    state.viaVoice = false;
+    updatePrevious();
+    $("message").focus();
+  }
 }
 
 // --- Voice input: record 16 kHz mono PCM WAV in the browser (no server-side conversion needed).
@@ -651,15 +774,20 @@ $("admin-settings").addEventListener("submit", async (ev) => {
   applyHistoryMode();
   $("admin-saved").textContent = ui("saved");
 });
-$("wizard-next").addEventListener("click", nextStep);
-$("wizard-skip").addEventListener("click", () => {
-  const q = wizard.topic.questions[wizard.step];
-  if (q.multi) $("wizard-options").querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
-  nextStep();
+$("wizard-next").addEventListener("click", () => {
+  const choices = $("wizard-options").querySelectorAll('.chip[aria-pressed="true"]');
+  nextStep([...choices].map((c) => c.dataset.option));
 });
-$("wizard-back").addEventListener("click", () => showStart(true));
+$("wizard-skip").addEventListener("click", () => nextStep([]));
+$("previous").addEventListener("click", goPrevious);
 $("reset").addEventListener("click", resetGuide);
-$("home").addEventListener("click", () => { showStart(true); $("start").scrollIntoView({ behavior: "smooth" }); });
+$("home").addEventListener("click", () => {
+  if ($("send").disabled) return;
+  state.historyStart = state.history.length;
+  setStatus("");
+  showStart(true);
+  $("start").scrollIntoView({ behavior: "smooth" });
+});
 $("mic").addEventListener("click", () => (state.recorder ? stopRecording() : startRecording()));
 $("ask").addEventListener("submit", send);
 $("message").addEventListener("keydown", (e) => {

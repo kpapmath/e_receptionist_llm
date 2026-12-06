@@ -106,6 +106,7 @@ def fixture_catalog() -> CatalogFile:
                description_en="Beach near Home Village. No road reaches it: get there on foot along a path or by boat.",
                description_el="Παραλία κοντά σε: Χωριό Βάσης. Δεν φτάνει δρόμος: πηγαίνετε με τα πόδια από μονοπάτι ή με σκάφος."),
         _place("golden-beach", "beach", "Golden Beach", "Χρυσή Ακτή", 39.1300, 23.2900, aliases=["Chrysi Akti"],
+               food_nearby=["canteen"], food_source_id="menu",
                prices=[Price(kind="beach_equipment", item_en="Two sunbeds and umbrella",
                              item_el="Δύο ξαπλώστρες και ομπρέλα", low_eur=10, high_eur=15, unit="per_set",
                              people_per_unit=2, **biz)]),

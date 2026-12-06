@@ -6,6 +6,7 @@ swapped in. The previous snapshot is kept as `<name>.prev.sqlite` for rollback.
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 from dataclasses import dataclass, field
@@ -17,7 +18,9 @@ import yaml
 from ..geo import geodesic_distance_m, within_radius
 from ..text import search_key
 from .db import connect_rw, migrate
+from .establishments import PROVIDERS
 from .models import CatalogFile
+from .review_analytics import ReviewInsight
 
 
 @dataclass
@@ -47,7 +50,28 @@ def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float,
     report = ImportReport()
     source_ids = {s.id for s in cat.sources}
     place_ids: set[str] = set()
+    all_place_ids = {place.id for place in cat.places}
+    section_ids: set[str] = set()
+    external_ids: set[tuple[str, str]] = set()
     for p in cat.places:
+        if p.establishment:
+            profile = p.establishment
+            if p.category not in ("restaurant", "cafe", "bar", "attraction"):
+                errors.append(f"{p.id}: establishment requires a commercial or attraction POI")
+            for record in [*profile.facts, *profile.external_ids, *profile.relationships]:
+                if record.source_id not in source_ids:
+                    errors.append(f"{p.id}: unknown establishment source {record.source_id}")
+            for item in profile.external_ids:
+                policy = PROVIDERS.get(item.provider)
+                key = (item.provider, item.external_id)
+                if policy is None or not policy.can_store_identifier:
+                    errors.append(f"{p.id}: provider does not allow storing this identifier")
+                if key in external_ids:
+                    errors.append(f"{p.id}: duplicate external identifier {item.provider}/{item.external_id}")
+                external_ids.add(key)
+            for link in profile.relationships:
+                if link.place_id not in all_place_ids or link.place_id == p.id:
+                    errors.append(f"{p.id}: invalid relationship target {link.place_id}")
         if p.id in place_ids:
             errors.append(f"duplicate place id {p.id}")
         place_ids.add(p.id)
@@ -102,10 +126,28 @@ def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float,
         if e.review_status != "reviewed":
             report.unverified.append(f"event:{e.id}")
     for p in cat.places:
+        if p.food_source_id and p.food_source_id not in source_ids:
+            errors.append(f"{p.id}: unknown beach food source {p.food_source_id}")
         if p.category == "rental" and not p.rental_kinds:
             report.warnings.append(f"{p.id}: rental without rental_kinds")
         if p.food_nearby and p.category != "beach":
             report.warnings.append(f"{p.id}: food_nearby is only used on beaches")
+        if p.beach_profile:
+            profile = p.beach_profile
+            if p.category != "beach":
+                errors.append(f"{p.id}: beach profile requires a beach")
+            for section in profile.sections:
+                if section.id in section_ids:
+                    errors.append(f"duplicate beach section id {section.id}")
+                section_ids.add(section.id)
+                if section.venue_id and section.venue_id not in place_ids:
+                    errors.append(f"{section.id}: unknown venue {section.venue_id}")
+                if section.kind == "beach_club" and not section.venue_id:
+                    errors.append(f"{section.id}: beach club requires a venue place")
+            for records in [profile.evidence, *(section.evidence for section in profile.sections)]:
+                for evidence in records:
+                    if evidence.source_id not in source_ids:
+                        errors.append(f"{p.id}: unknown beach evidence source {evidence.source_id}")
     for n in cat.notices:
         if n.source_id not in source_ids:
             errors.append(f"notice {n.id}: unknown source {n.source_id}")
@@ -116,7 +158,8 @@ def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float,
     return report
 
 
-def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
+def write_snapshot(cat: CatalogFile, out_path: Path, insights: tuple[ReviewInsight, ...] = (),
+                   retain_legacy_ratings: bool = True) -> ImportReport:
     if out_path.exists():
         out_path.unlink()
     conn = connect_rw(out_path)
@@ -137,15 +180,16 @@ def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
                 " access_kind, description_el, description_en, accessibility, seasonality, review_status,"
                 " checked_on, source_id, google_rating, google_reviews, google_checked_on, getting_there_el,"
                 " getting_there_en, rental_kinds, trail_km, trail_minutes, trail_ascent_m, trail_difficulty,"
-                " trail_end_lat, trail_end_lon, trail_via_lat, trail_via_lon, trail_url, food_nearby)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " trail_end_lat, trail_end_lon, trail_via_lat, trail_via_lon, trail_url, food_nearby, food_source_id)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (p.id, p.category, p.name_el, p.name_en, p.lat, p.lon, p.access_lat, p.access_lon,
                  p.access_kind, p.description_el, p.description_en, p.accessibility, p.seasonality,
-                 p.review_status, p.checked_on.isoformat(), p.source_id, p.google_rating, p.google_reviews,
-                 p.google_checked_on.isoformat() if p.google_checked_on else None,
+                 p.review_status, p.checked_on.isoformat(), p.source_id,
+                 p.google_rating if retain_legacy_ratings else None, p.google_reviews if retain_legacy_ratings else None,
+                 p.google_checked_on.isoformat() if retain_legacy_ratings and p.google_checked_on else None,
                  p.getting_there_el, p.getting_there_en, ",".join(p.rental_kinds), p.trail_km, p.trail_minutes,
                  p.trail_ascent_m, p.trail_difficulty, p.trail_end_lat, p.trail_end_lon, p.trail_via_lat,
-                 p.trail_via_lon, p.trail_url, ",".join(p.food_nearby)),
+                 p.trail_via_lon, p.trail_url, ",".join(p.food_nearby), p.food_source_id),
             )
             keys: dict[str, str] = {}
             for alias in [p.name_el, p.name_en, *p.aliases]:
@@ -162,12 +206,14 @@ def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
                      h.source_id, h.checked_on.isoformat()),
                 )
             for pos, mi in enumerate(p.menu):
+                if mi.from_reviews and not retain_legacy_ratings:
+                    continue
                 conn.execute(
                     "INSERT INTO menu_items VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                     (p.id, pos, mi.section, mi.name_el, mi.name_en, mi.price_eur, mi.unit_el, mi.unit_en,
                      int(mi.from_reviews), mi.source_url, mi.checked_on.isoformat()),
                 )
-            for pos, rt in enumerate(p.ratings):
+            for pos, rt in enumerate(p.ratings if retain_legacy_ratings else []):
                 conn.execute(
                     "INSERT INTO place_ratings VALUES (?,?,?,?,?,?,?,?)",
                     (p.id, pos, rt.source, rt.value, rt.scale, rt.count, rt.url, rt.checked_on.isoformat()),
@@ -191,6 +237,40 @@ def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
                 )
                 report.prices += 1
             report.places += 1
+        for p in cat.places:
+            if p.establishment:
+                profile = p.establishment
+                conn.execute("INSERT INTO establishment_profiles VALUES (?,?)",
+                             (p.id, profile.model_dump_json(exclude={"facts", "external_ids", "relationships"})))
+                conn.executemany("INSERT INTO establishment_evidence (place_id, source_id, attribute, metadata)"
+                                 " VALUES (?,?,?,?)",
+                                 [(p.id, fact.source_id, fact.attribute,
+                                   fact.model_dump_json(exclude={"source_id", "attribute"})) for fact in profile.facts])
+                conn.executemany("INSERT INTO poi_external_ids VALUES (?,?,?,?,?)",
+                                 [(item.provider, item.external_id, p.id, item.source_id,
+                                   item.model_dump_json(exclude={"provider", "external_id", "source_id"}))
+                                  for item in profile.external_ids])
+                conn.executemany("INSERT INTO poi_relationships VALUES (?,?,?,?,?)",
+                                 [(p.id, link.place_id, link.kind, link.source_id,
+                                   link.model_dump_json(exclude={"place_id", "kind", "source_id"}))
+                                  for link in profile.relationships])
+            if not p.beach_profile:
+                continue
+            profile = p.beach_profile
+            conn.execute("INSERT INTO beach_profiles VALUES (?,?)",
+                         (p.id, profile.model_dump_json(exclude={"evidence", "sections"})))
+            for section in profile.sections:
+                conn.execute("INSERT INTO beach_sections VALUES (?,?,?,?)",
+                             (section.id, p.id, section.venue_id,
+                              section.model_dump_json(exclude={"id", "venue_id", "evidence"})))
+            subjects = [(None, profile.evidence), *((s.id, s.evidence) for s in profile.sections)]
+            for section_id, records in subjects:
+                conn.executemany(
+                    "INSERT INTO beach_evidence (beach_id, section_id, source_id, attribute, available, metadata)"
+                    " VALUES (?,?,?,?,?,?)",
+                    [(p.id, section_id, e.source_id, e.attribute, e.available,
+                      e.model_dump_json(exclude={"source_id", "attribute", "available"})) for e in records],
+                )
         for n in cat.notices:
             conn.execute(
                 "INSERT INTO notices VALUES (?,?,?,?,?,?,?,?,?,?)",
@@ -221,6 +301,8 @@ def write_snapshot(cat: CatalogFile, out_path: Path) -> ImportReport:
                  e.description_el, e.description_en, e.review_status, e.source_id, e.checked_on.isoformat()),
             )
             report.events += 1
+        conn.executemany("INSERT INTO review_insights VALUES (?,?,?)",
+                         [(r.place_id, r.expires_at.isoformat(), r.model_dump_json()) for r in insights])
         conn.commit()
         if conn.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
             raise ImportErrorList("integrity check failed")
@@ -238,9 +320,27 @@ def build_catalog(
     radius_m: float,
     allow_unverified: bool = False,
     photos_dir: Path | None = None,
+    review_insights_path: Path | None = None,
+    include_ratings: bool = True,
 ) -> ImportReport:
+    """Validate the YAML and publish it as the live snapshot.
+
+    Review-site ratings (Google, Tripadvisor, Restaurant Guru...) and menu dishes named in reviews
+    are included, with their source and check date; include_ratings=False leaves them out."""
     cat = load_catalog_file(yaml_path)
     report = validate(cat, center, radius_m, photos_dir)
+    insights: tuple[ReviewInsight, ...] = ()
+    if review_insights_path:
+        eligible = {p.id for p in cat.places if p.establishment}
+        try:
+            raw = json.loads(review_insights_path.read_text(encoding="utf-8"))
+            insights = tuple(ReviewInsight.model_validate(item) for item in raw)
+        except (ValueError, TypeError):
+            raise ImportErrorList("invalid review aggregate file") from None
+        if len({r.place_id for r in insights}) != len(insights) or any(
+            r.place_id not in eligible or not r.generated_at <= date.today() < r.expires_at for r in insights
+        ):
+            raise ImportErrorList("review aggregates contain a duplicate, expired, or unknown establishment")
     if report.unverified and not allow_unverified:
         raise ImportErrorList(
             f"{len(report.unverified)} unverified places (e.g. {report.unverified[0]}). "
@@ -248,7 +348,7 @@ def build_catalog(
         )
     live_path.parent.mkdir(parents=True, exist_ok=True)
     staging = live_path.with_suffix(".staging.sqlite")
-    written = write_snapshot(cat, staging)
+    written = write_snapshot(cat, staging, insights, retain_legacy_ratings=include_ratings)
     # Smoke-test the staged snapshot with the runtime reader before switching.
     from .repository import SqliteCatalog
 

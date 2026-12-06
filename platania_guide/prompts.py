@@ -1,9 +1,7 @@
 """Prompts for the local language model.
 
-The visitor-facing policy comes from documents/platania_local_ai_guide_prompt.md,
-with the identity set to Camping Louisa and the default departure point set to
-the configured campsite entrance. In this application the model only interprets
-the request; Python validates the result and renders replies from templates.
+See docs/platania_local_ai_guide_prompt.md for the application policy and the
+boundary between request extraction and reply generation.
 """
 
 from __future__ import annotations

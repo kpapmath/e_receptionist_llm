@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -36,7 +37,14 @@ class ChatContext(BaseModel):
     party_size: int | None = Field(default=None, ge=1, le=50)
     # Answers to multiple-choice follow-ups ({"distance": ["walk"], "food": ["seafood"]}).
     # Unknown groups or options are dropped by personalize.clean().
-    prefs: dict[str, list[str]] = Field(default_factory=dict, max_length=10)
+    prefs: dict[str, list[str]] = Field(default_factory=dict, max_length=32)
+
+
+class BrowseAction(BaseModel):
+    place_id: str | None = Field(default=None, max_length=80)
+    visit_date: date | None = None
+    offset: int = Field(default=0, ge=0)
+    wide: bool = False
 
 
 class ChatRequest(BaseModel):
@@ -46,6 +54,7 @@ class ChatRequest(BaseModel):
     date: str | None = Field(default=None, max_length=10)
     context: ChatContext = Field(default_factory=ChatContext)
     via_voice: bool = False
+    browse: BrowseAction | None = None
 
 
 class SourceRef(BaseModel):
@@ -91,6 +100,7 @@ class FollowUpOption(BaseModel):
     label: str
     selected: bool = False
     send: str | None = None  # next-step chip: clicking sends this question instead of recording a choice
+    browse: BrowseAction | None = None
 
 
 class FollowUp(BaseModel):

@@ -6,6 +6,7 @@ __pycache__/
 # Built and downloaded artefacts (see docs/setup-*.md)
 data/*.sqlite
 data/valhalla/
+data/cache/
 models/
 vendor/
 # Admin password hash and settings (scripts/set_admin_password.py)

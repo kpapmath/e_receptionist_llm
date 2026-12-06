@@ -15,8 +15,11 @@ from collections import OrderedDict
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from random import shuffle
 
 from .catalog.models import Connection, Place
+from .catalog.beaches import classify
+from .catalog.establishments import classifications, effective_facts
 from .catalog.repository import Catalog
 from .config import Settings
 from .costs import DEFAULT_ITEMS, estimate, is_shared, needs_party_size
@@ -26,8 +29,8 @@ from .i18n import TEMPLATES, fmt_km, fmt_rating, t
 from .llm import ExtractionError, IntentExtractor, category_in, event_kinds, mode_in
 from . import monitor, personalize
 from .maps import directions_url, photos_url
-from .routing import Router, RouteUnavailable
-from .schemas import (ChatContext, ChatRequest, ChatResponse, CostLine, CostView, ExtractedRequest, MapLink,
+from .routing import Mode, Router, RouteResult, RouteUnavailable
+from .schemas import (BrowseAction, ChatContext, ChatRequest, ChatResponse, CostLine, CostView, ExtractedRequest, MapLink,
                       RouteView, SourceRef)
 from .text import contains_greek
 
@@ -49,6 +52,10 @@ STOP_RADIUS_M = 3000
 AREA_RADIUS_M = 2000   # "restaurants in Platania": places within this distance of the named village/beach
 AREA_CATEGORIES = ("village", "island", "beach")  # a guest within this distance of a line's end place can use that line
 RATED = ("restaurant", "cafe", "bar")  # listed by Google rating, best first; unrated ones follow by distance
+OUTING_VISIT_MINUTES = {"beach": 60, "attraction": 45, "restaurant": 60, "cafe": 30, "bar": 60,
+                        "trail": 90, "village": 45, "activity": 90}
+OUTING_CANDIDATES = 6
+OUTING_VARIETY = 3
 
 
 @dataclass
@@ -232,8 +239,8 @@ class Guide:
                         "source_url": ph.source_url}
         return None
 
-    def place_view(self, p: Place, lang: str) -> dict:
-        return {"id": p.id, "name": p.name(lang), "name_el": p.name_el, "category": p.category,
+    def place_view(self, p: Place, lang: str, day: date | None = None) -> dict:
+        view = {"id": p.id, "name": p.name(lang), "name_el": p.name_el, "category": p.category,
                 "lat": p.lat, "lon": p.lon, "straight_line_km": round(self.straight_km(p), 1),
                 "reviewed": p.review_status == "reviewed", "google_rating": p.google_rating,
                 "google_reviews": p.google_reviews,
@@ -241,6 +248,23 @@ class Guide:
                 "ratings": [r.model_dump(mode="json") for r in p.ratings],
                 "photo": self.photo_view(p),
                 "photos_url": photos_url(p.name_en.split(" (")[0])}
+        if p.beach_profile:
+            view["beach_facilities"] = classify(p.beach_profile, day or self.today(), self.today(), self.s.beaches)
+        if p.establishment:
+            facts = effective_facts(p.establishment, day or self.today(), self.today())
+            relationships = []
+            for link in p.establishment.relationships:
+                target = self.catalog.get(link.place_id)
+                if link.confidence >= .8 and target and self.eligible(target):
+                    relationships.append(link.model_dump(mode="json"))
+            view["establishment"] = {
+                "categories": classifications(facts),
+                "facts": {key: value.model_dump(mode="json") for key, value in facts.items()},
+                "relationships": relationships,
+            }
+        if p.review_insight and p.review_insight.generated_at <= self.today() < p.review_insight.expires_at:
+            view["review_insights"] = p.review_insight.model_dump(mode="json")
+        return view
 
     def alt_name(self, p: Place, lang: str) -> str:
         return p.name_en if lang == "el" else p.name_el
@@ -290,7 +314,8 @@ class Guide:
                  len(message), f" text={message!r}" if self.s.monitoring.include_messages else "")
         t0 = time.perf_counter()
         try:
-            ex = self.extractor.extract(message, today)
+            ex = (ExtractedRequest(intent="visit_details") if req.browse and req.browse.place_id
+                  else self.extractor.extract(message, today))
         except ExtractionError:
             log.warning("step 2 extract failed after %.0f ms", (time.perf_counter() - t0) * 1000)
             lang = req.language if req.language in self.s.languages.released else (
@@ -352,6 +377,23 @@ class Guide:
             elif ex.party_size:
                 intent = "visit_cost"
         prefs = personalize.clean(ctx.prefs)
+        beach_terms = personalize.beach_terms(message)
+        venue_terms, dietary_terms = personalize.venue_terms(message)
+        if (beach_terms or venue_terms or dietary_terms) and not ex.has_unrelated_part:
+            named = self.catalog.find_by_name(message)
+            place_search = not named or all(match.place.category in ("village", "island") for match in named)
+            if place_search and intent in ("recommend", "unclear", "unrelated"):
+                intent = "recommend"
+                if beach_terms and not venue_terms:
+                    ex.category = "beach"
+                    prefs.setdefault("beach_facility", beach_terms)
+                elif venue_terms or dietary_terms:
+                    if ex.category not in RATED:
+                        ex.category = "restaurant"
+                    if venue_terms:
+                        prefs.setdefault("venue_features", venue_terms)
+                    if dietary_terms:
+                        prefs.setdefault("dietary", dietary_terms)
         party = ex.party_size or ctx.party_size or (int(prefs["party"][0]) if "party" in prefs else None)
 
         if intent == "unrelated":
@@ -360,9 +402,23 @@ class Guide:
             return Reply(lines=[t(lang, "greeting", guide=self.s.guide.name.get(lang, self.s.guide.name["en"]),
                                   radius=self.radius())])
 
-        origin, origin_reply = self.resolve_origin(req, ex, lang, message)
+        if intent == "outing":
+            origin, origin_reply = self.default_origin(lang), None
+        else:
+            origin, origin_reply = self.resolve_origin(req, ex, lang, message)
         if origin_reply:
             return origin_reply
+
+        if req.browse and req.browse.place_id:
+            selected = self.catalog.get(req.browse.place_id)
+            if selected is None or selected.category == "campsite":
+                return Reply(kind="clarify", lines=[t(lang, "clarify_destination")], context=ctx)
+            if not self.eligible(selected):
+                return self.out_of_area(selected, lang)
+            visit_date = req.browse.visit_date
+            reply = self.details(selected, lang, origin, visit_date or self.resolve_day(None, req.date))
+            reply.context = ChatContext(last_place_id=selected.id, party_size=party, prefs=prefs)
+            return reply
 
         place: Place | None = None
         if ex.destination or intent in NEEDS_PLACE:
@@ -424,9 +480,9 @@ class Guide:
             reply = self.events_reply(lang, origin, day, event_kinds(message) or set(prefs.get("event_kind", [])),
                                       prefs)
         elif intent == "recommend" and ex.category:
-            reply = self.recommend(ex.category, lang, origin, day, area, prefs)
+            reply = self.recommend(ex.category, lang, origin, day, area, prefs, req.browse)
         elif intent == "outing":
-            reply = self.outing(lang, origin, day, prefs)
+            reply = self.outing(lang, origin, day, prefs, req.browse)
         elif intent == "directions":
             if place is None and mode == "public_transport":
                 reply = self.transit_overview(lang, origin, day)
@@ -444,7 +500,7 @@ class Guide:
         elif place is not None:
             reply = self.details(place, lang, origin, day)
         elif ex.category:
-            reply = self.recommend(ex.category, lang, origin, day, area, prefs)
+            reply = self.recommend(ex.category, lang, origin, day, area, prefs, req.browse)
         else:
             reply = Reply(kind="clarify", lines=[t(lang, "clarify_generic")])
         if not origin.verified and reply.route is not None:
@@ -536,27 +592,38 @@ class Guide:
     def ranked(self, category: str, origin: Origin, day: date) -> list[Place]:
         # Filter by scope and confirmed restrictions before ranking.
         candidates = [p for p in self.catalog.by_category(category)
-                      if self.eligible(p) and not self.closures(p, day)]
+                      if self.eligible(p) and not self.closures(p, day) and self.establishment_available(p, day)]
         return sorted(candidates, key=lambda p: geodesic_distance_m(origin.lat, origin.lon, p.lat, p.lon))
 
     def by_rating(self, places: list[Place]) -> list[Place]:
-        """Highest rating first (Google, else another review site), more reviews breaking ties.
+        """Highest valid rating first, more reviews breaking ties.
 
         Unrated places follow in distance order."""
-        rated = [p for p in places if p.best_rating is not None]
-        rated.sort(key=lambda p: (-p.best_rating[0], -p.best_rating[1]))
-        return rated + [p for p in places if p.best_rating is None]
+        ratings = {p.id: self.rating_score(p) for p in places}
+        return sorted(places, key=lambda p: ratings[p.id] or (-1, 0), reverse=True)
+
+    def rating_score(self, p: Place) -> tuple[float, int] | None:
+        insight = p.review_insight
+        if insight and insight.generated_at <= self.today() < insight.expires_at and insight.mean_rating is not None:
+            return insight.mean_rating, insight.rating_count
+        return p.best_rating
 
     def short_description(self, p: Place, lang: str) -> str:
         """First sentence of the place's description for a one-line list entry; empty when there is none."""
         return first_sentence(p.description(lang) or "")
 
-    def place_facts(self, p: Place, lang: str) -> str:
+    def place_facts(self, p: Place, lang: str, day: date | None = None) -> str:
         """Rental kinds or trail figures, for list lines and details; empty when there are none."""
         if p.rental_kinds:
             return t(lang, "rents", kinds=", ".join(t(lang, "rent_" + k) for k in p.rental_kinds))
-        if p.category == "beach" and p.has_food:
-            return self.food_text(p, lang)
+        if p.category == "beach":
+            base = self.food_text(p, lang) if p.has_food else t(lang, "beach_road_check")
+            if p.beach_profile:
+                status = classify(p.beach_profile, day or self.today(), self.today(), self.s.beaches)
+                labels = [t(lang, f"beach_attribute_{key}") for key in status["classes"]]
+                if labels:
+                    return " · ".join([", ".join(labels), base])
+            return base
         parts = []
         if p.trail_km:
             parts.append(t(lang, "trail_km", km=fmt_km(p.trail_km, lang)))
@@ -569,8 +636,23 @@ class Guide:
             parts.append(t(lang, "difficulty_" + p.trail_difficulty))
         return ", ".join(parts)
 
+    def place_source_ids(self, place: Place, day: date | None = None) -> list[str]:
+        sources = [place.source_id, place.food_source_id]
+        sources.extend(venue.source_id for venue in map(self.catalog.get, place.food_places[:3]) if venue)
+        if place.beach_profile:
+            facts = classify(place.beach_profile, day or self.today(), self.today(), self.s.beaches)
+            sources.extend(source for group in (facts["classes"], facts["facilities"])
+                           for record in group.values() for source in record["sources"])
+            for section in facts["sections"]:
+                sources.extend(source for record in section["facilities"].values() for source in record["sources"])
+        if place.establishment:
+            facts = effective_facts(place.establishment, day or self.today(), self.today())
+            sources.extend(record.source_id for record in facts.values())
+            sources.extend(link.source_id for link in place.establishment.relationships if link.confidence >= .8)
+        return [source for source in sources if source]
+
     def food_text(self, beach: Place, lang: str) -> str:
-        """Where to eat or drink within 1 km of a beach: the nearest catalog eateries, then local knowledge."""
+        """Shoreline establishments and nearby catalog restaurants."""
         names = [p.name(lang) for p in map(self.catalog.get, beach.food_places) if p is not None]
         items = names[:3] + [t(lang, "food_" + k) for k in beach.food_nearby]
         if len(names) > 3:
@@ -609,6 +691,11 @@ class Guide:
         return lines
 
     def rating_text(self, p: Place, lang: str) -> str:
+        insight = p.review_insight
+        if insight and insight.generated_at <= self.today() < insight.expires_at and insight.mean_rating is not None:
+            return t(lang, "rating_other", rating=fmt_rating(insight.mean_rating, lang),
+                     source=t(lang, "establishment_review_source"), count=insight.rating_count,
+                     date=insight.generated_at.isoformat())
         if p.google_rating is not None:
             return t(lang, "rating", rating=fmt_rating(p.google_rating, lang), count=p.google_reviews or 0,
                      date=p.google_checked_on.isoformat())
@@ -634,34 +721,55 @@ class Guide:
             return road if road is not None else geodesic_distance_m(origin.lat, origin.lon, p.lat, p.lon) / 1000
         return km
 
-    def personalise(self, topic: str, places: list[Place], prefs: dict, lang: str, origin: Origin
-                    ) -> tuple[list[Place], list[str]]:
+    def personalise(self, topic: str, places: list[Place], prefs: dict, lang: str, origin: Origin,
+                    day: date | None = None) -> tuple[list[Place], list[str]]:
         """Apply the guest's follow-up choices; returns the places and a line saying what was applied."""
         labels = personalize.chosen_labels(topic, prefs, lang)
         if not labels:
             return places, []
-        kept = [p for p in places if personalize.matches(p, topic, prefs, self.km_from(origin))]
+        day = day or self.today()
+        kept = [p for p in places if personalize.matches(p, topic, prefs, self.km_from(origin),
+                                                         lambda b: self.beach_organised(b, day))]
         if kept:
             return kept, [t(lang, "personalized_for", choices=", ".join(labels))]
         return places, [t(lang, "prefs_no_match", choices=", ".join(labels))]
 
     def recommend(self, category: str, lang: str, origin: Origin, day: date, area: Place | None = None,
-                  prefs: dict | None = None) -> Reply:
+                  prefs: dict | None = None, browse: BrowseAction | None = None) -> Reply:
         prefs = prefs or {}
+        browse = browse or BrowseAction()
+        can_expand = not browse.wide and (area is not None or personalize.has_distance_limit(category, prefs))
+        if browse.wide:
+            area = None
+            prefs = personalize.without_distance_limit(prefs)
         ranked = self.ranked(category, origin, day)
-        ranked, pref_lines = self.personalise(category, ranked, prefs, lang, origin)
+        features = prefs.get("beach_facility", []) if category == "beach" else []
+        venue_features = prefs.get("venue_features", []) if category in RATED else []
+        diets = prefs.get("dietary", []) if category in RATED else []
+        cuisines = prefs.get("cuisine", []) if category == "restaurant" else []
+        if venue_features:
+            ranked = sorted((p for p in self.catalog.all_places() if p.establishment and self.eligible(p)
+                             and not self.closures(p, day) and self.establishment_available(p, day)),
+                            key=lambda p: geodesic_distance_m(origin.lat, origin.lon, p.lat, p.lon))
+        if venue_features or diets or cuisines:
+            ranked = [p for p in ranked if self.matches_establishment(p, venue_features, diets, cuisines, day)]
+        if features:
+            ranked = [p for p in ranked if self.matches_beach_features(p, features, day)]
+        soft_prefs = {key: values for key, values in prefs.items()
+                      if key not in ("beach_facility", "venue_features", "dietary", "cuisine")}
+        ranked, pref_lines = self.personalise(category, ranked, soft_prefs, lang, origin, day)
         lead: list[str] = []
         if area is not None:
             radius = AREA_RADIUS_M * 1.5 if category == "beach" else AREA_RADIUS_M  # coves lie a little out of the village
             inside = [p for p in ranked
                       if geodesic_distance_m(area.lat, area.lon, p.lat, p.lon) <= radius]
-            if inside:
+            if inside or features or venue_features or diets or cuisines:
                 ranked = inside
             else:
                 lead = [t(lang, "recommend_none_area", category=t(lang, "cats_" + category).lower(),
                           area=area.name(lang))]
                 area = None
-        rated = category in RATED and any(p.best_rating is not None for p in ranked)
+        rated = category in RATED and any(self.rating_score(p) is not None for p in ranked)
         if rated and prefs.get("order") == ["distance"]:
             rated = False  # the guest asked for nearest first: keep the distance order
         if rated:
@@ -670,10 +778,20 @@ class Guide:
             ranked = sorted(ranked, key=self.km_from(origin))
         if category == "airport":
             ranked = sorted(ranked, key=self.km_from(origin))  # by road: Thessaloniki is nearer than Athens
-        places = ranked[:MAX_LIST]
+        last_page = max(0, (len(ranked) - 1) // MAX_LIST * MAX_LIST)
+        offset = min(browse.offset // MAX_LIST * MAX_LIST, last_page)
+        places = ranked[offset:offset + MAX_LIST]
         if not places:
+            if features or venue_features or diets or cuisines:
+                options = personalize.followups(category, prefs, lang)
+                if can_expand:
+                    options.append(personalize.browse_choices(lang, True, False))
+                key = "beach_facilities_no_match" if features else "establishment_no_match"
+                return Reply(kind="unavailable", lines=[t(lang, key)], followups=options)
             return Reply(lines=[t(lang, "recommend_none", category=t(lang, "cats_" + category).lower())])
-        if category in SERVICES:
+        if venue_features or diets or cuisines:
+            lines = [t(lang, "establishment_matches")]
+        elif category in SERVICES:
             lines = [t(lang, "recommend_intro_near", category=t(lang, "cats_" + category), origin=origin.name)]
         elif category == "airport":
             lines = [t(lang, "recommend_intro_airports", radius=self.radius())]
@@ -690,7 +808,7 @@ class Guide:
             desc = self.short_description(p, lang)
             if desc:
                 line += " — " + desc
-            facts = self.place_facts(p, lang)
+            facts = self.place_facts(p, lang, day)
             if facts:
                 line += " — " + facts
             if category in RATED:
@@ -704,12 +822,20 @@ class Guide:
             lines.append(line)
         if any(self.road_km(origin, p) is not None for p in places):
             lines.insert(1, t(lang, "distances_from", origin=origin.name))
+        if offset:
+            lines[0] = t(lang, "results_range", first=offset + 1, last=offset + len(places), total=len(ranked))
         lines = lead + lines + pref_lines
         reply = Reply(lines=lines, speech=[lines[0] + " " + ", ".join(p.name(lang) for p in places[:3]) + "."],
-                      places=[self.place_view(p, lang) for p in places],
-                      source_ids=[p.source_id for p in places if p.source_id],
+                      places=[self.place_view(p, lang, day) for p in places],
+                      source_ids=[source for p in places for source in self.place_source_ids(p, day)],
                       maps=[self.map_link(origin, p, lang) for p in places])
         reply.followups = personalize.followups(category, prefs, lang)
+        next_offset = offset + len(places)
+        options = personalize.browse_choices(lang, can_expand, browse.wide, offset - MAX_LIST if offset else None,
+                                             next_offset, len(ranked))
+        if options["options"]:
+            reply.followups.append(options)
+        reply.followups.append(personalize.description_choices(places, lang))
         if category == "trail":
             reply.notes.append(t(lang, "trail_note"))
         if category in RATED and any(p.menu for p in places):
@@ -717,6 +843,45 @@ class Guide:
         if any(p.review_status != "reviewed" for p in places):
             reply.notes.append(t(lang, "unverified"))
         return reply
+
+    def matches_beach_features(self, place: Place, features: list[str], day: date) -> bool:
+        return set(features) <= self.beach_features(place, day)
+
+    def beach_organised(self, place: Place, day: date) -> bool:
+        """Umbrellas or sunbeds on the beach (dated evidence), or a beach bar or canteen."""
+        return place.category == "beach" and personalize.is_organised(place, self.beach_features(place, day))
+
+    def beach_features(self, place: Place, day: date) -> set[str]:
+        """Facilities and classes the evidence confirms for this beach on this day."""
+        known = {"food"} if place.food_source_id and "restaurant" in place.food_nearby else set()
+        if place.beach_profile:
+            status = classify(place.beach_profile, day, self.today(), self.s.beaches)
+            known.update(status["classes"])
+            known.update(key for key, record in status["facilities"].items() if record["value"] is True)
+            for section in status["sections"]:
+                if section["qualified"]:
+                    known.update(key for key, record in section["facilities"].items()
+                                 if record["value"] is True and key not in ("public_access", "guest_only"))
+        return known
+
+    def establishment_available(self, place: Place, day: date) -> bool:
+        if not place.establishment:
+            return True
+        facts = effective_facts(place.establishment, day, self.today())
+        status = facts.get("status:operation")
+        if status and status.value in ("permanent_closed", "temporary_closed", "planned"):
+            return False
+        return hours_on(place.hours, day, self.today(), self.s.catalog.stale_after_days["hours"]).state != "closed"
+
+    def matches_establishment(self, place: Place, features: list[str], diets: list[str],
+                              cuisines: list[str], day: date) -> bool:
+        if not place.establishment:
+            return False
+        facts = effective_facts(place.establishment, day, self.today())
+        confirmed = {key for key, fact in facts.items() if fact.value is True}
+        return (set(features) <= set(classifications(facts))
+                and all(f"diet:{diet}" in confirmed for diet in diets)
+                and (not cuisines or any(f"cuisine:{cuisine}" in confirmed for cuisine in cuisines)))
 
     def events_reply(self, lang: str, origin: Origin, day: date, kinds: set[str] | None = None,
                      prefs: dict | None = None) -> Reply:
@@ -767,34 +932,180 @@ class Guide:
             reply.notes.append(t(lang, "unverified"))
         return reply
 
-    def outing(self, lang: str, origin: Origin, day: date, prefs: dict | None = None) -> Reply:
+    def outing(self, lang: str, origin: Origin, day: date, prefs: dict | None = None,
+               browse: BrowseAction | None = None) -> Reply:
         prefs = prefs or {}
-        lines, places = [], []
-        chosen = [personalize.INTEREST_CATEGORY[i] for i in prefs.get("interests", [])]
-        for cat in chosen or ("beach", "attraction", "restaurant", "cafe"):
-            ranked = self.ranked(cat, origin, day)
-            if cat in RATED:
-                ranked = self.by_rating(ranked)
-            fitting = [p for p in ranked if personalize.matches(p, "outing", prefs, self.km_from(origin))]
-            ranked = fitting or ranked
-            if ranked:
-                p = ranked[0]
-                places.append(p)
-                desc = self.short_description(p, lang)
-                lines.append(f"• {t(lang, 'cat_' + cat).capitalize()}: {p.name(lang)} "
-                             f"({self.distance_text(origin, p, lang, short=True)})" + (f" — {desc}" if desc else ""))
-        if not lines:
-            return Reply(kind="clarify", lines=[t(lang, "clarify_generic")],
-                         followups=personalize.followups("outing", prefs, lang))
-        if any(self.road_km(origin, p) is not None for p in places):
-            lines.append(t(lang, "distances_from", origin=origin.name))
-        labels = personalize.chosen_labels("outing", prefs, lang)
-        if labels:
+        wide = browse is not None and browse.wide
+        distance = prefs.get("outing_distance", prefs.get("distance", ["any"]))[0]
+        default_mode = "walking" if distance == "walk" else "driving"
+        mode: Mode = "walking" if prefs.get("outing_mode", [default_mode]) == ["walking"] else "driving"
+        low_km, high_km = personalize.outing_distance_band(distance)
+        if wide or mode == "walking":
+            low_km = 0.0
+        limit = None if wide else (personalize.WALK_KM if mode == "walking" else high_km)
+        first_distance = prefs.get("outing_first_stop", ["any"])[0]
+        first_limit = None if first_distance == "any" else int(first_distance)
+        hours = int(prefs.get("outing_hours", ["6"])[0])
+        target = int(prefs.get("outing_stops", ["3"])[0])
+        interests = prefs.get("interests", [])
+        nightlife = "nightlife" in interests
+        chosen = list(dict.fromkeys(personalize.INTEREST_CATEGORY[i] for i in interests))
+        categories = chosen or ["beach", "attraction", "restaurant", "cafe"]
+        start = (origin.lat, origin.lon)
+        today = self.today()
+
+        def candidate(p: Place) -> bool:
+            hours_status = hours_on(p.hours, day, today, self.s.catalog.stale_after_days["hours"])
+            if nightlife and p.category == "bar" and hours_status.opens and hours_status.closes:
+                if hours_status.opens < hours_status.closes <= "20:00":
+                    return False
+            return (p.id != origin.id and self.is_outing_stop(p) and not self.closures(p, day, mode)
+                    and (mode == "walking" or not personalize.no_road(p))
+                    and (limit is None or geodesic_distance_m(*start, *p.route_point) <= limit * 1000)
+                    and (not low_km or geodesic_distance_m(*start, *p.route_point) >= low_km * 1000)
+                    and hours_status.state != "closed" and self.establishment_available(p, day))
+
+        candidates = {
+            cat: [p for p in self.catalog.by_category(cat) if candidate(p)] for cat in categories if cat != "island"
+        }
+        island_options = self.ranked("island", origin, day)[:OUTING_VARIETY] if "island" in categories else []
+        shuffle(island_options)
+        islands = island_options[:2]
+        has_candidates = any(candidates.values())
+        can_route = has_candidates and self.router.available()
+        stops, total, home = (
+            self.plan_outing(start, candidates, mode, limit, hours * 60, target, first_limit)
+            if can_route else ([], 0, None))
+        shown_prefs = {**prefs, "outing_mode": [mode]}
+        if wide or mode == "walking" or distance == "walk":
+            shown_prefs = personalize.without_distance_limit(shown_prefs)
+        followups = personalize.followups("outing", shown_prefs, lang)
+        search_options = personalize.browse_choices(lang, not wide and limit is not None, wide)
+        if stops or islands:
+            search_options["options"].append({"id": "another_outing", "label": t(lang, "fu_another_outing"),
+                                               "browse": {"wide": wide}})
+        if search_options["options"]:
+            followups.append(search_options)
+        lines, maps = [], []
+        if stops and home is not None:
+            lines.append(t(lang, "outing_plan", origin=origin.name, date=day.isoformat(),
+                           duration=fmt_duration(total, lang), mode=t(lang, f"mode_{mode}_lc")))
+            previous, from_name = start, origin.name
+            for place, visit, leg in stops:
+                name = place.name(lang)
+                label = f"{from_name} → {name}"
+                category = t(lang, "cat_" + place.category)
+                distance = self.outing_leg_distance(leg, lang)
+                times = t(lang, "outing_stop_time", visit=fmt_duration(visit, lang),
+                          travel=fmt_duration(leg.duration_min, lang))
+                lines.append(f"• {label} ({category}) · {distance} · {times}")
+                if place.category == "beach" and not place.has_food:
+                    lines.append(t(lang, "beach_road_check") + ".")
+                maps.append(MapLink(label=label, url=directions_url(previous, place.route_point, mode)))
+                previous, from_name = place.route_point, name
+            label = f"{from_name} → {origin.name}"
+            lines.append(f"• {label} · {self.outing_leg_distance(home, lang)} · "
+                         f"{fmt_duration(home.duration_min, lang)} · {t(lang, 'outing_return_link')}")
+            maps.append(MapLink(label=label, url=directions_url(previous, start, mode)))
+        elif first_limit is not None and can_route:
+            lines.append(t(lang, "outing_first_stop_unavailable"))
+        elif categories != ["island"] or not islands:
+            lines.append(t(lang, "outing_no_routes" if has_candidates and not can_route
+                           else "outing_no_fit", hours=hours))
+        if stops and len(stops) < target:
+            lines.append(t(lang, "outing_fewer_stops", count=len(stops), requested=target))
+        if islands:
+            lines.append(t(lang, "outing_island_options", islands=", ".join(p.name(lang) for p in islands)))
+        labels = personalize.chosen_labels("outing", shown_prefs, lang)
+        if labels and (stops or islands):
             lines.append(t(lang, "personalized_for", choices=", ".join(labels)))
-        return Reply(lines=lines, places=[self.place_view(p, lang) for p in places],
-                     source_ids=[p.source_id for p in places if p.source_id],
-                     maps=[self.map_link(origin, p, lang) for p in places],
-                     followups=personalize.followups("outing", prefs, lang))
+        places = [place for place, _, _ in stops] + islands
+        if places:
+            followups.append(personalize.description_choices(places, lang, day))
+        notes = [t(lang, "outing_estimate_note")] if stops else []
+        if nightlife and any(p.category == "bar" for p in places):
+            notes.append(t(lang, "outing_nightlife_note"))
+        if any(p.review_status != "reviewed" for p in places):
+            notes.append(t(lang, "unverified"))
+        return Reply(kind="answer" if places else "unavailable", lines=lines, notes=notes, maps=maps,
+                     places=[self.place_view(p, lang) for p in places], followups=followups,
+                     source_ids=[source for p in places for source in self.place_source_ids(p)])
+
+    def outing_leg_distance(self, leg: RouteResult, lang: str) -> str:
+        km = fmt_km(leg.distance_km, lang)
+        return t(lang, "dist_road_short", km=km) if leg.mode == "driving" else f"{km} km"
+
+    def is_outing_stop(self, place: Place) -> bool:
+        return place.category in OUTING_VISIT_MINUTES and self.eligible(place)
+
+    def plan_outing(self, start: tuple[float, float], candidates: dict[str, list[Place]], mode: Mode,
+                    limit: float | None, budget: int, target: int, first_limit: int | None = None
+                    ) -> tuple[list[tuple[Place, int, RouteResult]], float, RouteResult | None]:
+        routes: dict[tuple[tuple[float, float], tuple[float, float]], RouteResult | None] = {}
+
+        def route(a: tuple[float, float], b: tuple[float, float]) -> RouteResult | None:
+            if a == b:
+                return RouteResult(mode, 0, 0)
+            if (a, b) not in routes:
+                try:
+                    routes[a, b] = self.router.route(a, b, mode, "en-GB")
+                except RouteUnavailable:
+                    routes[a, b] = None
+            return routes[a, b]
+
+        def assemble(vary: bool) -> tuple[list[tuple[Place, int, RouteResult]], float, RouteResult | None]:
+            stops: list[tuple[Place, int, RouteResult]] = []
+            visited: set[str] = set()
+            current, elapsed, return_leg = start, 0.0, None
+            while len(stops) < target:
+                before = len(stops)
+                for places in candidates.values():
+                    first_cap = first_limit if not stops else None
+                    nearest = sorted((p for p in places if p.id not in visited
+                                      and (first_cap is None or geodesic_distance_m(*start, *p.route_point)
+                                           <= first_cap * 1000)),
+                                     key=lambda p: geodesic_distance_m(*current, *p.route_point))
+                    options = nearest[:OUTING_CANDIDATES]
+                    if vary and len(options) > 1:
+                        nearby = options[:OUTING_VARIETY]
+                        shuffle(nearby)
+                        options[:OUTING_VARIETY] = nearby
+                    for place in options:
+                        dest = place.route_point
+                        if limit is not None:
+                            outbound = route(start, dest)
+                            if outbound is None or outbound.distance_km > limit:
+                                continue
+                        leg = route(current, dest)
+                        if leg is None or (first_cap is not None and leg.distance_km > first_cap):
+                            continue
+                        home = route(dest, start)
+                        if home is None:
+                            continue
+                        visit = place.trail_minutes or OUTING_VISIT_MINUTES[place.category]
+                        if place.category == "trail" and place.trail_end_lat is not None:
+                            if (place.trail_end_lat, place.trail_end_lon) != (place.lat, place.lon):
+                                visit *= 2  # Allow time to retrace a point-to-point trail to the starting point.
+                        if elapsed + leg.duration_min + visit + home.duration_min > budget:
+                            continue
+                        stops.append((place, visit, leg))
+                        visited.add(place.id)
+                        current, return_leg = dest, home
+                        elapsed += leg.duration_min + visit
+                        break
+                    if len(stops) == target:
+                        break
+                if len(stops) == before:
+                    break
+            return stops, elapsed + (return_leg.duration_min if return_leg else 0), return_leg
+
+        varied = assemble(vary=True)
+        if len(varied[0]) < target:
+            # Try nearest-first with the same route cache if variation left the plan short.
+            nearest = assemble(vary=False)
+            if len(nearest[0]) > len(varied[0]):
+                return nearest
+        return varied
 
     def island_access(self, place: Place, lang: str) -> str:
         how = place.getting_there(lang)
@@ -922,8 +1233,12 @@ class Guide:
 
     def directions(self, place: Place, mode: str | None, lang: str, origin: Origin, day: date) -> Reply:
         reply = self._directions(place, mode, lang, origin, day)
+        if place.category == "beach" and not place.has_food:
+            reply.notes.append(t(lang, "beach_road_check") + ".")
         if not reply.followups:
             reply.followups = personalize.followups("directions", {"mode": [mode]} if mode else {}, lang)
+        if reply.kind == "answer":
+            reply.followups.append(personalize.description_choices([place], lang))
         return reply
 
     def _directions(self, place: Place, mode: str | None, lang: str, origin: Origin, day: date) -> Reply:
@@ -1001,14 +1316,14 @@ class Guide:
             lines.append(desc)
         if place.category == "island":
             lines.append(self.island_access(place, lang))
-        facts = self.place_facts(place, lang)
+        facts = self.place_facts(place, lang, day)
         if facts:
             lines.append(facts[:1].upper() + facts[1:] + ".")
         if place.category in RATED:
             rt = self.rating_text(place, lang)
             lines.append(rt[:1].upper() + rt[1:] + ".")
             lines += self.menu_lines(place, lang)
-        source_ids = [place.source_id] if place.source_id else []
+        source_ids = self.place_source_ids(place, day)
         today = self.today()
         hs = hours_on(place.hours, day, today, self.s.catalog.stale_after_days["hours"])
         if hs.state == "open":
@@ -1030,8 +1345,36 @@ class Guide:
             lines.append(place.seasonality)
         maps = self.trail_links(origin, place, lang, full=True) if place.category == "trail" else [
             self.map_link(origin, place, lang)]
+        if place.beach_profile:
+            result = classify(place.beach_profile, day, today, self.s.beaches)
+            verified = [t(lang, f"beach_attribute_{key}") for key, record in result["facilities"].items()
+                        if record["value"] is True]
+            if verified:
+                lines.append(t(lang, "beach_verified_facilities", items=", ".join(verified)))
+            for section, record in zip(place.beach_profile.sections, result["sections"]):
+                if record["qualified"]:
+                    name = section.name_el if lang == "el" else section.name_en
+                    lines.append(t(lang, "beach_section", name=name, kind=t(lang, f"beach_attribute_{section.kind}")))
+                    access = section.access_el if lang == "el" else section.access_en
+                    lines.append(access or t(lang, "beach_section_access_unknown"))
+                    venue = self.catalog.get(section.venue_id) if section.venue_id else None
+                    if venue and self.eligible(venue):
+                        maps.append(self.map_link(origin, venue, lang))
+        if place.establishment:
+            localized = place.establishment.descriptions.get(lang)
+            if localized and localized != desc:
+                lines.append(localized)
+            facts = effective_facts(place.establishment, day, today)
+            diets = [t(lang, f"establishment_{key[5:]}") for key, fact in facts.items()
+                     if key.startswith("diet:") and fact.value is True]
+            if diets:
+                lines.append(t(lang, "establishment_diets", items=", ".join(diets)))
+            if place.review_insight and place.review_insight.generated_at <= today < place.review_insight.expires_at:
+                insight = place.review_insight
+                lines.append(t(lang, "establishment_reviews", n=insight.sample_size, positive=insight.positive,
+                               negative=insight.negative, neutral=insight.neutral, unscored=insight.unscored))
         next_steps = personalize.next_steps(place, lang, self.stop_for_place(place) is not None)
-        reply = Reply(lines=lines, speech=lines[:2], places=[self.place_view(place, lang)], source_ids=source_ids,
+        reply = Reply(lines=lines, speech=lines[:2], places=[self.place_view(place, lang, day)], source_ids=source_ids,
                       maps=maps, followups=[next_steps] if next_steps["options"] else [])
         if place.menu:
             reply.notes.append(t(lang, "menu_note"))

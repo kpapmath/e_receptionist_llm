@@ -107,6 +107,16 @@ catalog:
     hours: 180
     place: 730
 
+beaches:
+  acceptance: 0.8
+  provisional: 0.6
+  conflict_margin: 0.15
+  max_age_days: 730
+  full_service_required: [toilets, showers, food, drinks]
+  full_service_extras: [parking, lifeguard, changing_rooms, accessibility, water_sports, waste_disposal, first_aid]
+  full_service_min_extras: 1
+  candidate_distance_m: 300
+
 reply:
   # Keep each reply readable in about one minute (~200 words/min). Longer replies,
   # such as long route step lists, are cut and point to the Google Maps link.

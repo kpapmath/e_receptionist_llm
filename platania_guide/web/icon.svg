@@ -1,7 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#1d6b72"/>
-  <path d="M14 92 Q40 78 64 92 T114 92 V114 H14 Z" fill="#4fb3bb"/>
-  <path d="M30 86 L52 44 L74 86 Z" fill="#f6f4ef"/>
-  <path d="M60 86 L80 54 L100 86 Z" fill="#dcebea"/>
-  <circle cx="94" cy="32" r="10" fill="#f2c14e"/>
+  <!-- Camping Louisa Guide: a map pin holding the Pelion sea and sun (where to go),
+       with a speech bubble (ask the guide). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#21808a"/>
+      <stop offset="1" stop-color="#145a62"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <!-- map pin -->
+  <path d="M56 112 C56 112 22 76 22 50 A34 34 0 1 1 90 50 C90 76 56 112 56 112 Z" fill="#ffffff"/>
+  <!-- sea view inside the pin -->
+  <!-- drawn inside the circle without clipping (some icon renderers ignore clipPath) -->
+  <circle cx="56" cy="50" r="23" fill="#cdeef0"/>
+  <circle cx="64" cy="43" r="9" fill="#f2c14e"/>
+  <path d="M33.4 54 Q40.4 49 47.4 54 T61.4 54 T75.4 54 L78.6 54 A23 23 0 0 1 33.4 54 Z" fill="#2a9aa4"/>
+  <path d="M37 63 Q42.7 58 48.4 63 T59.8 63 T71.2 63 L75 63 A23 23 0 0 1 37 63 Z" fill="#1d6b72"/>
+  <!-- speech bubble -->
+  <path d="M84 74 H112 A8 8 0 0 1 120 82 V98 A8 8 0 0 1 112 106 H98 L88 115 L90 106 H84 A8 8 0 0 1 76 98 V82 A8 8 0 0 1 84 74 Z"
+        fill="#f2c14e" stroke="#145a62" stroke-width="3"/>
+  <circle cx="88" cy="90" r="3.6" fill="#145a62"/>
+  <circle cx="98" cy="90" r="3.6" fill="#145a62"/>
+  <circle cx="108" cy="90" r="3.6" fill="#145a62"/>
 </svg>

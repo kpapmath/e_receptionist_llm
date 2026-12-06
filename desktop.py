@@ -30,6 +30,9 @@ from platania_guide.config import get_settings
 ROOT = Path(__file__).resolve().parent
 PROFILE_DIR = ROOT / "data" / "desktop-profile"  # remembers the guest's language between runs
 ICON = ROOT / "platania_guide" / "web" / "icon.png"
+# Must match the launcher file name (scripts/install_desktop_launcher.sh): on Wayland the taskbar
+# shows the icon of the .desktop file whose name equals the window's app id, not the window's icon.
+APP_ID = "camping-louisa-guide"
 
 
 class AppApi:
@@ -385,6 +388,9 @@ def main() -> int:
         webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = False  # every link opens inside the app window
         PROFILE_DIR.mkdir(parents=True, exist_ok=True)
         share_web_profile()
+        from qtpy.QtGui import QGuiApplication
+
+        QGuiApplication.setDesktopFileName(APP_ID)  # taskbar: use the launcher's name and icon, not "python"
         api = AppApi(url)
         # Kiosk: maximized without a title bar rather than true full screen, because a full-screen window
         # cannot have pop-ups (photos, maps) shown above it on Wayland desktops.

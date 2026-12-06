@@ -1,8 +1,8 @@
 # Place photos
 
-Images shown in the guide's replies. Each file is referenced from a place in the
-catalog YAML and is served at `/photos/<file>`; a place without a photo here simply
-shows no picture.
+These are offline images for catalog places. Reference each file from the catalog
+YAML. The app serves it under `/photos/<file>`. The front-page e-receptionist is a
+bundled UI asset in `platania_guide/web/`.
 
 ```yaml
   - id: milina
@@ -22,4 +22,10 @@ Rules:
   Do not copy photos from Google Maps, Tripadvisor or booking sites.
 - File names: letters, digits, `.`, `_`, `-`; `.jpg`, `.jpeg`, `.png` or `.webp`.
 - Keep them small for the offline kiosk: about 1200 px on the long side, under 300 KB.
-- The first photo listed is the one shown. `build_catalog.py` warns about missing files.
+- The guide shows the first listed image whose file exists, with its credit and licence.
+  `build_catalog.py` warns about missing files. Rebuild and restart after changing catalog references.
+- `scripts/commons_photos.py` and `scripts/openverse_photos.py` can help find candidates
+  while online. Review the match and licence before using `--write`.
+
+The additional-photo link opens an online image search independently of the local photo.
+[Catalog review and publishing](../../docs/data-refresh.md#photos)

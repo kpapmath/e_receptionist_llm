@@ -10,6 +10,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field
 
+from .catalog.beaches import BeachRules
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "settings.yaml"
 
@@ -121,6 +123,7 @@ class Settings(BaseModel):
     routing: RoutingConfig = RoutingConfig()
     speech: SpeechConfig = SpeechConfig()
     catalog: CatalogConfig = CatalogConfig()
+    beaches: BeachRules = BeachRules()
     admin: AdminConfig = AdminConfig()
     kiosk: KioskConfig = KioskConfig()
     monitoring: MonitoringConfig = MonitoringConfig()

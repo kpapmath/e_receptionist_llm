@@ -1,57 +1,45 @@
 # Camping Louisa local guide
 
-An offline sightseeing guide for guests at Camping Louisa in Platania, South Pelion. Guests ask in Greek or English, by typing or speaking, about beaches, villages, sights, restaurants, cafés and bars within 60 km of Platania, and about the nearest doctor, pharmacy, hospital or ATM. The guide answers in text, readable in about a minute, with recommendations, walking or driving directions, approximate costs per person, and a Google Maps directions link for each place.
+An offline sightseeing and travel guide for guests at Camping Louisa in Platania, South Pelion. Use the browser or desktop kiosk to explore beaches, villages, trails, sights, food, rentals, activities, events, and nearby islands. The guide also covers practical services, airport connections, buses and boats, and approximate visit costs when the catalog has usable prices.
 
-Everything runs on `127.0.0.1`. Python decides what may be shown. The local language model only turns the question into structured fields. Python then checks scope, enforces the radius, resolves places in the SQLite catalog, routes with Valhalla, calculates costs, and writes every reply from localized templates.
+The interface and reply templates support Greek, English, German, French, Italian, Dutch, Polish, Romanian, Bulgarian, and Serbian. Guests can type with the on-screen keyboard or record an editable transcript when local speech input is available. The welcome screen includes a waving e-receptionist and a still image for reduced-motion preferences.
 
-- Plan: [documents/platania_local_ai_implementation_plan.md](documents/platania_local_ai_implementation_plan.md)
-- Visitor policy: [documents/platania_local_ai_guide_prompt.md](documents/platania_local_ai_guide_prompt.md)
-- Architecture: [docs/architecture.md](docs/architecture.md)
-- **Quickstart: [docs/quickstart.md](docs/quickstart.md)**
-- Setup: [Ubuntu](docs/setup-ubuntu.md) · [macOS](docs/setup-macos.md)
-- Catalog research and refresh: [docs/data-refresh.md](docs/data-refresh.md)
-- Release checks: [docs/release-checklist.md](docs/release-checklist.md)
+**Plan your day** builds a round trip from Camping Louisa. Choose interests, day, travel mode, time, number of stops, and the distance from camp to the first stop. Driving plans also accept a road-distance limit from camp to each stop. The itinerary shows distances and estimated times for each leg, including the return. **Try another plan** varies eligible stops while keeping the selected limits.
 
-## Quick start (no model or router needed)
+## Start locally
 
-For the full setup with the language model, voice and routing, see [docs/quickstart.md](docs/quickstart.md).
+Use Python 3.12 or later and run these commands from the project root.
 
 ```bash
+python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/build_catalog.py data/seed/places.yaml --allow-unverified
-.venv/bin/python main.py            # http://127.0.0.1:8000
-.venv/bin/python -m pytest
+.venv/bin/python main.py
 ```
 
-Without `llama-server` the guide uses its keyword extractor. Without Valhalla it shows the destination's location and says it can't verify a route; it never makes up route steps. `GET /health` reports which components are available.
+Open [the local guide](http://127.0.0.1:8000). The seed is for development. It contains unverified records and does not provide reviewed coverage of current hours, prices, or access.
 
-## Status
+Qwen3 4B runs locally through llama.cpp and extracts structured request fields. Python resolves places, applies geographic and topic rules, reads the SQLite catalog, plans routes and trips with Valhalla, and renders localized replies. Keyword extraction is available without the model. Route steps and timed itineraries require local routing data. Google Maps and image-search links open online when selected.
 
-| Area | State |
+## Documentation
+
+- [Quickstart](docs/quickstart.md) for running the guide, installing optional services, and using the desktop kiosk.
+- [Architecture](docs/architecture.md) for the request path, itinerary rules, storage, and local APIs.
+- [Ubuntu setup](docs/setup-ubuntu.md) and [macOS setup](docs/setup-macos.md) for platform-specific installation.
+- [Catalog research and refresh](docs/data-refresh.md) for sources, beach establishments, timetables, photos, and publishing.
+- [Establishment data and review analytics](docs/establishment-data.md) for venue categories, offline enrichment, and provider permissions.
+- [Visitor policy and model prompt](docs/platania_local_ai_guide_prompt.md) for the application and model responsibilities.
+- [Release checklist](docs/release-checklist.md) and [implementation roadmap](docs/platania_local_ai_implementation_plan.md) for remaining verification and future work.
+- [Email results plan](docs/email-results-plan.md) for the proposed "email me this" feature (not built yet).
+
+## Project layout
+
+| Path | Purpose |
 | --- | --- |
-| App, catalog schema, importer with rollback, radius checks, costs, scope rules, templates (el, en), browser UI with voice input, Google Maps links, reply length limit | Implemented and tested (`pytest`: 120 tests) |
-| llama.cpp, whisper.cpp, eSpeak NG / `say`, Valhalla | Adapters and setup scripts written. Install with `scripts/setup_ubuntu.sh` or `scripts/setup_macos.sh`, then run `scripts/check_components.py` |
-| Place catalog | `data/seed/places.yaml` is an **unverified** development seed with approximate coordinates and no prices or hours. The 25–40 reviewed places come from the research workflow |
-| Medical care and ATMs | Categories `medical` and `atm` (schema migration 0002). Medical replies always start with the emergency numbers 112 and 166. The five seed entries (Argalasti health centre, pharmacies and ATMs; Volos hospital and banks) are placeholders at village or city centres. Confirm them and add closer ones before release |
-| Campsite entrance and centre point | Placeholders in `config/settings.yaml` (`verified: false`). Confirm both and update the file |
-| French, German, Italian | Not released. See `platania_guide/i18n.py` for how to add them |
-
-## Layout
-
-```
-config/settings.yaml      campsite identity, centre, radius, languages, backends
-platania_guide/           application package
-  app.py                  FastAPI: /, /health, /api/config, /chat, /transcribe, /speak
-  guide.py                pipeline: extract → validate → resolve → handler → template
-  llm.py, prompts.py      llama-server extractor (JSON schema) + keyword fallback
-  catalog/                SQLite schema, migrations, repository, importer
-  geo.py, text.py         WGS84 geodesic distance; accent and transliteration search keys
-  routing.py              Router interface + Valhalla adapter
-  costs.py, freshness.py  per-person estimates; hours, staleness and price validity
-  speech/                 whisper.cpp STT; say / eSpeak NG TTS
-  i18n.py                 every visitor-facing sentence
-  web/                    browser UI
-data/seed/                catalog YAML sources
-scripts/                  setup, model download, Valhalla, catalog build, checks, evaluation
-tests/                    pytest suite and golden multilingual questions
-```
+| [config/settings.yaml](config/settings.yaml) | Campsite origin, geographic centre, languages, and backends |
+| [platania_guide](platania_guide/) | FastAPI app, request handlers, catalog, local adapters, translated replies, and web UI |
+| [desktop.py](desktop.py) | Desktop shell for the same local app |
+| [data/seed](data/seed/) | YAML used to build the SQLite snapshot |
+| [data/photos](data/photos/) | Catalog photo assets and credit requirements |
+| [scripts](scripts/) | Setup, model downloads, routing data, catalog publishing, and checks |
+| [tests](tests/) | Pytest suite and multilingual extraction fixtures |

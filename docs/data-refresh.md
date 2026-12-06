@@ -1,12 +1,12 @@
 # Catalog research, review and refresh
 
-The guide serves a reviewed SQLite snapshot offline. Research and refresh happen online, editing a YAML file. `scripts/build_catalog.py` then validates it, publishes it and keeps the previous snapshot for rollback.
+The guide serves a local SQLite snapshot offline. Research and refresh happen online, with source records stored in a YAML file. `scripts/build_catalog.py` validates and publishes the snapshot and keeps the previous file for rollback. The current schema is version 15. [Architecture](architecture.md#catalog-and-beach-classifications)
 
 ## Before the first reviewed snapshot
 
 1. **Centre point.** Confirm the Platania village point (39.14102, 23.27441) against the OSM import. Then set `region.center.verified: true` in `config/settings.yaml`.
-2. **Campsite entrance.** Verify the Camping Louisa guest entrance with the campsite, set `origin.default.lat/lon`, and set `verified: true`. Update the `camping-louisa` record in the catalog to match.
-3. **First places.** Research 25–40 places across beaches, attractions, villages, restaurants, cafés and bars. Copy `data/seed/places.yaml` to `data/catalog/places-YYYY-MM-DD.yaml` and replace the seed records.
+2. **Campsite entrance.** The configured Camping Louisa point is marked verified. Confirm it still matches the guest entrance and keep the `camping-louisa` catalog record in sync if it moves.
+3. **Review the seed.** Copy `data/seed/places.yaml` to a dated working YAML and verify the records intended for guests. Prioritize entrance points, access and seasonality, practical services, transport, and prices that will be used in answers. Amend or remove records you cannot support.
 
 ## Sources
 
@@ -21,7 +21,7 @@ Example searches: `site:dnpiliou.gov.gr Πλατανιάς κλειστός δρ
 
 ## Recording facts
 
-Each fact carries its source and the date it was checked:
+Record the source and check date for each fact. The example uses abbreviated coordinates and illustrative IDs.
 
 ```yaml
 sources:
@@ -73,22 +73,37 @@ Price units: `per_person` and `per_item` are charged to each person. `per_vehicl
 
 If a menu is scanned, use OCR, then check every number and unit against the original. If sources conflict, prefer a dated municipal notice for access and closures, and the business's own current page for venue details. If a conflict can't be resolved, leave the field out; the guide will report it as unknown.
 
-## Google ratings (restaurants, cafés, bars)
+## Ratings and reviews
 
-Recommendation lists for restaurants (including tavernas), cafés and bars are ordered by Google Maps rating, best first, with more reviews breaking ties. Places without a rating follow in distance order. "Nearest …" directions still use distance. Each rating is shown with its review count and the date it was read.
+Restaurants, cafés and bars carry review-site ratings in `ratings:`, each with its source, value, review count, page URL and check date. The guide shows the first entry and uses it for "best rated first". The snapshot builder includes them by default; `--omit-ratings` builds without them.
 
-```bash
-export GOOGLE_MAPS_API_KEY=...                # key with "Places API (New)" enabled
-python scripts/google_ratings.py              # dry run: prints each match with its address
-python scripts/google_ratings.py --write      # writes google_rating / google_reviews / google_checked_on
-python scripts/build_catalog.py data/seed/places.yaml --allow-unverified
+```yaml
+    ratings: [{"source": "Tripadvisor", "value": 4.4, "count": 84, "url": "https://www.tripadvisor.com/...", "checked_on": "2026-12-06"}]
 ```
 
-Check every printed match. The search only accepts results within `--max-km` (default 3 km) of the recorded position, which is still the village centre for unconfirmed venues. Refresh ratings each season, and check that storing them complies with the Google Maps Platform terms for your deployment.
+- Read each figure on the rating page itself and record the date. When two sites disagree, list both; the first is shown.
+- Type Google Maps ratings in by hand (`google_rating`, `google_reviews`, `google_checked_on`). Automated collection from Google Maps is not allowed by Google's terms.
+- Sentiment summaries from your own guests' reviews need explicit consent and go through the first-party workflow. [Establishment and review workflow](establishment-data.md#first-party-review-workflow)
+
+## Beach establishments
+
+- Record verified shoreline tavernas, restaurants, cantinas, and beach bars on the beach record with `food_nearby: [restaurant, canteen, beach_bar]`, listing only the types supported by the evidence. Set `food_source_id` to a dated entry in `sources`.
+- Use Google Maps to locate or cross-check a venue when a listing is accessible. Confirm that it serves the same beach or shoreline. Prefer the venue's own page, a municipal record, or corroborating local guidance for the stored source. Keep access, hours, and seasonal service as separate facts.
+- The runtime also associates reviewed restaurant records within 300 m straight-line of the mapped beach point. Check beach and restaurant coordinates before relying on that association. A beach without a listed establishment gets a notice to confirm current road conditions.
+- **Organised beaches.** In "What kind of beach?" a beach counts as organised when dated facility evidence in its `beach_profile` confirms umbrellas, sunbeds or a beach club or hotel section, or when `food_nearby` lists a `canteen` or `beach_bar`. "Quiet" leaves out both organised beaches and beaches with establishments.
 
 ## Photos
 
-Add `photos:` to a place and put the image in `data/photos/`. That folder's `README.md` has the format and the licence rules. Replies show the first photo whose file exists, with its credit and licence. Places without one show no picture.
+Add `photos:` to a place and put the image in `data/photos/`. Replies show the first listed photo whose file exists, with its credit and licence. [Photo format and licence rules](../data/photos/README.md)
+
+Two scripts find openly licensed photos (CC0, public domain, CC BY, CC BY-SA) for places that have none. Both make a dry run by default; `--write` downloads the image and adds `photos:` to the YAML. Look at every photo before release, then rebuild the catalog.
+
+```bash
+.venv/bin/python scripts/commons_photos.py --only milina          # Wikimedia Commons, geotagged near the place
+.venv/bin/python scripts/openverse_photos.py --skip mourtias-beach --write   # Openverse (Flickr, Wikimedia and others)
+```
+
+In the desktop app, "📷 Photos" links open Google Images in a pop-up that shows the first HD photo (at least 1280 × 720) over the whole window; **▦ More photos** shows all results.
 
 ## Buses and boats (`connections:`)
 
@@ -99,13 +114,13 @@ Bus, ferry and sea-taxi links between two catalog places go under `connections:`
 
 ## Distances
 
-Lists and place details show the driving distance from the guest's starting point, from Valhalla, cached in memory. Islands show the distance across the sea. If Valhalla is unavailable, replies show the straight-line distance from Platania, labelled as such, and retry routing after 60 seconds. The 60 km area check always uses straight-line distance.
+Lists and place details can show cached Valhalla driving distances from the selected origin. When that route distance is unavailable, they can show the labelled geodesic distance from the Platania centre. Island distances are labelled separately. The day planner requires routed distance and time for each leg, including the return to camp. The 60 km eligibility boundary always uses geodesic distance from the Platania centre, with an exception for airport hubs.
 
 ## Rentals, activities, trails and events
 
 - **Rentals** (`category: rental`): set `rental_kinds` to one or more of car, scooter, motorbike, bicycle, ebike, boat. Replies list what each office rents.
 - **Activities** (`category: activity`): kayaking, diving, horse riding, adventure parks, guided tours.
-- **Trails** (`category: trail`): `lat`/`lon` is the trailhead, with `access_kind: trailhead`. Add `trail_km`, `trail_minutes`, `trail_ascent_m` and `trail_difficulty` (easy, moderate or hard) as the trail source publishes them. Walk each trail before marking it reviewed: storms damage paths.
+- **Trails** (`category: trail`): use the trailhead coordinates with `access_kind: trailhead`. Record published distance, duration, ascent, difficulty, endpoint or turning point, and map URL where supported. Confirm access and trail conditions before review.
 - **Events** (`events:`): `kind` is festival, sport or culture, `place_id` is where it happens (directions go there), and `start`/`end` give the dates. Church feasts fall on the same date every year (`annual: true`). Races repeat yearly on dates announced later: keep the last known date with `date_confirmed: false`, and the guide says the new date is not announced yet. For festivals known only roughly, `when_en`/`when_el` replaces the date ("Early August"). The festival list comes from the South Pelion municipality's summer announcement, usually published in June; refresh it each year.
 
 ## Publish, refresh, roll back
@@ -115,7 +130,7 @@ Lists and place details show the driving distance from the guest's starting poin
 .venv/bin/python scripts/build_catalog.py --rollback                            # restore previous snapshot
 ```
 
-The importer checks source references, duplicate IDs, the radius (places outside it are reported and never recommended), SQLite integrity and foreign keys. It then opens the staged file with the runtime reader before swapping it in. Restart the app to load the new snapshot.
+The importer checks source references, duplicate IDs, SQLite integrity and foreign keys. It reports places outside the radius and reads the staged file with the runtime reader before publishing. The guide applies eligibility at request time, including the airport exception. Restart the app to load the new snapshot, and keep the matching app revision if a rollback crosses a schema version.
 
 Review intervals are set in `catalog.stale_after_days`: prices 365 days, hours 180, place records 730. The guide labels stale fields and won't use stale prices in estimates. Notices expire by their `valid_to` date.
 
@@ -124,5 +139,5 @@ Refresh each data set on its own schedule:
 | Data | How |
 | --- | --- |
 | Places, hours, prices, notices | Edit YAML, then `build_catalog.py` |
-| Routing graph | `scripts/valhalla.sh build` (writes `data/valhalla/EXTRACT_DATE`). Keep a copy of the previous tiles directory for rollback |
+| Routing graph | `scripts/valhalla.sh build` writes the graph build date to `data/valhalla/EXTRACT_DATE`. Keep a copy of the previous tiles directory for rollback |
 | Models | Change `scripts/versions.env`, run `download_models.sh`, then re-run `eval_extractor.py` and `check_components.py` |

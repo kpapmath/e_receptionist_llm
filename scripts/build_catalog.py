@@ -24,6 +24,9 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=s.resolve_path(s.catalog.path))
     ap.add_argument("--allow-unverified", action="store_true", help="allow unreviewed places (development only)")
     ap.add_argument("--rollback", action="store_true", help="restore the previous snapshot")
+    ap.add_argument("--review-insights", type=Path, help="approved aggregate-only first-party review JSON")
+    ap.add_argument("--omit-ratings", action="store_true",
+                    help="leave review-site ratings and review-named dishes out of the snapshot")
     args = ap.parse_args()
 
     if args.rollback:
@@ -35,8 +38,10 @@ def main() -> int:
     try:
         report = build_catalog(args.yaml, args.out, (s.region.center.lat, s.region.center.lon), s.radius_m,
                                allow_unverified=args.allow_unverified,
-                               photos_dir=s.resolve_path(s.catalog.photos_dir))
-    except ImportErrorList as exc:
+                               photos_dir=s.resolve_path(s.catalog.photos_dir),
+                               review_insights_path=args.review_insights,
+                               include_ratings=not args.omit_ratings)
+    except (ImportErrorList, OSError) as exc:
         print(f"Import rejected: {exc}", file=sys.stderr)
         return 1
     print(f"Published {args.out}: {report.places} places, {report.prices} prices, {report.notices} notices, "

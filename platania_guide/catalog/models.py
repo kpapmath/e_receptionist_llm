@@ -8,6 +8,10 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
+from .beaches import BeachProfile
+from .establishments import EstablishmentProfile
+from .review_analytics import ReviewInsight
+
 Category = Literal["beach", "attraction", "village", "trail", "restaurant", "cafe", "bar", "campsite", "medical", "atm",
                    "island", "rental", "activity", "airport"]
 RentalKind = Literal["car", "scooter", "motorbike", "bicycle", "ebike", "boat"]
@@ -76,9 +80,6 @@ class Notice(BaseModel):
     valid_to: date | None = None
     source_id: str
     checked_on: date
-
-    def active_on(self, day: date) -> bool:
-        return self.valid_from <= day and (self.valid_to is None or day <= self.valid_to)
 
     def title(self, lang: str) -> str:
         return self.title_el if lang == "el" else self.title_en
@@ -161,11 +162,13 @@ class Place(BaseModel):
     photos: list[Photo] = []  # first one is shown in replies
     # Rentals: what can be hired there.
     rental_kinds: list[RentalKind] = []
-    # Beaches: places to eat or drink within 1 km that the catalog does not list (local knowledge,
-    # e.g. a canteen on the sand). Catalog restaurants, cafés and bars nearby are found on their
-    # own: see catalog/food.py, which fills food_places when the catalog is loaded.
+    # Shoreline establishments documented for this beach, plus linked catalog restaurants.
     food_nearby: list[FoodKind] = []
-    food_places: list[str] = []  # ids of catalog eateries within 1 km, nearest first (not stored)
+    food_source_id: str | None = None
+    food_places: list[str] = []  # nearby restaurant IDs, nearest first (not stored)
+    beach_profile: BeachProfile | None = None
+    establishment: EstablishmentProfile | None = None
+    review_insight: ReviewInsight | None = Field(default=None, exclude=True)
     # Walking trails: lat/lon is the trailhead; figures as published by the trail source.
     trail_km: float | None = Field(default=None, gt=0)
     trail_minutes: int | None = Field(default=None, gt=0)
@@ -179,8 +182,8 @@ class Place(BaseModel):
     # How to reach a place that has no road route (islands): ports, boats, rough journey times.
     getting_there_el: str | None = None
     getting_there_en: str | None = None
-    # Google Maps star rating snapshot (restaurants, cafés, bars). Filled by
-    # scripts/google_ratings.py; a rating without its check date is rejected.
+    # Google Maps star rating snapshot (restaurants, cafés, bars), typed in from Google Maps with the
+    # date it was read; a rating without its check date is rejected.
     google_rating: float | None = Field(default=None, ge=1, le=5)
     google_reviews: int | None = Field(default=None, ge=0)
     google_checked_on: date | None = None
@@ -189,7 +192,7 @@ class Place(BaseModel):
 
     @property
     def has_food(self) -> bool:
-        """A beach "with taverna": a restaurant, canteen or beach bar within 1 km."""
+        """A restaurant, canteen or beach bar is documented at or near the beach."""
         return bool(self.food_nearby or self.food_places)
 
     @property

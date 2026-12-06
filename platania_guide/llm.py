@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from functools import lru_cache
 from datetime import date
 from typing import Callable, Protocol
 
@@ -164,16 +165,20 @@ def event_kinds(message: str) -> set[str]:
 
 
 def _has(text: str, words: list[str]) -> bool:
-    """Match each word at a word start (prefix match, so Greek stems work)."""
+    """Match each word at a word start (prefix match, so Greek stems work); "word!" matches whole words only."""
+    return _words_pattern(tuple(words)).search(text) is not None
+
+
+@lru_cache(maxsize=None)
+def _words_pattern(words: tuple[str, ...]) -> re.Pattern:
+    """One compiled pattern per word list: built once instead of on every message."""
+    parts = []
     for w in words:
         whole = w.endswith("!")
         w = fold(w.rstrip("!"))
         pattern = re.escape(w) if not w[0].isalnum() else r"(?<!\w)" + re.escape(w)
-        if whole:
-            pattern += r"(?!\w)"
-        if re.search(pattern, text):
-            return True
-    return False
+        parts.append(f"(?:{pattern}{r'(?!\w)' if whole else ''})")
+    return re.compile("|".join(parts) or r"(?!)")
 
 
 _NL = ["hallo", "strand", "waar", "hoe ", "bedankt", "graag", "ik ", "wij ", "het ", "een "]

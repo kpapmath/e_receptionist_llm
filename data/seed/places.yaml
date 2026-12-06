@@ -12,6 +12,313 @@
 snapshot_date: 2026-12-06
 
 sources:
+  - id: kritsa-operator
+    title: Kritsa Gastronomy Hotel – Our Restaurant
+    url: https://www.hotel-kritsa.gr/our-restaurant/
+    kind: business
+    checked_on: 2026-12-06
+  - id: kritsa-municipal
+    title: City of Volos – Kritsa place listing and map
+    url: https://dimosvolos.gr/map/?lang=pt&p=346
+    kind: municipality
+    checked_on: 2026-12-06
+  - id: salkimi-operator
+    title: To Salkimi – Tavern in Milies
+    url: https://tosalkimi.gr/index.php?l=en
+    kind: business
+    checked_on: 2026-12-06
+  - id: salkimi-pin
+    title: Ilektronikos Odigos – To Salkimi map
+    url: https://ilektronikosodigos.gr/item/taverna-milies-pilioy-to-salkimi/
+    kind: map
+    checked_on: 2026-12-06
+  - id: dovas-profile
+    title: I Love Pelion – Dovas Home Cooking
+    url: https://ilovepelion.gr/homepage/ilovepelion/pelio/food-67/dovas-home-cooking-453
+    kind: other
+    checked_on: 2026-12-06
+  - id: dipnosofistis-pin
+    title: e-Travels – Dipnosofistis map listing
+    url: https://www.e-travels.gr/el/restaurants/dipnosofistis-tsagarada/
+    kind: map
+    checked_on: 2026-12-06
+  - id: dipnosofistis-menu
+    title: Dipnosofistis – 2024 menu (historical)
+    url: https://www.dipnosofistirion.gr/wp-content/uploads/2024/07/FOOD-MENU-EL-02.07.2024.pdf
+    kind: business
+    checked_on: 2026-12-06
+  - id: patistis-operator
+    title: Patistis Wines – Producer
+    url: https://www.patistis-wines.gr/
+    kind: business
+    checked_on: 2026-12-06
+  - id: patistis-osm
+    title: OpenStreetMap contributors – Patistis winery way 516853921
+    url: https://www.openstreetmap.org/way/516853921
+    kind: map
+    checked_on: 2026-12-06
+  - id: aramis-operator
+    title: Archontiko Seaside Hotel – Aramis Food & Drinks
+    url: https://archontikoseasidehotel.gr/aramis-food-drinks/
+    kind: business
+    checked_on: 2026-12-06
+  - id: en-plo-operator
+    title: En Plo Restaurant
+    url: https://enplomilina.com/
+    kind: business
+    checked_on: 2026-12-06
+  - id: karnagio-bathing
+    title: Katatopisi – Kato Lechonia / Pounta bathing location
+    url: https://katatopisi.gr/en/beach/kato-lechonia-poynta/
+    kind: map
+    checked_on: 2026-12-06
+
+  - id: pelion-dg-amenities
+    url: https://www.discovergreece.com/travel-ideas/best-of/14-best-beaches-pelion
+    title: Discover Greece – Pelion beach amenities
+    kind: other
+    checked_on: 2026-12-06
+  - id: kala-nera-bathing
+    url: https://katatopisi.gr/en/beach/kala-nera-1/
+    title: Katatopisi – Kala Nera bathing-water location
+    kind: map
+    checked_on: 2026-12-06
+  - id: kala-nera-facilities
+    url: https://thisisyourgreece.com/beaches/kala-nera-beach-pelion
+    title: This Is Your Greece – Kala Nera facilities, August 2026
+    kind: other
+    checked_on: 2026-12-06
+  - id: kala-nera-access
+    url: https://www.allovergreece.com/Wheelchair-Accessible-Beach/Descr/R99/1251/en
+    title: All Over Greece – Kala Nera access and facilities
+    kind: other
+    checked_on: 2026-12-06
+  - id: papa-nero-facilities
+    url: https://thisisyourgreece.com/beaches/papa-nero-beach-pelion
+    title: This Is Your Greece – Papa Nero facilities, August 2026
+    kind: other
+    checked_on: 2026-12-06
+  - id: papa-nero-cala
+    url: https://calaguide.com/en/beaches/greece/papa-nero-beach-b6e8e7
+    title: Cala – Papa Nero beach facilities
+    kind: other
+    checked_on: 2026-12-06
+  - id: kentrikon-beaches
+    url: https://www.kentrikon-pelion.gr/things-to-do-pelion/
+    title: Kentrikon Pelion – local beach facilities
+    kind: business
+    checked_on: 2026-12-06
+  - id: abovos-facilities
+    url: https://thisisyourgreece.com/beaches/abovos-beach-pelion
+    title: This Is Your Greece – Abovos facilities, August 2026
+    kind: other
+    checked_on: 2026-12-06
+  - id: kallifteri-equipment
+    url: https://pameparalia.com/beach/kallifteri-mainland
+    title: Pame Paralia – Kallifteri equipment
+    kind: other
+    checked_on: 2026-12-06
+  - id: costa-kali-pin
+    url: https://www.openstreetmap.org/node/12030798476
+    title: OpenStreetMap contributors – Costa Kali, OSM node 12030798476
+    kind: map
+    checked_on: 2026-12-06
+  - id: costa-kali-beach-report
+    url: https://www.youtube.com/watch?v=apu7TaW9VjU
+    title: Kalifteri coastal walking survey – Costa Kali beach seating
+    kind: other
+    checked_on: 2026-12-06
+  - id: monk-pin
+    url: https://www.openstreetmap.org/node/14101449101
+    title: OpenStreetMap contributors – Monk Paradise, OSM node 14101449101
+    kind: map
+    checked_on: 2026-12-06
+  - id: monk-seating
+    url: https://www.thetraveler.bg/en/the-beaches-of-pelion/
+    title: The Traveler – Monk Paradise shoreline seating
+    kind: other
+    checked_on: 2026-12-06
+  - id: sarande-discovery
+    url: https://www.ilovepelion.gr/food/sarande
+    title: I Love Pelion – Sarande cafe and restaurant
+    kind: other
+    checked_on: 2026-12-06
+  - id: kenta-operator
+    url: https://www.kentabeach.gr/experience/
+    title: Kenta Beach Hotel – Experience
+    kind: business
+    checked_on: 2026-12-06
+  - id: kenta-section
+    url: https://www.ponte.rs/hoteli/kenta-beach-hotel/
+    title: Ponte – Kenta beach section equipment
+    kind: other
+    checked_on: 2026-12-06
+  - id: leda-operator
+    url: https://www.ledahotel.gr/en/Facilities-Activities
+    title: Leda Village Resort – Facilities and activities
+    kind: business
+    checked_on: 2026-12-06
+  - id: leda-map
+    url: https://www.travelmyth.ie/Khorto/Hotels/Leda-Village-Resort_tmid52864
+    title: Travelmyth – Leda Village Resort location
+    kind: map
+    checked_on: 2026-12-06
+  - id: chorto-bathing
+    url: https://katatopisi.gr/en/beach/chorto/
+    title: Katatopisi – Chorto bathing-water location
+    kind: map
+    checked_on: 2026-12-06
+  - id: menagia-section
+    url: https://www.driverstories.gr/en/%CE%BA%CE%B1%CF%84%CE%B7%CE%B3%CE%B9%CF%8E%CF%81%CE%B3%CE%B7%CF%82-%CE%BD-%CF%80%CE%B7%CE%BB%CE%AF%CE%BF%CF%85-%CE%B3%CE%B9%CE%B1-%CF%86%CF%81%CE%AD%CF%83%CE%BA%CE%BF-%CF%88%CE%AC%CF%81/
+    title: Driver Stories – Menagia section at Vromoneri
+    kind: other
+    checked_on: 2026-12-06
+  - id: ovrios-tourism
+    url: https://ilovepelion.gr/destinations/pelio/-111l/ovriospouriou-35
+    title: I Love Pelion – Ovrios / Pouri map point
+    kind: map
+    checked_on: 2026-12-06
+  - id: ovrios-municipality
+    url: https://www.dimos-zagoras-mouresiou.gr/sites/default/files/field/file/prokirikseis/meleti_monopatia_signed.pdf#page=41
+    title: Zagora–Mouresi – Ovrios–Pouri trail and coastal location
+    kind: municipality
+    checked_on: 2026-12-06
+  - id: gatzea-tourism
+    url: https://ilovepelion.gr/destinations/pagaseticgulfbeaches/katogatzea
+    title: I Love Pelion – Kato Gatzea beach and waterfront
+    kind: other
+    checked_on: 2026-12-06
+  - id: mikro-shore-report
+    url: https://www.efsyn.gr/nisides/1439576/apodraseis-stin-atheati-pleyra-toy-pilioy-mikro-platanias-kastri/
+    title: Efimerida ton Syntakton – Mikro, Platanias and Kastri beachfront report
+    kind: other
+    checked_on: 2026-12-06
+  - id: katigiorgis-shore-report
+    url: https://greekdestinations.gr/beaches/katigiorgis/
+    title: Greek Destinations – Katigiorgis beach amenities
+    kind: other
+    checked_on: 2026-12-06
+  - id: paltsi-facilities
+    url: https://calaguide.com/en/beaches/greece/paltsi-8e171e
+    title: Cala – Paltsi beach facilities
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: platanias-coast-food
+    url: "https://artespelion.gr/en/guide-to-pelion/one-day-excursions/central-southern-pelion/"
+    title: ArtEsPelion – central and southern Pelion coastline
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: potistika-climax
+    url: "https://www.gtp.gr/el/directory/climaxpelion"
+    title: Greek Travel Pages – Climax Restaurant & Beach Bar, Potistika
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: monk-agioi-saranta
+    # Venue map pin linked by GrčkaTravel: https://www.google.com/maps/dir/?api=1&destination=39.43942%2C23.138145
+    url: "https://monkpelion.gr/home/"
+    title: Monk Raw Beachouse – Agioi Saranta
+    kind: business
+    checked_on: 2026-12-06
+
+  - id: volos-beach-food
+    url: "https://todaysbeach.com/en/greece/pelion/beach-bars"
+    title: Today’s Beach – establishments mapped near Pelion beaches
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: marabu-abovos
+    url: "https://marabu.gr/"
+    title: Marabu Restaurant & Bar – Abovos Beach
+    kind: business
+    checked_on: 2026-12-06
+
+  - id: western-pelion-coast-food
+    url: "https://artespelion.gr/en/guide-to-pelion/one-day-excursions/central-western-pelion/"
+    title: ArtEsPelion – western Pelion waterfront establishments
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: paltsi-tavernas
+    url: "https://www.discovergreece.com/travel-ideas/best-of/14-best-beaches-pelion"
+    title: Discover Greece – Pelion beaches and amenities
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: kastri-restaurant
+    url: "https://www.campingkastribeach.com/kastri-beach-camping-pelion-gr.html"
+    title: Kastri Beach Camping – onsite restaurant
+    kind: business
+    checked_on: 2026-12-06
+
+  - id: menagia-vromoneri
+    url: "https://vromoneri.com/en/"
+    title: Menagia Village – Vromoneri restaurant
+    kind: business
+    checked_on: 2026-12-06
+
+  - id: east-pelion-beach-food
+    url: "https://enastronpilio.gr/en/pelion-information/beaches-pelion.html"
+    title: Enastron – Pelion beaches and nearby food
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: limionas-taverna
+    url: "https://nymfestsagarada.gr/en/beaches/"
+    title: Nymfes Tsagarada – Limnionas beach taverna
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: damouchari-restaurant
+    url: "https://pelion-damouchari.com/"
+    title: Palia Damouchari – seaside restaurant
+    kind: business
+    checked_on: 2026-12-06
+
+  - id: plaka-beach-food
+    url: "https://www.aegeavilla.gr/about-pelion"
+    title: Aegea Villa – Plaka beach bar and restaurant
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: labinou-chromata
+    url: "https://www.ilovepelion.gr/food/chromata"
+    title: I Love Pelion – Chromata Tavern at Labinou Beach
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: mikro-tavernas
+    url: "https://www.ammosmikrobeach.com/restaurant-cafe-bar"
+    title: Ammos – restaurant and café-bar at Mikro Beach
+    kind: business
+    checked_on: 2026-12-06
+
+  - id: kalamaki-taverna
+    url: "https://www.rastoni-pelion.com/recomandations"
+    title: Rastoni Pelion – Kalamaki beach taverna
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: kallifteri-costa-kali
+    url: "https://www.e-restaurants.gr/en/estiatorio/costa-kali-afissos-pelion"
+    title: Costa Kali – Kallifteri beachfront restaurant and bar
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: agios-ioannis-waterfront
+    url: "https://vresonline.gr/listing.php?action=pdf&id=5512"
+    title: VresOnline – O Galeos seaside taverna, Agios Ioannis
+    kind: other
+    checked_on: 2026-12-06
+
+  - id: olive-bay-beach-bar
+    url: "https://www.thetraveler.bg/en/the-beaches-of-pelion/"
+    title: The Traveler – Aeroutsikos at Olive Beach
+    kind: other
+    checked_on: 2026-12-06
+
   - id: osm
     url: https://www.openstreetmap.org/copyright
     title: OpenStreetMap contributors (ODbL)
@@ -167,6 +474,551 @@ sources:
     checked_on: 2026-12-06
 
 places:
+  - id: kritsa-portaria
+    category: restaurant
+    ratings: [{"source": "e-restaurants.gr", "value": 4.9, "count": 73, "url": "https://e-restaurants.gr/en/estiatorio/kritsa-restaurant-volos", "checked_on": "2026-12-06"}]
+    name_el: Κριτσά
+    name_en: Kritsa Restaurant
+    aliases:
+    - Kritsa Gastronomy
+    - Κριτσά Πορταριά
+    lat: 39.3887548
+    lon: 22.9988158
+    description_en: Restaurant of the Kritsa Gastronomy Hotel in Portaria.
+    description_el: Εστιατόριο του Kritsa Gastronomy Hotel στην Πορταριά.
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: kritsa-municipal
+    establishment:
+      village: Portaria
+      municipality: Volos
+      facts:
+      - attribute: category:hotel_restaurant
+        value: true
+        source_id: kritsa-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: category:traditional_greek
+        value: true
+        source_id: kritsa-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: cuisine:greek
+        value: true
+        source_id: kritsa-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: contact:website
+        value: https://www.hotel-kritsa.gr/our-restaurant/
+        source_id: kritsa-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+  - id: salkimi-milies
+    category: restaurant
+    name_el: Το Σαλκίμι
+    name_en: To Salkimi
+    aliases:
+    - Salkimi Tavern
+    - Σαλκίμι
+    lat: 39.328222
+    lon: 23.150116
+    description_en: Traditional tavern in Milies.
+    description_el: Παραδοσιακή ταβέρνα στις Μηλιές.
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: salkimi-pin
+    establishment:
+      village: Milies
+      municipality: South Pelion
+      facts:
+      - attribute: category:traditional_tavern
+        value: true
+        source_id: salkimi-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: category:meze_restaurant
+        value: true
+        source_id: salkimi-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: cuisine:greek
+        value: true
+        source_id: salkimi-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: contact:website
+        value: https://tosalkimi.gr/index.php?l=en
+        source_id: salkimi-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+  - id: dovas-chorefto
+    category: restaurant
+    ratings: [{"source": "TripAligner", "value": 4.6, "count": 124, "url": "https://tripaligner.com/countries/greece-2/destinations/bolos-7509/places/dovas-home-cooking-17415389", "checked_on": "2026-12-06"}]
+    name_el: Ντόβας Σπιτική Κουζίνα
+    name_en: Dovas Home Cooking
+    aliases:
+    - Dovas
+    - Ντόβας
+    lat: 39.452806
+    lon: 23.121981
+    description_en: Restaurant on the Chorefto waterfront.
+    description_el: Εστιατόριο στο παραλιακό μέτωπο του Χορευτού.
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: dovas-profile
+    establishment:
+      village: Chorefto
+      municipality: Zagora–Mouresi
+      facts:
+      - attribute: category:general_restaurant
+        value: true
+        source_id: dovas-profile
+        checked_on: 2026-12-06
+        confidence: 0.81
+      - attribute: category:beachfront_restaurant
+        value: true
+        source_id: dovas-profile
+        checked_on: 2026-12-06
+        confidence: 0.81
+      relationships:
+      - place_id: beach-chorevto
+        kind: beach
+        source_id: dovas-profile
+        checked_on: 2026-12-06
+        confidence: 0.9
+  - id: dipnosofistis-tsagarada
+    category: restaurant
+    ratings: [{"source": "TripAligner", "value": 4.3, "count": 503, "url": "https://tripaligner.com/countries/greece-2/destinations/bolos-7509/places/dipnosofistis-3371313", "checked_on": "2026-12-06"}, {"source": "Evendo", "value": 4.5, "count": 870, "url": "https://evendo.com/locations/greece/volos/attraction/agii-saranta-beach/best-bars", "checked_on": "2026-12-06"}]
+    name_el: Δειπνοσοφιστής
+    name_en: Dipnosofistis
+    aliases:
+    - Deipnosofistis
+    - Dipnosofistirion
+    - Δειπνοσοφιστήριον
+    lat: 39.38348
+    lon: 23.181257
+    description_en: Restaurant in Tsagarada. Check the venue directly for the current menu.
+    description_el: Εστιατόριο στην Τσαγκαράδα. Ζητήστε το τρέχον μενού από το κατάστημα.
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: dipnosofistis-pin
+    establishment:
+      village: Tsagarada
+      municipality: Zagora–Mouresi
+      facts:
+      - attribute: category:general_restaurant
+        value: true
+        source_id: dipnosofistis-pin
+        checked_on: 2026-12-06
+        confidence: 0.81
+  - id: patistis-winery-argalasti
+    category: attraction
+    name_el: Οινοποιείο Πατιστή
+    name_en: Patistis Winery
+    aliases:
+    - Patistis Wines
+    - Οινοποιείο Πατίστη
+    lat: 39.22137
+    lon: 23.22715
+    description_en: Wine producer near Argalasti. Confirm visitor access before going.
+    description_el: Οινοποιείο κοντά στην Αργαλαστή. Επιβεβαιώστε την πρόσβαση πριν την επίσκεψη.
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: patistis-osm
+    establishment:
+      village: Argalasti
+      municipality: South Pelion
+      facts:
+      - attribute: category:winery
+        value: true
+        source_id: patistis-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: contact:website
+        value: https://www.patistis-wines.gr/
+        source_id: patistis-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/516853921
+        source_id: patistis-osm
+        url: https://www.openstreetmap.org/way/516853921
+        confidence: 0.94
+        checked_on: 2026-12-06
+
+  - id: beach-kala-nera
+    category: beach
+    name_el: Παραλία Καλά Νερά
+    name_en: Kala Nera Beach
+    aliases:
+    - Καλά Νερά
+    - Kala Nera
+    description_en: Village waterfront on the Pagasetic Gulf.
+    description_el: Παραλία του χωριού στον Παγασητικό Κόλπο.
+    lat: 39.3028
+    lon: 23.1221
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: kala-nera-bathing
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Kala Nera
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: food
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: showers
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: changing_rooms
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: toilets
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: parking
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: water_sports
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: public_access
+        available: true
+        source_id: kala-nera-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: western-pelion-coast-food
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: accessibility
+        available: true
+        source_id: kala-nera-access
+        checked_on: 2026-12-06
+        confidence: 0.74
+        method: corroborated
+        note: Ramp described in the guide; seasonal installation has not been confirmed.
+      sections: []
+      surface: sand and pebbles
+    food_nearby:
+    - restaurant
+    food_source_id: kala-nera-facilities
+  - id: beach-chorto
+    category: beach
+    name_el: Παραλία Χόρτο
+    name_en: Chorto Beach
+    aliases:
+    - Horto Beach
+    - Παραλία Χόρτου
+    description_en: Bathing beach at the village of Chorto.
+    description_el: Ακτή κολύμβησης στο χωριό Χόρτο.
+    lat: 39.1895
+    lon: 23.2171
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: chorto-bathing
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Chorto
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence: []
+      sections: []
+  - id: beach-leda-chorto
+    category: beach
+    name_el: Ακτή μπροστά στο Leda, Χόρτο
+    name_en: Leda beachfront, Chorto
+    aliases:
+    - Leda Beach
+    - Παραλία Leda
+    description_en: Sheltered beach in front of Leda Village Resort. The map pin is at the resort.
+    description_el: Προστατευμένη ακτή μπροστά στο Leda Village Resort. Το σημείο στον χάρτη είναι στο κατάλυμα.
+    lat: 39.192784
+    lon: 23.212084
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: leda-map
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Chorto
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.81
+      evidence: []
+      sections:
+      - id: leda-chorto-section
+        kind: resort_beach
+        name_en: Leda Village Resort
+        name_el: Leda Village Resort
+        operator_type: resort
+        identity_confidence: 0.93
+        location_confidence: 0.86
+        evidence:
+        - attribute: association
+          available: true
+          source_id: leda-operator
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: managed_beach
+          available: true
+          source_id: leda-operator
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: sunbeds
+          available: true
+          source_id: leda-operator
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: umbrellas
+          available: true
+          source_id: leda-operator
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: drinks
+          available: true
+          source_id: leda-operator
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        access_el: Ρωτήστε το κατάλυμα για τη χρήση των παροχών από μη διαμένοντες.
+        access_en: Ask the accommodation provider about facility access for non-guests.
+    food_nearby:
+    - beach_bar
+    food_source_id: leda-operator
+  - id: beach-kato-gatzea
+    category: beach
+    name_el: Παραλία Κάτω Γατζέα
+    name_en: Kato Gatzea Beach
+    aliases:
+    - Gatzea Beach
+    - Ακτή Κάτω Γατζέας
+    description_en: Village waterfront by the harbour.
+    description_el: Παραλία του χωριού κοντά στο λιμανάκι.
+    lat: 39.309138
+    lon: 23.100192
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: gatzea-tourism
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Kato Gatzea
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.82
+      evidence:
+      - attribute: food
+        available: true
+        source_id: gatzea-tourism
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+  - id: beach-ovrios
+    category: beach
+    name_el: Παραλία Οβριός
+    name_en: Ovrios Beach
+    aliases:
+    - Ovrios
+    - Οβριός
+    - Orvios
+    description_en: Secluded Aegean beach north of Pouri.
+    description_el: Απομονωμένη παραλία του Αιγαίου βόρεια του Πουρίου.
+    lat: 39.506918
+    lon: 23.079972
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: ovrios-tourism
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Pouri
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.84
+      evidence:
+      - attribute: food
+        available: null
+        source_id: ovrios-municipality
+        checked_on: 2026-12-06
+        confidence: 0.9
+        method: authority
+        note: The municipal trail study locates the beach; it does not survey facilities.
+      sections: []
+  - id: monk-beachouse-agioi-saranta
+    category: bar
+    establishment:
+      village: Makrirrachi
+      municipality: Zagora–Mouresi
+      facts:
+      - attribute: category:beach_bar
+        value: true
+        source_id: monk-agioi-saranta
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: category:cocktail_bar
+        value: true
+        source_id: monk-agioi-saranta
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: category:beach_club
+        value: true
+        source_id: monk-agioi-saranta
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: service:live_music
+        value: true
+        source_id: monk-agioi-saranta
+        checked_on: 2026-12-06
+        confidence: 0.9
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14101449101
+        source_id: monk-pin
+        url: https://www.openstreetmap.org/node/14101449101
+        confidence: 0.94
+        checked_on: 2026-12-06
+      relationships:
+      - place_id: beach-agioi-saranta
+        kind: beach
+        source_id: monk-agioi-saranta
+        checked_on: 2026-12-06
+        confidence: 0.9
+    name_el: Monk Raw Beachouse
+    name_en: Monk Raw Beachouse
+    aliases:
+    - Monk Paradise Beach Bar
+    - Monk Paradise
+    - Μονκ
+    description_en: Beach venue at the southern end of Agioi Saranta.
+    description_el: Χώρος εστίασης στο νότιο άκρο της παραλίας Άγιοι Σαράντα.
+    lat: 39.43942
+    lon: 23.138145
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: monk-agioi-saranta
+  - id: costa-kali-beach-bar
+    category: bar
+    ratings: [{"source": "TripAligner", "value": 3.8, "count": 52, "url": "https://tripaligner.com/countries/greece-2/destinations/bolos-7509/places/costa-kali-beach-bar-12786950", "checked_on": "2026-12-06"}]
+    establishment:
+      village: Afissos
+      municipality: South Pelion
+      facts:
+      - attribute: category:beach_bar
+        value: true
+        source_id: kallifteri-costa-kali
+        checked_on: 2026-12-06
+        confidence: 0.87
+      - attribute: category:cocktail_bar
+        value: true
+        source_id: kallifteri-costa-kali
+        checked_on: 2026-12-06
+        confidence: 0.87
+      - attribute: category:beachfront_restaurant
+        value: true
+        source_id: kallifteri-costa-kali
+        checked_on: 2026-12-06
+        confidence: 0.87
+      - attribute: service:reservations
+        value: true
+        source_id: kallifteri-costa-kali
+        checked_on: 2026-12-06
+        confidence: 0.87
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12030798476
+        source_id: costa-kali-pin
+        url: https://www.openstreetmap.org/node/12030798476
+        confidence: 0.94
+        checked_on: 2026-12-06
+      relationships:
+      - place_id: beach-kallifteri
+        kind: beach
+        source_id: kallifteri-costa-kali
+        checked_on: 2026-12-06
+        confidence: 0.9
+    name_el: Costa Kali
+    name_en: Costa Kali
+    aliases:
+    - Costa Cali
+    - Κόστα Κάλι
+    description_en: Beach bar and restaurant at Kallifteri.
+    description_el: Μπαρ και εστιατόριο στην παραλία Καλλιφτέρη.
+    lat: 39.27872
+    lon: 23.15672
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: costa-kali-pin
+  - id: sarande-agioi-saranta
+    category: bar
+    ratings: [{"source": "Evendo", "value": 4.6, "count": 405, "url": "https://evendo.com/locations/greece/pelion/bar/sarande-beach-bar-restaurant", "checked_on": "2026-12-06"}]
+    establishment:
+      village: Makrirrachi
+      municipality: Zagora–Mouresi
+      facts:
+      - attribute: category:beach_cafe
+        value: true
+        source_id: sarande-discovery
+        checked_on: 2026-12-06
+        confidence: 0.82
+      - attribute: category:beachfront_restaurant
+        value: true
+        source_id: sarande-discovery
+        checked_on: 2026-12-06
+        confidence: 0.82
+    name_el: Η Συνάντηση
+    name_en: Sarande Cafe Bar Restaurant
+    aliases:
+    - Sarande Cafe
+    - Σαράντε
+    description_en: Cafe-bar and restaurant at Agioi Saranta.
+    description_el: Καφέ-μπαρ και εστιατόριο στους Αγίους Σαράντα.
+    lat: 39.440137
+    lon: 23.136901
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: sarande-discovery
+
   - id: camping-louisa
     category: campsite
     name_el: Κάμπινγκ Λουίζα
@@ -181,6 +1033,28 @@ places:
 
   - id: platania-beach
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Platania
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: platanias-coast-food
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: sunbeds
+        available: true
+        source_id: mikro-shore-report
+        checked_on: 2026-12-06
+        confidence: 0.82
+        method: corroborated
+      sections: []
+    food_nearby: [canteen, restaurant]
+    food_source_id: platanias-coast-food
     name_el: Παραλία Πλατανιά
     name_en: Platania Beach
     aliases: [Platania beach, Plataniá beach, Πλατανιάς παραλία]
@@ -188,7 +1062,6 @@ places:
     description_el: "Η παραλία του χωριού, με ταβέρνες στο παραλιακό μέτωπο."
     lat: 39.1408
     lon: 23.2760
-    food_nearby: [canteen]  # local knowledge: a canteen on the beach
     access_kind: centre
     review_status: unverified
     checked_on: 2026-12-06
@@ -282,11 +1155,33 @@ places:
 
   - id: mourtias-beach
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Lyri
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: false
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: Source explicitly reports no beach amenities.
+      - attribute: umbrellas
+        available: false
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: Source explicitly reports no beach amenities.
+      sections: []
     name_el: Παραλία Μούρτιας
     name_en: Mourtias Beach
     aliases: [Mourtias, Μούρτιας, Mourtia]
-    description_en: "Small cove on the Aegean side with a couple of tavernas and a view of Skiathos."
-    description_el: "Μικρός όρμος με δύο ταβέρνες και θέα στη Σκιάθο."
+    description_en: "Small cove on the Aegean side with a view of Skiathos."
+    description_el: "Μικρός όρμος στο Αιγαίο με θέα στη Σκιάθο."
     lat: 39.20988
     lon: 23.33335
     review_status: unverified
@@ -295,6 +1190,28 @@ places:
 
   - id: potistika-beach
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Xinovrysi
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: potistika-climax
+        checked_on: 2026-12-06
+        confidence: 0.86
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: potistika-climax
+        checked_on: 2026-12-06
+        confidence: 0.86
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant, beach_bar]
+    food_source_id: potistika-climax
     photos: [{"file": "potistika-beach.jpg", "credit": "Prince Roy", "license": "CC BY 2.0", "source_url": "https://www.flickr.com/photos/17352537@N00/7289130150", "checked_on": "2026-12-06"}]
     name_el: Παραλία Ποτιστικά
     name_en: Potistika Beach
@@ -410,6 +1327,118 @@ places:
 
   - id: beach-agioi-saranta
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Makrirrachi
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: water_sports
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections:
+      - id: monk-agioi-saranta-section
+        kind: beach_club
+        name_en: Monk Raw Beachouse
+        name_el: Monk Raw Beachouse
+        operator_type: independent
+        identity_confidence: 0.93
+        location_confidence: 0.86
+        venue_id: monk-beachouse-agioi-saranta
+        evidence:
+        - attribute: association
+          available: true
+          source_id: monk-agioi-saranta
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: drinks
+          available: true
+          source_id: monk-agioi-saranta
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: cocktails
+          available: true
+          source_id: monk-agioi-saranta
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: music
+          available: true
+          source_id: monk-agioi-saranta
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: entertainment
+          available: true
+          source_id: monk-agioi-saranta
+          checked_on: 2026-12-06
+          confidence: 0.94
+          method: operator
+        - attribute: sunbeds
+          available: true
+          source_id: monk-seating
+          checked_on: 2026-12-06
+          confidence: 0.83
+          method: corroborated
+        - attribute: umbrellas
+          available: true
+          source_id: monk-seating
+          checked_on: 2026-12-06
+          confidence: 0.83
+          method: corroborated
+      - id: sarande-review-agioi-saranta
+        kind: beach_club
+        name_en: Sarande Cafe Bar Restaurant
+        name_el: Sarande – Η Συνάντηση
+        operator_type: independent
+        identity_confidence: 0.93
+        location_confidence: 0.86
+        venue_id: sarande-agioi-saranta
+        evidence:
+        - attribute: association
+          available: true
+          source_id: sarande-discovery
+          checked_on: 2026-12-06
+          confidence: 0.67
+          method: directory
+        - attribute: food
+          available: true
+          source_id: sarande-discovery
+          checked_on: 2026-12-06
+          confidence: 0.67
+          method: directory
+        - attribute: drinks
+          available: true
+          source_id: sarande-discovery
+          checked_on: 2026-12-06
+          confidence: 0.67
+          method: directory
+    food_nearby: [beach_bar]
+    food_source_id: monk-agioi-saranta
     name_el: "Παραλία Άγιοι Σαράντα"
     name_en: "Agioi Saranta Beach"
     aliases: ["Άγιοι Σαράντα", "Agioi Saranta"]
@@ -423,6 +1452,28 @@ places:
 
   - id: beach-tzasteni
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Marathias
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: null
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: No facility-level observation in this source.
+      - attribute: umbrellas
+        available: null
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: No facility-level observation in this source.
+      sections: []
     name_el: "Παραλία Τζάστενη"
     name_en: "Tzasteni Beach"
     aliases: ["Tzasteni", "Τζάστενη", "Tzasteni beach"]
@@ -462,6 +1513,8 @@ places:
 
   - id: beach-anavros
     category: beach
+    food_nearby: [restaurant]
+    food_source_id: volos-beach-food
     name_el: "Παραλία Άναυρος"
     name_en: "Anavros Beach"
     aliases: ["Άναυρος", "Anavros"]
@@ -488,6 +1541,52 @@ places:
 
   - id: beach-abovos
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Afissos
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: abovos-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: abovos-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: parking
+        available: true
+        source_id: abovos-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: public_access
+        available: true
+        source_id: abovos-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: food
+        available: true
+        source_id: marabu-abovos
+        checked_on: 2026-12-06
+        confidence: 0.91
+        method: operator
+      - attribute: drinks
+        available: true
+        source_id: marabu-abovos
+        checked_on: 2026-12-06
+        confidence: 0.91
+        method: operator
+      sections: []
+    food_nearby: [restaurant, beach_bar]
+    food_source_id: marabu-abovos
     name_el: "Παραλία Αμποβός"
     name_en: "Abovós Beach"
     aliases: ["Αμποβός", "Abovós"]
@@ -501,6 +1600,22 @@ places:
 
   - id: beach-lefokastro
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Lefokastro
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: western-pelion-coast-food
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: western-pelion-coast-food
     name_el: "Παραλία Λεφόκαστρο"
     name_en: "Lefokastro Beach"
     aliases: ["Λεφόκαστρο", "Lefokastro"]
@@ -540,6 +1655,34 @@ places:
 
   - id: beach-paltsi
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Paltsi
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: family_friendly
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: showers
+        available: true
+        source_id: paltsi-facilities
+        checked_on: 2026-12-06
+        confidence: 0.73
+        method: directory
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: paltsi-tavernas
     name_el: "Παραλία Πάλτση"
     name_en: "Paltsi Beach"
     aliases: ["Πάλτση", "Paltsi"]
@@ -566,6 +1709,30 @@ places:
 
   - id: beach-kastri
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Kastri
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: kastri-restaurant
+        checked_on: 2026-12-06
+        confidence: 0.9
+        method: operator
+        note: Located inside the campsite; visitor access and beach service are not established.
+      - attribute: drinks
+        available: true
+        source_id: kastri-restaurant
+        checked_on: 2026-12-06
+        confidence: 0.9
+        method: operator
+        note: Located inside the campsite; visitor access and beach service are not established.
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: kastri-restaurant
     name_el: "Παραλία Καστρί"
     name_en: "Kastri Beach"
     aliases: ["Καστρί", "Kastri"]
@@ -579,6 +1746,28 @@ places:
 
   - id: beach-katigiorgis
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Katigiorgis
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: katigiorgis-shore-report
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: katigiorgis-shore-report
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant, beach_bar]
+    food_source_id: platanias-coast-food
     name_el: "Παραλία Κατηγιώργη"
     name_en: "Katigiorgis Beach"
     aliases: ["Katigiorgis beach", "Παραλία Κατηγιώργης"]
@@ -586,13 +1775,68 @@ places:
     description_el: "Η παραλία του Κατηγιώργη, απέναντι από τη Σκιάθο, με αρκετά μαγαζιά για φαγητό και ποτό κοντά."
     lat: 39.17287
     lon: 23.34256
-    food_nearby: [restaurant, beach_bar]  # local knowledge: several establishments; position = village point, to confirm
     review_status: unverified
     checked_on: 2026-12-06
     source_id: osm-extract-2026-12
 
   - id: beach-vromoneri
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Katigiorgis
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence: []
+      sections:
+      - id: menagia-vromoneri-section
+        kind: resort_beach
+        name_en: Menagia Village
+        name_el: Μενάγια Village
+        operator_type: accommodation
+        identity_confidence: 0.93
+        location_confidence: 0.86
+        evidence:
+        - attribute: association
+          available: true
+          source_id: menagia-section
+          checked_on: 2026-12-06
+          confidence: 0.81
+          method: corroborated
+        - attribute: managed_beach
+          available: true
+          source_id: menagia-section
+          checked_on: 2026-12-06
+          confidence: 0.81
+          method: corroborated
+        - attribute: sunbeds
+          available: true
+          source_id: menagia-section
+          checked_on: 2026-12-06
+          confidence: 0.81
+          method: corroborated
+        - attribute: umbrellas
+          available: true
+          source_id: menagia-section
+          checked_on: 2026-12-06
+          confidence: 0.81
+          method: corroborated
+        - attribute: food
+          available: true
+          source_id: menagia-section
+          checked_on: 2026-12-06
+          confidence: 0.81
+          method: corroborated
+        - attribute: drinks
+          available: true
+          source_id: menagia-section
+          checked_on: 2026-12-06
+          confidence: 0.81
+          method: corroborated
+        access_en: Confirm access to the operator’s seating and services before visiting.
+        access_el: Επιβεβαιώστε την πρόσβαση στις ξαπλώστρες και τις υπηρεσίες πριν από την επίσκεψη.
+    food_nearby: [restaurant]
+    food_source_id: menagia-vromoneri
     name_el: "Παραλία Βρωμονέρι"
     name_en: "Vromoneri Beach"
     aliases: ["Βρωμονέρι", "Vromoneri"]
@@ -600,7 +1844,6 @@ places:
     description_el: "Παραλία κοντά σε: Κατηγιώργης. Φτάνει δρόμος. Κοντά υπάρχει εστιατόριο στα Μενάγια."
     lat: 39.16381
     lon: 23.33383
-    food_nearby: [restaurant]  # local knowledge: restaurant at Menagia
     review_status: unverified
     checked_on: 2026-12-06
     source_id: osm-extract-2026-12
@@ -620,6 +1863,28 @@ places:
 
   - id: beach-melani
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Xinovrysi
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: null
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: Guide reports fewer amenities than Potistika; individual facilities remain unverified.
+      - attribute: umbrellas
+        available: null
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: Guide reports fewer amenities than Potistika; individual facilities remain unverified.
+      sections: []
     name_el: "Παραλία Μελανή"
     name_en: "Melani Beach"
     aliases: ["Μελανή", "Melani"]
@@ -633,6 +1898,40 @@ places:
 
   - id: beach-mylopotamos
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Tsagarada
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: food
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant, beach_bar]
+    food_source_id: east-pelion-beach-food
     name_el: "Παραλία Μυλοπόταμος"
     name_en: "Mylopotamos Beach"
     aliases: ["Μυλοπόταμος", "Mylopotamos"]
@@ -646,6 +1945,8 @@ places:
 
   - id: beach-limionas
     category: beach
+    food_nearby: [restaurant]
+    food_source_id: limionas-taverna
     name_el: "Παραλία Λημνιώνας"
     name_en: "Limionas Beach"
     aliases: ["Λημνιώνας", "Limionas"]
@@ -659,6 +1960,34 @@ places:
 
   - id: beach-damouchari
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Damouchari
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: water_sports
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: damouchari-restaurant
     name_el: "Παραλία Νταμούχαρη"
     name_en: "Damouchari Beach"
     aliases: ["Νταμούχαρη", "Damouchari"]
@@ -672,6 +2001,77 @@ places:
 
   - id: beach-papa-nero
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Agios Ioannis
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: papa-nero-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: papa-nero-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: food
+        available: true
+        source_id: papa-nero-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: showers
+        available: true
+        source_id: papa-nero-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: toilets
+        available: true
+        source_id: papa-nero-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: parking
+        available: true
+        source_id: papa-nero-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: public_access
+        available: true
+        source_id: papa-nero-facilities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: papa-nero-cala
+        checked_on: 2026-12-06
+        confidence: 0.81
+        method: corroborated
+      - attribute: waste_disposal
+        available: true
+        source_id: papa-nero-cala
+        checked_on: 2026-12-06
+        confidence: 0.81
+        method: corroborated
+      - attribute: lifeguard
+        available: true
+        source_id: papa-nero-cala
+        checked_on: 2026-12-06
+        confidence: 0.72
+        method: corroborated
+        note: Reported by the directory; date-specific coverage not verified.
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: east-pelion-beach-food
     name_el: "Παραλία Παπά Νερό"
     name_en: "Papa Nero Beach"
     aliases: ["Παπά Νερό", "Papa Nero"]
@@ -685,6 +2085,28 @@ places:
 
   - id: beach-plaka
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Agios Ioannis
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant, beach_bar]
+    food_source_id: plaka-beach-food
     name_el: "Παραλία Πλάκα"
     name_en: "Plaka Beach"
     aliases: ["Πλάκα", "Plaka"]
@@ -698,6 +2120,35 @@ places:
 
   - id: beach-fakistra
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Tsagarada
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: false
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: Tourism guide explicitly lists no beach amenities.
+      - attribute: umbrellas
+        available: false
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: Tourism guide explicitly lists no beach amenities.
+      - attribute: food
+        available: false
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+        note: Tourism guide explicitly lists no beach amenities.
+      sections: []
     name_el: "Παραλία Φακίστρα"
     name_en: "Fakistra Beach"
     aliases: ["Φακίστρα", "Fakistra"]
@@ -711,6 +2162,46 @@ places:
 
   - id: beach-chorevto
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Chorefto
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: food
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: drinks
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: water_sports
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: east-pelion-beach-food
     name_el: "Παραλία Χορευτό"
     name_en: "Chorevto Beach"
     aliases: ["Χορευτό", "Chorevto"]
@@ -724,6 +2215,14 @@ places:
 
   - id: beach-parisaina
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Chorefto
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence: []
+      sections: []
     name_el: "Παραλία Παρίσαινα"
     name_en: "Parisaina Beach"
     aliases: ["Παρίσαινα", "Parisaina"]
@@ -763,6 +2262,22 @@ places:
 
   - id: beach-analipsis
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Pouri
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: east-pelion-beach-food
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: east-pelion-beach-food
     name_el: "Παραλία Ανάληψης"
     name_en: "Analipsis Beach"
     aliases: ["Ανάληψης", "Analipsis"]
@@ -802,6 +2317,8 @@ places:
 
   - id: beach-alykes
     category: beach
+    food_nearby: [restaurant]
+    food_source_id: volos-beach-food
     name_el: "Παραλία Αλυκές"
     name_en: "Alykes Beach"
     aliases: ["Αλυκές", "Alykes"]
@@ -828,6 +2345,8 @@ places:
 
   - id: beach-labinou
     category: beach
+    food_nearby: [restaurant, beach_bar]
+    food_source_id: labinou-chromata
     name_el: "Παραλία Λαμπινού"
     name_en: "Labinou Beach"
     aliases: ["Λαμπινού", "Labinou"]
@@ -841,6 +2360,8 @@ places:
 
   - id: beach-olive-bay
     category: beach
+    food_nearby: [beach_bar]
+    food_source_id: olive-bay-beach-bar
     name_el: "Παραλία Olive Bay"
     name_en: "Olive Bay Beach"
     aliases: ["Olive Bay"]
@@ -919,6 +2440,15 @@ places:
 
   - id: beach-karnagio
     category: beach
+    beach_profile:
+      municipality: Volos
+      nearest_village: Kato Lechonia
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.95
+      evidence: []
+    food_nearby: [restaurant]
+    food_source_id: western-pelion-coast-food
     name_el: "Παραλία Καρνάγιο"
     name_en: "Karnagio Beach"
     aliases: ["Καρνάγιο", "Karnagio"]
@@ -958,6 +2488,34 @@ places:
 
   - id: beach-mikro
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Mikro
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: food
+        available: true
+        source_id: mikro-tavernas
+        checked_on: 2026-12-06
+        confidence: 0.92
+        method: operator
+      - attribute: drinks
+        available: true
+        source_id: mikro-tavernas
+        checked_on: 2026-12-06
+        confidence: 0.92
+        method: operator
+      - attribute: sunbeds
+        available: true
+        source_id: mikro-shore-report
+        checked_on: 2026-12-06
+        confidence: 0.82
+        method: corroborated
+      sections: []
+    food_nearby: [restaurant]
+    food_source_id: mikro-tavernas
     name_el: "Παραλία Μικρό"
     name_en: "Mikro Beach"
     aliases: ["Μικρό", "Mikro"]
@@ -1010,6 +2568,8 @@ places:
 
   - id: beach-kalamaki
     category: beach
+    food_nearby: [restaurant]
+    food_source_id: kalamaki-taverna
     name_el: "Παραλία Καλαμάκι"
     name_en: "Kalamaki Beach"
     aliases: ["Καλαμάκι", "Kalamaki"]
@@ -1036,6 +2596,22 @@ places:
 
   - id: beach-koropi
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Koropi
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: drinks
+        available: true
+        source_id: western-pelion-coast-food
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections: []
+    food_nearby: [beach_bar]
+    food_source_id: western-pelion-coast-food
     name_el: "Παραλία Κορόπη"
     name_en: "Koropi Beach"
     aliases: ["Koropi beach", "Κορόπη παραλία"]
@@ -1075,6 +2651,85 @@ places:
 
   - id: beach-kallifteri
     category: beach
+    beach_profile:
+      municipality: South Pelion
+      nearest_village: Afissos
+      coast: pagasetic
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: kallifteri-equipment
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: umbrellas
+        available: true
+        source_id: kallifteri-equipment
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      - attribute: water_sports
+        available: true
+        source_id: pelion-dg-amenities
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: corroborated
+      sections:
+      - id: costa-kali-kallifteri
+        kind: beach_club
+        name_en: Costa Kali
+        name_el: Costa Kali
+        operator_type: independent
+        identity_confidence: 0.93
+        location_confidence: 0.86
+        venue_id: costa-kali-beach-bar
+        evidence:
+        - attribute: association
+          available: true
+          source_id: kallifteri-costa-kali
+          checked_on: 2026-12-06
+          confidence: 0.87
+          method: corroborated
+        - attribute: food
+          available: true
+          source_id: kallifteri-costa-kali
+          checked_on: 2026-12-06
+          confidence: 0.87
+          method: corroborated
+        - attribute: drinks
+          available: true
+          source_id: kallifteri-costa-kali
+          checked_on: 2026-12-06
+          confidence: 0.87
+          method: corroborated
+        - attribute: cocktails
+          available: true
+          source_id: kallifteri-costa-kali
+          checked_on: 2026-12-06
+          confidence: 0.87
+          method: corroborated
+        - attribute: music
+          available: true
+          source_id: kallifteri-costa-kali
+          checked_on: 2026-12-06
+          confidence: 0.87
+          method: corroborated
+        - attribute: reservations
+          available: true
+          source_id: kallifteri-costa-kali
+          checked_on: 2026-12-06
+          confidence: 0.87
+          method: corroborated
+        - attribute: sunbeds
+          available: true
+          source_id: costa-kali-beach-report
+          checked_on: 2026-12-06
+          confidence: 0.81
+          method: corroborated
+    food_nearby: [restaurant, beach_bar]
+    food_source_id: kallifteri-costa-kali
     name_el: "Παραλία Καλλιφτέρη"
     name_en: "Kallifteri Beach"
     aliases: ["Καλλιφτέρη", "Kallifteri"]
@@ -1101,6 +2756,74 @@ places:
 
   - id: beach-agios-ioannis
     category: beach
+    beach_profile:
+      municipality: Zagora–Mouresi
+      nearest_village: Agios Ioannis
+      coast: aegean
+      identity_confidence: 0.93
+      location_confidence: 0.86
+      evidence:
+      - attribute: sunbeds
+        available: true
+        source_id: kentrikon-beaches
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: operator
+      - attribute: umbrellas
+        available: true
+        source_id: kentrikon-beaches
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: operator
+      - attribute: food
+        available: true
+        source_id: kentrikon-beaches
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: operator
+      - attribute: drinks
+        available: true
+        source_id: kentrikon-beaches
+        checked_on: 2026-12-06
+        confidence: 0.83
+        method: operator
+      sections:
+      - id: kenta-agios-ioannis
+        kind: resort_beach
+        name_en: Kenta Beach Hotel
+        name_el: Kenta Beach Hotel
+        operator_type: hotel
+        identity_confidence: 0.93
+        location_confidence: 0.86
+        evidence:
+        - attribute: association
+          available: true
+          source_id: kenta-operator
+          checked_on: 2026-12-06
+          confidence: 0.92
+          method: operator
+        - attribute: managed_beach
+          available: true
+          source_id: kenta-operator
+          checked_on: 2026-12-06
+          confidence: 0.92
+          method: operator
+        - attribute: sunbeds
+          available: true
+          source_id: kenta-section
+          checked_on: 2026-12-06
+          confidence: 0.82
+          method: corroborated
+        - attribute: umbrellas
+          available: true
+          source_id: kenta-section
+          checked_on: 2026-12-06
+          confidence: 0.82
+          method: corroborated
+        access_el: Ρωτήστε το ξενοδοχείο για πρόσβαση στις ξαπλώστρες και τυχόν χρέωση.
+        access_en: Ask the hotel about access to its seating and any charges.
+    food_nearby: [restaurant]
+    food_source_id: agios-ioannis-waterfront
     name_el: "Παραλία Άγιος Ιωάννης"
     name_en: "Agios Ioannis Beach"
     aliases: ["Άγιος Ιωάννης", "Agios Ioannis"]
@@ -2017,6 +3740,25 @@ places:
 
   - id: aramis-platania
     category: cafe
+    establishment:
+      village: Platania
+      municipality: South Pelion
+      facts:
+      - attribute: category:coffee_shop
+        value: true
+        source_id: aramis-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: category:beach_cafe
+        value: true
+        source_id: aramis-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: contact:website
+        value: https://archontikoseasidehotel.gr/aramis-food-drinks/
+        source_id: aramis-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
     name_el: "Aramis Καφέ & Σνακ Μπαρ"
     name_en: "Aramis Cafe & Snack Bar"
     aliases: ["Aramis", "Άραμις"]
@@ -2097,6 +3839,30 @@ places:
 
   - id: en-plo-milina
     category: restaurant
+    establishment:
+      village: Milina
+      municipality: South Pelion
+      facts:
+      - attribute: category:general_restaurant
+        value: true
+        source_id: en-plo-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: en-plo-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: cuisine:greek
+        value: true
+        source_id: en-plo-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
+      - attribute: contact:website
+        value: https://enplomilina.com/
+        source_id: en-plo-operator
+        checked_on: 2026-12-06
+        confidence: 0.9
     menu:
       - {"section": "starter", "name_en": "Saganaki cheese", "name_el": "Σαγανάκι", "price_eur": 8.0, "source_url": "http://enplomilina.com/menu/", "checked_on": "2026-12-06"}
       - {"section": "starter", "name_en": "Tzatziki", "name_el": "Τζατζίκι", "price_eur": 6.5, "source_url": "http://enplomilina.com/menu/", "checked_on": "2026-12-06"}

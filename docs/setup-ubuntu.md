@@ -1,58 +1,43 @@
 # Ubuntu setup
 
-**Supported target:** Ubuntu 26.04 LTS on x86_64 (the development machine: 8 cores, 28 GB RAM, NVIDIA RTX 3060 12 GB). Other LTS releases should work with the same steps.
+The recorded Linux development target is Ubuntu x86_64 with an NVIDIA RTX 3060. The setup script supports a CPU build and a CUDA build. The app requires Python 3.12 or later. Exact runtime tags, model file names, and the Valhalla image are pinned in [scripts/versions.env](../scripts/versions.env).
 
-Pinned versions are in `scripts/versions.env`: llama.cpp `b12500`, whisper.cpp `v1.9.5`, Valhalla image `3.9.3`, Qwen3 4B Q4_K_M, whisper `base`. Python dependencies are pinned in `requirements.txt` and tested on Python 3.14.4.
+## Install and start
 
-## 1. Install (needs internet)
+Run from the repository root. Start Docker before using the Valhalla script.
 
 ```bash
 scripts/setup_ubuntu.sh               # CPU build
-GPU=cuda scripts/setup_ubuntu.sh      # with the RTX 3060: CUDA builds of llama.cpp and whisper.cpp
-scripts/valhalla.sh build             # Greece OSM extract → routing tiles in data/valhalla/
+# GPU=cuda scripts/setup_ubuntu.sh    # use instead for a CUDA build
+scripts/valhalla.sh build             # download Greece OSM data and build the graph
 ```
 
-The setup script installs `build-essential cmake git curl ffmpeg espeak-ng`, builds `llama-server` and `whisper-cli` under `vendor/`, downloads the models into `models/`, and builds the development catalog. Rough downloads: Qwen3 4B Q4_K_M about 2.5 GB, whisper base about 150 MB, Greece extract about 400 MB plus tiles.
-
-## 2. Start
+The installer creates or reuses `.venv`, installs Python dependencies, builds `llama-server` and `whisper-cli` under `vendor/`, and downloads GGUF and Whisper models into `models/`. It builds the development catalog if the live snapshot is absent. If the running app reports a schema mismatch, rebuild from the intended YAML using the current importer. [Catalog workflow](data-refresh.md)
 
 ```bash
-NGL=99 scripts/run_llama_server.sh    # or without NGL for CPU-only; serves 127.0.0.1:8080
-scripts/valhalla.sh serve             # 127.0.0.1:8002
-.venv/bin/python main.py              # http://127.0.0.1:8000
+scripts/run_llama_server.sh            # model terminal, 127.0.0.1:8080
+scripts/valhalla.sh serve              # detached router on 127.0.0.1:8002
+.venv/bin/python main.py               # app terminal, 127.0.0.1:8000
 ```
 
-## 3. Verify each component
+Set `NGL=99` when launching the CUDA model build if the model fits the GPU. Use the [desktop and kiosk instructions](quickstart.md#run-the-desktop-kiosk) for the application-menu launcher and frameless window.
+
+## Verify
 
 ```bash
-.venv/bin/python scripts/check_components.py --json docs/bench-ubuntu-$(date +%F).json
+curl -s http://127.0.0.1:8000/health
 .venv/bin/python scripts/eval_extractor.py
 ```
 
-`check_components.py` tests Greek and English extraction, driving and walking routes from the configured origin, eSpeak NG synthesis in each released language, and a synthesize-then-transcribe round trip. It records latency and the peak RAM of `llama-server`. Record real-clip results as well: short WAV recordings of local place names (Πλατανιάς, Μηλίνα, Αργαλαστή, Τρίκερι) read by a local speaker.
-
-Compare the smaller model if CPU latency is too high:
-
-```bash
-scripts/download_models.sh --alt
-MODEL=models/llm/Qwen3-1.7B-Q8_0.gguf scripts/run_llama_server.sh
-.venv/bin/python scripts/eval_extractor.py
-```
-
-Keep it only if it scores the same as the 4B model on the Greek and English golden cases.
-
-## 4. Offline check
-
-Disconnect the network, then restart all three services and run through `docs/release-checklist.md`.
+Follow the [component diagnostics](quickstart.md#check-the-components) before running `check_components.py`, which uses Greek and English spoken fixtures. Speech input uses whisper.cpp and ffmpeg. Speech output is disabled in the shipped configuration. For optional playback, enable `speech.tts.backend: auto` and verify the configured eSpeak NG voices. Complete the [offline release checks](release-checklist.md#offline-run) on the target machine.
 
 ## Troubleshooting
 
 | Symptom | Check |
 | --- | --- |
-| `/health` shows `llm.available: false` | `curl 127.0.0.1:8080/health`. The model path is set in `scripts/run_llama_server.sh`. The guide keeps working with the keyword extractor |
-| Model returns invalid JSON | Make sure `--jinja` is set and llama.cpp is at least the pinned tag. The app logs `model extraction failed` and falls back |
-| `routing.available: false` | `docker ps`, `docker logs platania-valhalla`, `curl 127.0.0.1:8002/status` |
-| No route found | The destination point may not snap to a road. Add `access_lat/access_lon` (entrance or parking) to the place |
-| Greek voice missing | `espeak-ng --voices=el`. Voice names are under `speech.tts.voices.espeak` |
-| Transcription fails | `vendor/whisper.cpp/build/bin/whisper-cli -m models/whisper/ggml-base.bin -f sample.wav -l el` |
-| Microphone blocked | Browsers allow microphone access on `http://127.0.0.1` and `localhost`, but not on other plain-HTTP hosts |
+| Model unavailable or invalid JSON | Check `127.0.0.1:8080/health`, the installed model path, and the Jinja flag in the supplied launcher. Keyword rules can serve requests when the model fails. |
+| CUDA rejects the host compiler | Match the compiler to the installed toolkit, then set `CMAKE_CUDA_HOST_COMPILER` when configuring a new build directory. The CPU build also runs the guide. |
+| Router unavailable | Inspect `docker logs platania-valhalla` and check `127.0.0.1:8002/status`. Build the graph before serving it. |
+| One destination has no route | Verify `access_lat` and `access_lon` against the real entrance, parking area, or trailhead. |
+| Greek voice missing | Check `espeak-ng --voices=el` and `speech.tts.voices.espeak` if optional playback is enabled. |
+| Transcription unavailable | Check that the Whisper model and `whisper-cli` exist at the configured paths and that ffmpeg can read the microphone recording. |
