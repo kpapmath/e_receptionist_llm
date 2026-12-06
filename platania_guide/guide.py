@@ -17,6 +17,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from random import shuffle
+from urllib.parse import urlencode
 
 from .catalog.models import Connection, Place, PlaceRoute, TravelMode
 from .catalog.beaches import classify
@@ -27,11 +28,11 @@ from .costs import DEFAULT_ITEMS, estimate, is_shared, needs_party_size
 from .freshness import hours_on, is_stale, price_usable
 from .geo import geodesic_distance_m, on_island, within_radius
 from .i18n import TEMPLATES, fmt_km, fmt_rating, t
-from .llm import ExtractionError, IntentExtractor, category_in, event_kinds, mode_in
+from .llm import ExtractionError, IntentExtractor, boat_rental_in, category_in, event_kinds, mode_in
 from . import monitor, personalize
 from .maps import directions_url, photos_url
 from .routing import Mode, Router, RouteResult, RouteUnavailable
-from .schemas import (BrowseAction, ChatContext, ChatRequest, ChatResponse, CostLine, CostView, ExtractedRequest, MapLink,
+from .schemas import (BrowseAction, ChatContext, ChatRequest, ChatResponse, CostLine, CostView, ExtractedRequest, Link, MapLink,
                       RouteView, SourceRef)
 from .text import contains_greek
 
@@ -79,11 +80,18 @@ class Reply:
     source_ids: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     maps: list[MapLink] = field(default_factory=list)
+    facebook_review_searches: list[Link] = field(default_factory=list)
     context: ChatContext = field(default_factory=ChatContext)
     followups: list[dict] = field(default_factory=list)
 
 
 _ABBREVIATIONS = ("χλμ", "μ", "τηλ", "π.χ", "κ.ά", "οδ", "km", "min", "st", "tel", "no", "approx", "e.g", "mt")
+
+
+def facebook_review_search(name: str, lang: str, *context: str) -> Link:
+    query = " ".join(dict.fromkeys((name, *context, "Greece")))
+    return Link(label=t(lang, "facebook_review_search", name=name),
+                url="https://www.facebook.com/search/top/?" + urlencode({"q": query}))
 
 
 def fmt_duration(minutes: float, lang: str) -> str:
@@ -291,7 +299,9 @@ class Guide:
                 "google_checked_on": p.google_checked_on.isoformat() if p.google_checked_on else None,
                 "ratings": [r.model_dump(mode="json") for r in p.ratings],
                 "photo": self.photo_view(p),
-                "photos_url": photos_url(p.name_en.split(" (")[0])}
+                "photos_url": photos_url(p.name_en.split(" (")[0]),
+                "facebook_review_search": facebook_review_search(
+                    p.name(lang), lang, "Πήλιο" if lang == "el" else "Pelion").model_dump()}
         if p.beach_profile:
             view["beach_facilities"] = classify(p.beach_profile, day or self.today(), self.today(), self.s.beaches)
         if p.establishment:
@@ -395,7 +405,7 @@ class Guide:
             language=lang, kind=reply.kind, text="\n".join(reply.lines),
             speech=" ".join(reply.speech or reply.lines[:1]), places=reply.places, route=reply.route,
             cost=reply.cost, sources=self.sources(reply.source_ids), maps=reply.maps, context=reply.context,
-            followups=reply.followups,
+            facebook_review_searches=reply.facebook_review_searches, followups=reply.followups,
             notes=notes + reply.notes,
         )
 
@@ -421,6 +431,13 @@ class Guide:
             elif ex.party_size:
                 intent = "visit_cost"
         prefs = personalize.clean(ctx.prefs)
+        if not ex.has_unrelated_part and boat_rental_in(message):
+            if intent in ("recommend", "unclear", "unrelated") or (
+                    intent == "directions" and ex.mode == "public_transport"):
+                intent = "recommend"
+                ex.category = "rental"
+            if intent == "recommend":
+                prefs.setdefault("rental_kind", ["boat"])
         beach_terms = personalize.beach_terms(message)
         venue_terms, dietary_terms = personalize.venue_terms(message)
         if (beach_terms or venue_terms or dietary_terms) and not ex.has_unrelated_part:
@@ -817,6 +834,10 @@ class Guide:
             area = None
             prefs = personalize.without_distance_limit(prefs)
         ranked = self.ranked(category, origin, day)
+        boat_only = category == "rental" and prefs.get("rental_kind") == ["boat"]
+        category_label = t(lang, "cats_boat_rental" if boat_only else "cats_" + category)
+        if boat_only:
+            ranked = [p for p in ranked if "boat" in p.rental_kinds]
         features = prefs.get("beach_facility", []) if category == "beach" else []
         venue_features = prefs.get("venue_features", []) if category in RATED else []
         diets = prefs.get("dietary", []) if category in RATED else []
@@ -832,7 +853,7 @@ class Guide:
                 # e.g. "nightclub": none documented, so list the topic's places and say so
                 venue_note = [t(lang, "venue_none", kinds=", ".join(
                     t(lang, f"establishment_{v}") for v in venue_features).lower(),
-                    category=t(lang, "cats_" + category).lower())]
+                    category=category_label.lower())]
                 ranked = self.ranked(category, origin, day)
                 venue_features = []
                 prefs = {k: v for k, v in prefs.items() if k != "venue_features"}
@@ -854,7 +875,7 @@ class Guide:
             if inside or features or venue_features or diets or cuisines:
                 ranked = inside
             else:
-                lead = [t(lang, "recommend_none_area", category=t(lang, "cats_" + category).lower(),
+                lead = [t(lang, "recommend_none_area", category=category_label.lower(),
                           area=area.name(lang))]
                 area = None
         rated = category in RATED and any(self.rating_score(p) is not None for p in ranked)
@@ -870,26 +891,29 @@ class Guide:
         offset = min(browse.offset // MAX_LIST * MAX_LIST, last_page)
         places = ranked[offset:offset + MAX_LIST]
         if not places:
+            if boat_only:
+                return Reply(kind="unavailable", lines=[t(lang, "recommend_none", category=category_label.lower())],
+                             followups=personalize.followups(category, prefs, lang))
             if features or venue_features or diets or cuisines:
                 options = personalize.followups(category, prefs, lang, self.venue_types(category, day))
                 if can_expand:
                     options.append(personalize.browse_choices(lang, True, False))
                 key = "beach_facilities_no_match" if features else "establishment_no_match"
                 return Reply(kind="unavailable", lines=[t(lang, key)], followups=options)
-            return Reply(lines=[t(lang, "recommend_none", category=t(lang, "cats_" + category).lower())])
+            return Reply(lines=[t(lang, "recommend_none", category=category_label.lower())])
         if venue_features or diets or cuisines:
             lines = [t(lang, "establishment_matches")]
         elif category in SERVICES:
-            lines = [t(lang, "recommend_intro_near", category=t(lang, "cats_" + category), origin=origin.name)]
+            lines = [t(lang, "recommend_intro_near", category=category_label, origin=origin.name)]
         elif category == "airport":
             lines = [t(lang, "recommend_intro_airports", radius=self.radius())]
         elif area is not None:
             lines = [t(lang, "recommend_intro_area_rated" if rated else "recommend_intro_area",
-                       category=t(lang, "cats_" + category), area=area.name(lang))]
+                       category=category_label, area=area.name(lang))]
         elif rated:
-            lines = [t(lang, "recommend_intro_rated", category=t(lang, "cats_" + category), radius=self.radius())]
+            lines = [t(lang, "recommend_intro_rated", category=category_label, radius=self.radius())]
         else:
-            lines = [t(lang, "recommend_intro", category=t(lang, "cats_" + category), radius=self.radius())]
+            lines = [t(lang, "recommend_intro", category=category_label, radius=self.radius())]
         lines[1:1] = venue_note  # after the title, before the list
         for p in places:
             line = "• " + t(lang, "place_line", name=p.name(lang), name_alt=self.alt_name(p, lang),
@@ -1037,7 +1061,9 @@ class Guide:
         places = list({p.id: p for _d, _e, p in upcoming}.values())
         reply = Reply(lines=lines, speech=lines[:2], places=[self.place_view(p, lang) for p in places],
                       source_ids=list(dict.fromkeys(e.source_id for _d, e, _p in upcoming)),
-                      maps=[self.map_link(origin, p, lang) for p in places])
+                      maps=[self.map_link(origin, p, lang) for p in places],
+                      facebook_review_searches=[facebook_review_search(e.name(lang), lang, p.name(lang))
+                                                for _dates, e, p in upcoming])
         reply.notes.append(t(lang, "events_note"))
         reply.followups = personalize.followups(
             "event", {"event_kind": sorted(kinds or []), **({"event_when": [when]} if when != "any" else {})}, lang)
@@ -1287,6 +1313,13 @@ class Guide:
     def transit_reply(self, lines: list[str], used: list[Connection], lang: str, places: list[Place]) -> Reply:
         reply = Reply(lines=lines, speech=lines[:2], places=[self.place_view(p, lang) for p in places],
                       source_ids=list(dict.fromkeys(c.source_id for c in used)))
+        for connection in used:
+            start = self.catalog.get(connection.from_id)
+            end = self.catalog.get(connection.to_id)
+            endpoints = [p.name(lang) for p in (start, end) if p is not None]
+            service = connection.operator or t(lang, "transit_mode_" + connection.mode)
+            name = " ".join((service, " – ".join(endpoints))).strip()
+            reply.facebook_review_searches.append(facebook_review_search(name, lang))
         if used:
             reply.followups = personalize.followups("transit", _PREFS.get(), lang)
         if used:

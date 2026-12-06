@@ -1,0 +1,84 @@
+# Build the installers on each operating system (PyInstaller cannot cross-compile).
+# Run it from the Actions tab ("Run workflow"), or push a tag like v0.2.0 to also attach
+# the packages to a GitHub release. See docs/installers.md.
+name: installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04      # the .deb then runs on Ubuntu 24.04 and later
+            name: ubuntu
+          - os: macos-15          # Apple silicon
+            name: macos-arm64
+          - os: windows-2025
+            name: windows
+    runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: System packages (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y build-essential cmake libxcb-cursor0 libegl1 libxkbcommon-x11-0
+
+      - name: Inno Setup (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue) -and -not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-desktop.txt -r packaging/requirements-build.txt
+
+      - name: Tests
+        # Reported but not blocking the packages: see the job summary for failures.
+        continue-on-error: true
+        run: python -m pytest -q
+
+      - name: Catalog
+        run: python scripts/build_catalog.py data/seed/places.yaml --allow-unverified
+
+      - name: Build package
+        run: python packaging/build.py all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.name }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --notes "Installers for $GITHUB_REF_NAME"
+          gh release upload "$GITHUB_REF_NAME" dist/* -R "$GITHUB_REPOSITORY" --clobber

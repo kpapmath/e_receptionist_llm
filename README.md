@@ -23,6 +23,7 @@ Qwen3 4B runs locally through llama.cpp and extracts structured request fields. 
 
 ## Documentation
 
+- [Installers](docs/installers.md) for the Ubuntu `.deb`, macOS `.dmg` and Windows setup, and how to build them.
 - [Quickstart](docs/quickstart.md) for running the guide, installing optional services, and using the desktop kiosk.
 - [Architecture](docs/architecture.md) for the request path, itinerary rules, storage, and local APIs.
 - [Ubuntu setup](docs/setup-ubuntu.md) and [macOS setup](docs/setup-macos.md) for platform-specific installation.
@@ -42,5 +43,6 @@ Qwen3 4B runs locally through llama.cpp and extracts structured request fields. 
 | [desktop.py](desktop.py) | Desktop shell for the same local app |
 | [data/seed](data/seed/) | YAML used to build the SQLite snapshot |
 | [data/photos](data/photos/) | Catalog photo assets and credit requirements |
+| [packaging](packaging/) | Installer builds for Ubuntu, macOS and Windows ([docs/installers.md](docs/installers.md)) |
 | [scripts](scripts/) | Setup, model downloads, routing data, catalog publishing, and checks |
 | [tests](tests/) | Pytest suite and multilingual extraction fixtures |

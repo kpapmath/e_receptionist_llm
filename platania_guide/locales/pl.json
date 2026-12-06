@@ -1,4 +1,5 @@
 {
+"facebook_review_search": "Szukaj opinii na Facebooku o {name}",
 "refusal": "Pomagam w sprawie zwiedzania, dojazdu, kosztów, opieki medycznej i bankomatów w promieniu {radius} km od Platanii na Pelionie.",
 "mixed_decline": "W drugiej części pytania nie mogę pomóc.",
 "greeting": "Dzień dobry! Jestem przewodnikiem {guide}. Zapytaj mnie o plaże, wioski, zabytki, restauracje, kawiarnie i bary w promieniu {radius} km od Platanii, wyspy Skiathos, Skopelos i Alonissos, szlaki piesze, wynajem samochodów, skuterów i rowerów, atrakcje, święta i imprezy sportowe, autobusy i statki, dojazd albo koszt wizyty. Znajdę też najbliższego lekarza, aptekę, szpital lub bankomat.",
@@ -312,7 +313,8 @@
 "recommend_intro_airports": "Lotniska, najbliższe drogą najpierw (Ateny i Saloniki leżą poza obszarem {radius} km):",
 "same_place": "{name} to twój punkt startu. Dokąd chcesz stamtąd jechać?",
 "cat_rental": "wypożyczalnia",
-"cats_rental": "Wynajem samochodów, skuterów i rowerów",
+"cats_rental": "Wynajem samochodów, skuterów, rowerów i łodzi",
+"cats_boat_rental": "Wynajem łodzi",
 "cat_activity": "aktywność",
 "cats_activity": "Aktywności",
 "rents": "wynajmuje: {kinds}",

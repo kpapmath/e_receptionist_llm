@@ -5,6 +5,9 @@ __pycache__/
 .DS_Store
 # Built and downloaded artefacts (see docs/setup-*.md)
 data/*.sqlite
+data/.catalog-refresh.lock
+data/.catalog-refresh-month
+data/.catalog-refresh.*/
 data/valhalla/
 data/cache/
 models/
@@ -15,3 +18,6 @@ data/admin.json
 data/desktop-profile/
 # Monitoring logs
 data/logs/
+# Installer builds (packaging/build.py)
+build/
+dist/

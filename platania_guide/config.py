@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -12,8 +13,38 @@ from pydantic import BaseModel, Field
 
 from .catalog.beaches import BeachRules
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+APP_NAME = "Camping Louisa Guide"
+# Read-only app files (code resources, shipped settings, catalog, photos, runtimes): the source checkout,
+# or the unpacked bundle of an installed app (PyInstaller sets sys.frozen and sys._MEIPASS).
+FROZEN = bool(getattr(sys, "frozen", False))
+PROJECT_ROOT = Path(getattr(sys, "_MEIPASS", "")) if FROZEN else Path(__file__).resolve().parent.parent
+
+
+def _user_data_dir() -> Path:
+    if sys.platform == "win32":
+        return Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / APP_NAME
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / APP_NAME
+    return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "camping-louisa-guide"
+
+
+# Writable files (admin password, logs, desktop profile, downloaded models, local overrides). In a checkout
+# this is the checkout itself; an installed app keeps them in the user's data folder.
+# PLATANIA_GUIDE_DATA overrides both.
+DATA_ROOT = Path(os.environ["PLATANIA_GUIDE_DATA"]) if os.environ.get("PLATANIA_GUIDE_DATA") else (
+    _user_data_dir() if FROZEN else PROJECT_ROOT)
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "settings.yaml"
+
+
+def resolve(value: str | os.PathLike) -> Path:
+    """A relative path: the data folder's copy if there is one, else the app's, else the data folder (new file)."""
+    p = Path(value)
+    if p.is_absolute():
+        return p
+    for base in (DATA_ROOT, PROJECT_ROOT):
+        if (base / p).exists():
+            return base / p
+    return DATA_ROOT / p
 
 
 class LatLon(BaseModel):
@@ -135,12 +166,11 @@ class Settings(BaseModel):
         return self.region.radius_km * 1000.0
 
     def resolve_path(self, value: str) -> Path:
-        p = Path(value)
-        return p if p.is_absolute() else PROJECT_ROOT / p
+        return resolve(value)
 
 
 def load_settings(path: str | os.PathLike | None = None) -> Settings:
-    cfg_path = Path(path or os.environ.get("PLATANIA_GUIDE_CONFIG") or DEFAULT_CONFIG)
+    cfg_path = Path(path or os.environ.get("PLATANIA_GUIDE_CONFIG") or resolve("config/settings.yaml"))
     with open(cfg_path, encoding="utf-8") as fh:
         data = yaml.safe_load(fh)
     return Settings.model_validate(data)

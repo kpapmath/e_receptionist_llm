@@ -246,7 +246,9 @@ def test_event_kind_chip(guide):
 
 def test_rental_and_village_and_island_chips(guide):
     cars = ask_with(guide, "rent a car", rental_kind=["boat"])
-    assert "Nothing matches all your choices" in cars.text
+    assert cars.kind == "unavailable"
+    assert "boat rentals" in cars.text
+    assert not cars.places
     ok = ask_with(guide, "rent a car", rental_kind=["scooter"])
     assert [p["id"] for p in ok.places] == ["test-rental"]
     assert [f.id for f in ask(guide, "which villages to visit?").followups] == [

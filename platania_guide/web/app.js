@@ -407,6 +407,20 @@ function addReply(resp, replay = false, request = null) {
     pl.appendChild(a);
   });
   if (!pl.children.length) pl.remove();
+  const facebook = node.querySelector(".facebook-review-links");
+  const reviewSearches = [
+    ...(resp.facebook_review_searches || []),
+    ...(resp.places || []).map((p) => p.facebook_review_search).filter(Boolean),
+  ];
+  new Map(reviewSearches.map((link) => [link.url, link])).forEach((link) => {
+    const a = document.createElement("a");
+    a.href = link.url;
+    a.textContent = link.label;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    facebook.appendChild(a);
+  });
+  if (!facebook.children.length) facebook.remove();
   const fu = node.querySelector(".followups");
   if (resp.followups && resp.followups.length) {
     const previous = request && { ...request, context: resp.context, language: resp.language };

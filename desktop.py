@@ -6,9 +6,11 @@ without a browser. Options:
     python desktop.py               # normal window
     python desktop.py --fullscreen  # kiosk: full screen, for a reception or guest screen
     python desktop.py --check       # start the guide, check it answers, exit (no window)
+    python desktop.py --set-admin-password   # set the admin password in a dialog, then exit
 
-The language model (llama-server) and routing (Valhalla) stay separate services; if they are
-not running the app still works with its built-in fallbacks.
+In a source checkout the language model (llama-server) and routing (Valhalla) stay separate
+services; if they are not running the app still works with its built-in fallbacks. The installed
+app (packaging/build.py) downloads its model and starts llama-server itself (platania_guide/bundled.py).
 """
 
 from __future__ import annotations
@@ -25,11 +27,11 @@ from pathlib import Path
 
 import uvicorn
 
-from platania_guide.config import get_settings
+from platania_guide.config import DATA_ROOT, FROZEN, PROJECT_ROOT, get_settings
 
-ROOT = Path(__file__).resolve().parent
-PROFILE_DIR = ROOT / "data" / "desktop-profile"  # remembers the guest's language between runs
-ICON = ROOT / "platania_guide" / "web" / "icon.png"
+PROFILE_DIR = DATA_ROOT / "data" / "desktop-profile"  # remembers the guest's language between runs
+ICON = PROJECT_ROOT / "platania_guide" / "web" / "icon.png"
+MIN_PASSWORD = 8  # as scripts/set_admin_password.py
 # Must match the launcher file name (scripts/install_desktop_launcher.sh): on Wayland the taskbar
 # shows the icon of the .desktop file whose name equals the window's app id, not the window's icon.
 APP_ID = "camping-louisa-guide"
@@ -332,6 +334,32 @@ def share_web_profile() -> None:
     qt._guide_shared_profile = True
 
 
+def ask_admin_password(store, first_run: bool = False) -> bool:
+    """Ask for a new admin password in dialogs and save its hash. False if cancelled."""
+    from qtpy.QtWidgets import QApplication, QInputDialog, QLineEdit, QMessageBox
+
+    app = QApplication.instance() or QApplication(sys.argv[:1])  # noqa: F841 (keeps the application alive)
+    title = "Camping Louisa Guide"
+    intro = ("No admin password is set yet. The admin panel (⚙) needs one.\n\n" if first_run else "")
+    while True:
+        first, ok = QInputDialog.getText(None, title, f"{intro}New admin password (at least {MIN_PASSWORD} characters):",
+                                         QLineEdit.EchoMode.Password)
+        if not ok:
+            return False
+        if len(first) < MIN_PASSWORD:
+            QMessageBox.warning(None, title, f"Use at least {MIN_PASSWORD} characters.")
+            continue
+        again, ok = QInputDialog.getText(None, title, "Repeat the password:", QLineEdit.EchoMode.Password)
+        if not ok:
+            return False
+        if again != first:
+            QMessageBox.warning(None, title, "The passwords do not match.")
+            continue
+        store.set_password(first)
+        QMessageBox.information(None, title, "Admin password saved.")
+        return True
+
+
 def free_port() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
@@ -365,16 +393,22 @@ def main() -> int:
                         help="kiosk mode: fill the screen without a title bar (links open in pop-ups on top)")
     parser.add_argument("--port", type=int, default=0, help="local port for the built-in guide (default: any free)")
     parser.add_argument("--check", action="store_true", help="start the guide, check it answers, then exit")
+    parser.add_argument("--set-admin-password", action="store_true", help="set the admin password, then exit")
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     for h in logging.getLogger().handlers:
         h.setLevel(logging.WARNING)  # console stays quiet; step logs go to the admin panel and data/logs
 
     settings = get_settings()
+    if args.set_admin_password:
+        from platania_guide.admin import AdminStore
+
+        return 0 if ask_admin_password(AdminStore(settings.resolve_path(settings.admin.path))) else 1
     title = settings.guide.name.get("en", "Camping Louisa") + " Guide"
     port = args.port or free_port()
     url = f"http://127.0.0.1:{port}"
     server, thread = start_guide(port)
+    services = None
     try:
         if not wait_ready(url):
             print("The guide did not start. Run `python main.py` to see the error.", file=sys.stderr)
@@ -384,6 +418,19 @@ def main() -> int:
             return 0
 
         import webview  # imported here so --check works without the desktop extras
+
+        from platania_guide import bundled
+
+        info = bundled.manifest()
+        if info is not None:  # installed app: download the model if needed and run llama-server
+            services = bundled.BundledServices(settings, info)
+            services.start()
+        if FROZEN:
+            from platania_guide.admin import AdminStore
+
+            store = AdminStore(settings.resolve_path(settings.admin.path))
+            if not store.password_set():
+                ask_admin_password(store, first_run=True)
 
         webview.settings["OPEN_EXTERNAL_LINKS_IN_BROWSER"] = False  # every link opens inside the app window
         PROFILE_DIR.mkdir(parents=True, exist_ok=True)
@@ -400,6 +447,8 @@ def main() -> int:
                       icon=str(ICON) if ICON.exists() else None)
         return 0
     finally:
+        if services is not None:
+            services.stop()
         server.should_exit = True
         thread.join(timeout=10)
 

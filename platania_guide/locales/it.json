@@ -1,4 +1,5 @@
 {
+"facebook_review_search": "Cerca recensioni su Facebook per {name}",
 "refusal": "Posso aiutarti con luoghi da visitare, indicazioni, costi, assistenza medica e bancomat entro {radius} km da Platania, Pelio.",
 "mixed_decline": "Non posso aiutarti con l'altra parte della richiesta.",
 "greeting": "Ciao! Sono la guida di {guide}. Chiedimi di spiagge, villaggi, luoghi d'interesse, ristoranti, caffè e bar entro {radius} km da Platania, delle isole di Skiathos, Skopelos e Alonissos, dei sentieri, del noleggio di auto, scooter e bici, di attività, feste ed eventi sportivi, di autobus e traghetti, di come arrivarci o di quanto costa una visita. Trovo anche il medico, la farmacia, l'ospedale o il bancomat più vicino.",
@@ -312,7 +313,8 @@
 "recommend_intro_airports": "Aeroporti, prima i più vicini su strada (Atene e Salonicco sono fuori dall'area di {radius} km):",
 "same_place": "{name} è il tuo punto di partenza. Dove vuoi andare da lì?",
 "cat_rental": "noleggio",
-"cats_rental": "Noleggio di auto, scooter e bici",
+"cats_rental": "Noleggio di auto, scooter, bici e barche",
+"cats_boat_rental": "Noleggio di barche",
 "cat_activity": "attività",
 "cats_activity": "Attività",
 "rents": "noleggia {kinds}",

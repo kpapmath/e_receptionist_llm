@@ -161,3 +161,21 @@ Refresh each data set on its own schedule:
 | Terrain data | `scripts/valhalla.sh elevation` downloads the four SRTM tiles (about 100 MB) into `data/valhalla/elevation_data/`; restart with `serve` |
 | Journeys (car, motorbike, bicycle, walking, boat) | With Valhalla and terrain data running: `.venv/bin/python scripts/compute_routes.py`, then `build_catalog.py`. Re-run after moving places, adding places, or rebuilding the graph |
 | Models | Change `scripts/versions.env`, run `download_models.sh`, then re-run `eval_extractor.py` and `check_components.py` |
+
+## Monthly web refresh
+
+On Linux, run `bash scripts/install_catalog_refresh_timer.sh` from the checkout to enable the user timer.
+It runs on the first of each month at 09:00 Europe/Amsterdam. A missed run starts when the user timer
+next becomes active. If a scheduled attempt fails, the next guide launch requests another attempt
+for the most recent due month. A successful check, including one with no changes, completes that
+month. The machine needs internet access and an authenticated Codex CLI. The guide
+can be closed when the refresh runs.
+
+The job researches a temporary copy of the YAML with live web search. It publishes only a changed
+catalog that passes the existing importer, which keeps the previous SQLite snapshot for rollback.
+An already-open guide loads the new snapshot after restart.
+
+- Check whether a refresh is due with `systemctl --user start platania-catalog-refresh.service`.
+- Check timing with `systemctl --user list-timers platania-catalog-refresh.timer`.
+- Read results with `journalctl --user -u platania-catalog-refresh.service`.
+- Pause with `systemctl --user disable --now platania-catalog-refresh.timer`.

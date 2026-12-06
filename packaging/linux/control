@@ -1,0 +1,15 @@
+Package: camping-louisa-guide
+Version: @VERSION@
+Section: misc
+Priority: optional
+Architecture: amd64
+Installed-Size: @SIZE@
+Maintainer: Camping Louisa guide maintainers <noreply@localhost>
+Depends: libc6 (>= 2.39), libgl1, libegl1, libfontconfig1, libfreetype6, libdbus-1-3, libxkbcommon0, libxkbcommon-x11-0, libxcb-cursor0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-randr0, libxcb-render-util0, libxcb-shape0, libxcb-xinerama0, libxcb-xkb1, libxcomposite1, libxdamage1, libxrandr2, libxtst6, libxkbfile1, libnss3, libasound2t64 | libasound2
+Recommends: ffmpeg
+Suggests: docker.io
+Homepage: https://github.com/kpapmath/tourist_guide_platania
+Description: Offline sightseeing guide for Camping Louisa, Platania, South Pelion
+ Desktop and kiosk app for guests: beaches, villages, trails, food, transport and
+ day plans around Platania, in ten languages. The local language model is
+ downloaded on first start; routed directions need a separate Valhalla server.

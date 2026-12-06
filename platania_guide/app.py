@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import logging
 import secrets
+import subprocess
+import sys
 import threading
 from collections import OrderedDict
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
@@ -63,6 +66,21 @@ class _SpeechCache:
             return self._items.get(rid)
 
 
+def _request_due_catalog_refresh() -> None:
+    """Ask the installed user timer's service to catch up without waiting for research."""
+    try:
+        if subprocess.run(
+            ["systemctl", "--user", "is-enabled", "--quiet", "platania-catalog-refresh.timer"],
+            timeout=2, stderr=subprocess.DEVNULL,
+        ).returncode == 0:
+            subprocess.run(
+                ["systemctl", "--user", "--no-block", "start", "platania-catalog-refresh.service"],
+                timeout=2, check=True, capture_output=True,
+            )
+    except (OSError, subprocess.SubprocessError) as exc:
+        log.debug("Catalog refresh service unavailable: %s", exc)
+
+
 def create_app(
     settings: Settings | None = None,
     catalog: Catalog | None = None,
@@ -74,6 +92,7 @@ def create_app(
     settings = settings or get_settings()
     monitor.install(settings.monitoring.buffer,
                     settings.resolve_path(settings.monitoring.file) if settings.monitoring.file else None)
+    use_local_catalog = catalog is None
     catalog = catalog or SqliteCatalog(settings.resolve_path(settings.catalog.path))
 
     def find_names(text: str) -> list[tuple[str, str]]:
@@ -86,7 +105,13 @@ def create_app(
     guide = Guide(settings, catalog, extractor, router)
     speech_cache = _SpeechCache()
 
-    app = FastAPI(title="Camping Louisa local guide", docs_url=None, redoc_url=None)
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        if use_local_catalog and sys.platform == "linux":
+            await run_in_threadpool(_request_due_catalog_refresh)
+        yield
+
+    app = FastAPI(title="Camping Louisa local guide", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.state.guide = guide
     log.info("startup catalog=%s places=%d llm=%s routing=%s stt=%s tts=%s languages=%s",
              catalog.snapshot_date(), len(catalog.all_places()), extractor.name, router.name,
@@ -139,7 +164,7 @@ def create_app(
     @app.post("/api/admin/login")
     def admin_login(body: AdminLogin) -> dict:
         if not admin.password_set():
-            raise HTTPException(503, "admin password not set: run scripts/set_admin_password.py")
+            raise HTTPException(503, "admin password not set: run scripts/set_admin_password.py (installed app: --set-admin-password)")
         token = admin.login(body.password)
         log.info("admin login %s", "ok" if token else ("locked" if admin.locked() else "failed"))
         if token is None:

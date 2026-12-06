@@ -1,0 +1,4 @@
+# Installer builds (python packaging/build.py all). Also install requirements.txt and
+# requirements-desktop.txt into the same environment.
+pyinstaller==6.22.3
+pillow==13.0.0

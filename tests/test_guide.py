@@ -1,6 +1,7 @@
 """End-to-end pipeline checks with the keyword extractor and a fake router (plan section 5)."""
 
 from datetime import date
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -174,6 +175,16 @@ def test_island_details_and_list(guide):
 
 # -- public transport ----------------------------------------------------------
 
+def test_place_facebook_review_search(guide):
+    r = ask(guide, "tell me about Testisland")
+    [place] = r.places
+    link = place["facebook_review_search"]
+    url = urlsplit(link["url"])
+    assert url.scheme == "https" and url.hostname == "www.facebook.com"
+    assert place["name"] in parse_qs(url.query)["q"][0]
+    assert link["label"] == f"Find Facebook reviews for {place['name']}"
+
+
 def test_bus_direct_with_todays_departures(guide, router):
     r = ask(guide, "Is there a bus to Port Town?")  # TODAY is a Wednesday
     assert router.calls == []
@@ -182,6 +193,9 @@ def test_bus_direct_with_todays_departures(guide, router):
     assert "Info: 24210 00000" in r.text
     assert any("public holidays" in n for n in r.notes)
     assert "Ferry Isle" not in r.text  # never change via an island
+    [search] = r.facebook_review_searches
+    assert "KTEL" in search.label
+    assert "Port Town" in parse_qs(urlsplit(search.url).query)["q"][0]
 
 
 def test_bus_with_change_and_weekday_timetable(guide):

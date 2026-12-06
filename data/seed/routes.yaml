@@ -516,6 +516,10 @@ routes:
   - {origin_id: camping-louisa, place_id: eleni-platania, mode: driving, distance_km: 0.45, duration_min: 1.0, ascent_m: 1, descent_m: 7, max_slope_pct: 3.5, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: eleni-platania, mode: motorbike, distance_km: 0.45, duration_min: 1.0, ascent_m: 1, descent_m: 7, max_slope_pct: 3.5, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: eleni-platania, mode: walking, distance_km: 0.45, duration_min: 5.3, ascent_m: 1, descent_m: 8, max_slope_pct: 3.5, method: valhalla, computed_on: 2026-12-06}
+  - {origin_id: camping-louisa, place_id: en-plo-boat-rental, mode: bicycle, distance_km: 7.79, duration_min: 37.3, ascent_m: 320, descent_m: 326, max_slope_pct: 29.2, method: valhalla, computed_on: 2026-12-06}
+  - {origin_id: camping-louisa, place_id: en-plo-boat-rental, mode: driving, distance_km: 16.3, duration_min: 25.5, ascent_m: 431, descent_m: 438, max_slope_pct: 11.7, method: valhalla, computed_on: 2026-12-06}
+  - {origin_id: camping-louisa, place_id: en-plo-boat-rental, mode: motorbike, distance_km: 16.3, duration_min: 25.5, ascent_m: 431, descent_m: 438, max_slope_pct: 11.7, method: valhalla, computed_on: 2026-12-06}
+  - {origin_id: camping-louisa, place_id: en-plo-boat-rental, mode: walking, distance_km: 7.74, duration_min: 91.0, ascent_m: 321, descent_m: 328, max_slope_pct: 28.8, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: en-plo-milina, mode: bicycle, distance_km: 7.79, duration_min: 37.3, ascent_m: 320, descent_m: 326, max_slope_pct: 29.2, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: en-plo-milina, mode: driving, distance_km: 16.3, duration_min: 25.5, ascent_m: 431, descent_m: 438, max_slope_pct: 11.7, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: en-plo-milina, mode: motorbike, distance_km: 16.3, duration_min: 25.5, ascent_m: 431, descent_m: 438, max_slope_pct: 11.7, method: valhalla, computed_on: 2026-12-06}
@@ -1286,10 +1290,6 @@ routes:
   - {origin_id: camping-louisa, place_id: trail-promyri-platania, mode: driving, distance_km: 7.8, duration_min: 12.6, ascent_m: 310, descent_m: 90, max_slope_pct: 11.9, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: trail-promyri-platania, mode: motorbike, distance_km: 7.8, duration_min: 12.6, ascent_m: 310, descent_m: 90, max_slope_pct: 11.9, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: trail-promyri-platania, mode: walking, distance_km: 6.46, duration_min: 76.0, ascent_m: 307, descent_m: 87, max_slope_pct: 22.1, method: valhalla, computed_on: 2026-12-06}
-  - {origin_id: camping-louisa, place_id: trata-o-lariseos-platania, mode: bicycle, distance_km: 0.58, duration_min: 2.2, ascent_m: 1, descent_m: 7, max_slope_pct: 1.8, method: valhalla, computed_on: 2026-12-06}
-  - {origin_id: camping-louisa, place_id: trata-o-lariseos-platania, mode: driving, distance_km: 0.54, duration_min: 1.3, ascent_m: 1, descent_m: 9, max_slope_pct: 3.5, method: valhalla, computed_on: 2026-12-06}
-  - {origin_id: camping-louisa, place_id: trata-o-lariseos-platania, mode: motorbike, distance_km: 0.54, duration_min: 1.3, ascent_m: 1, descent_m: 9, max_slope_pct: 3.5, method: valhalla, computed_on: 2026-12-06}
-  - {origin_id: camping-louisa, place_id: trata-o-lariseos-platania, mode: walking, distance_km: 0.54, duration_min: 6.3, ascent_m: 1, descent_m: 9, max_slope_pct: 3.5, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: trikeri, mode: bicycle, distance_km: 28.33, duration_min: 109.1, ascent_m: 865, descent_m: 599, max_slope_pct: 29.2, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: trikeri, mode: driving, distance_km: 44.43, duration_min: 69.3, ascent_m: 1060, descent_m: 795, max_slope_pct: 12.7, method: valhalla, computed_on: 2026-12-06}
   - {origin_id: camping-louisa, place_id: trikeri, mode: motorbike, distance_km: 44.43, duration_min: 69.3, ascent_m: 1060, descent_m: 795, max_slope_pct: 12.7, method: valhalla, computed_on: 2026-12-06}

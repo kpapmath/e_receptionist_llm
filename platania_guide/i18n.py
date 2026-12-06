@@ -10,9 +10,10 @@ from __future__ import annotations
 
 TEMPLATES: dict[str, dict[str, str]] = {
     "en": {
+        "facebook_review_search": "Find Facebook reviews for {name}",
         "refusal": "I can help with sightseeing, directions, visit costs, medical care and ATMs within {radius} km of Platania, Pelion.",
         "mixed_decline": "I can't help with the other part of your request.",
-        "greeting": "Hello! I'm the {guide} guide. Ask me about beaches, villages, sights, restaurants, cafés and bars within {radius} km of Platania, the islands of Skiathos, Skopelos and Alonissos, trekking paths, car, scooter and bike rentals, activities, festivals and sports events, buses and boats, how to get there, or what a visit costs. I can also find the nearest doctor, pharmacy, hospital or ATM.",
+        "greeting": "Hello! I'm the {guide} guide. Ask me about beaches, villages, sights, restaurants, cafés and bars within {radius} km of Platania, the islands of Skiathos, Skopelos and Alonissos, trekking paths, car, scooter, bike and boat rentals, activities, festivals and sports events, buses and boats, how to get there, or what a visit costs. I can also find the nearest doctor, pharmacy, hospital or ATM.",
         "clarify_generic": "Could you tell me which place, or what kind of place, you're looking for?",
         "clarify_which": "Which place do you mean: {options}?",
         "clarify_mode": "Would you like driving or walking directions to {name}, or the bus and boat connections?",
@@ -395,7 +396,7 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "cat_airport": "airport", "cats_airport": "Airports",
         "recommend_intro_airports": "Airports, nearest by road first (Athens and Thessaloniki are outside the {radius} km area):",
         "same_place": "{name} is your starting point. Where would you like to go from there?",
-        "cat_rental": "rental", "cats_rental": "Car, scooter and bike rentals",
+        "cat_rental": "rental", "cats_rental": "Car, scooter, bike and boat rentals", "cats_boat_rental": "Boat rentals",
         "cat_activity": "activity", "cats_activity": "Activities",
         "rents": "rents {kinds}",
         "rent_car": "cars", "rent_scooter": "scooters", "rent_motorbike": "motorbikes", "rent_bicycle": "bicycles",
@@ -428,6 +429,7 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "item_beach_equipment": "beach equipment", "item_transport": "transport",
     },
     "el": {
+        "facebook_review_search": "Αναζήτηση κριτικών στο Facebook για {name}",
         "refusal": "Μπορώ να βοηθήσω με αξιοθέατα, οδηγίες διαδρομής, κόστος επίσκεψης, ιατρική φροντίδα και ATM σε απόσταση έως {radius} χλμ. από την Πλατανιά Πηλίου.",
         "mixed_decline": "Δεν μπορώ να βοηθήσω με το υπόλοιπο μέρος του αιτήματός σας.",
         "greeting": "Γεια σας! Είμαι ο οδηγός του {guide}. Ρωτήστε με για παραλίες, χωριά, αξιοθέατα, εστιατόρια, καφέ και μπαρ έως {radius} χλμ. από την Πλατανιά, τα νησιά Σκιάθο, Σκόπελο και Αλόννησο, μονοπάτια, ενοικιάσεις αυτοκινήτων, μηχανακιών και ποδηλάτων, δραστηριότητες, πανηγύρια και αθλητικές εκδηλώσεις, λεωφορεία και πλοία, πώς θα πάτε εκεί ή πόσο κοστίζει μια επίσκεψη. Βρίσκω επίσης τον πλησιέστερο γιατρό, φαρμακείο, νοσοκομείο ή ATM.",
@@ -813,7 +815,7 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "cat_airport": "αεροδρόμιο", "cats_airport": "Αεροδρόμια",
         "recommend_intro_airports": "Αεροδρόμια, με σειρά οδικής απόστασης (Αθήνα και Θεσσαλονίκη είναι εκτός της περιοχής των {radius} χλμ.):",
         "same_place": "{name}: αυτό είναι το σημείο αφετηρίας σας. Πού θέλετε να πάτε από εκεί;",
-        "cat_rental": "ενοικίαση", "cats_rental": "Ενοικιάσεις αυτοκινήτων, μηχανακιών και ποδηλάτων",
+        "cat_rental": "ενοικίαση", "cats_rental": "Ενοικιάσεις αυτοκινήτων, μηχανακιών, ποδηλάτων και σκαφών", "cats_boat_rental": "Ενοικιάσεις σκαφών",
         "cat_activity": "δραστηριότητα", "cats_activity": "Δραστηριότητες",
         "rents": "νοικιάζει {kinds}",
         "rent_car": "αυτοκίνητα", "rent_scooter": "σκούτερ", "rent_motorbike": "μηχανές", "rent_bicycle": "ποδήλατα",

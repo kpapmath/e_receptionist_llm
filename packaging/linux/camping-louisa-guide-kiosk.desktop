@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Camping Louisa Guide (kiosk)
+Comment=Local guide for Platania, Pelion, full screen for a guest screen
+Exec=/opt/camping-louisa-guide/camping-louisa-guide --fullscreen
+Icon=camping-louisa-guide
+StartupWMClass=camping-louisa-guide
+Terminal=false
+Categories=Education;Geography;

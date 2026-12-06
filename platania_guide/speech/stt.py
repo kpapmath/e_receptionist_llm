@@ -43,7 +43,7 @@ def _is_wav_16k_mono(audio: bytes) -> bool:
 class WhisperCppSTT:
     def __init__(self, settings: Settings):
         cfg = settings.speech.stt
-        self.binary = str(settings.resolve_path(cfg.binary)) if "/" in cfg.binary else cfg.binary
+        self.binary = str(settings.resolve_path(cfg.binary)) if ("/" in cfg.binary or "\\" in cfg.binary) else cfg.binary
         self.model = settings.resolve_path(cfg.model)
         self.ffmpeg = cfg.ffmpeg
         self.timeout = cfg.timeout_s
@@ -83,7 +83,9 @@ class WhisperCppSTT:
 
     def _run(self, cmd: list[str]) -> None:
         try:
-            proc = subprocess.run(cmd, capture_output=True, timeout=self.timeout, check=False)
+            # CREATE_NO_WINDOW: no console window flashes up on Windows (0 elsewhere).
+            proc = subprocess.run(cmd, capture_output=True, timeout=self.timeout, check=False,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise TranscriptionError(f"{Path(cmd[0]).name} failed: {type(exc).__name__}") from exc
         if proc.returncode != 0:

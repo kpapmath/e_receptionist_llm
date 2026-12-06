@@ -149,8 +149,18 @@ def mode_in(message: str) -> str | None:
     return None
 
 
+def boat_rental_in(message: str) -> bool:
+    """Recognize boat hire without treating ferry questions as rentals."""
+    text = fold(message)
+    return _has(text, ["rent", "hire", "charter", "ενοικιασ", "νοικιασ", "ναυλωσ"]) and _has(
+        text, ["boat", "motorboat", "sailboat", "yacht", "yaht", "σκαφ", "βαρκ", "ιστιοπλο", "γιοτ"]
+    )
+
+
 def category_in(message: str) -> str | None:
     """The category a message names by keyword ("ταβέρνες" -> restaurant), or None."""
+    if boat_rental_in(message):
+        return "rental"
     text = fold(message)
     return next((c for c, words in _CATEGORY_WORDS.items() if _has(text, words)), None)
 
@@ -238,7 +248,7 @@ class RuleBasedExtractor:
         text = fold(message)
         req = ExtractedRequest(language=detect_language(message))
 
-        category = next((c for c, words in _CATEGORY_WORDS.items() if _has(text, words)), None)
+        category = category_in(message)
         req.category = category
         req.party_size = _party_size(text)
         req.cost_items = [k for k, words in _ITEM_WORDS.items() if _has(text, words)]

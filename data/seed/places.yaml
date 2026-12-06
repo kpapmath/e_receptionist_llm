@@ -368,6 +368,41 @@ sources:
     title: Agriolefkes mountain race, 22 November 2026
     kind: other
     checked_on: 2026-12-06
+  - id: en-plo-boat-rental
+    url: https://pelionboatsrental.com/en/boat-rental/rent-motorboats
+    title: En Plo Watersports
+    kind: business
+    checked_on: 2026-12-07
+  - id: en-plo-boat-rental-contact
+    url: https://pelionboatsrental.com/en/
+    title: En Plo Watersports contact details
+    kind: business
+    checked_on: 2026-12-07
+  - id: thalasea-boat-rental
+    url: https://thalasea-boats.gr/en/all-boat-list/
+    title: Thalasea Boat Rental
+    kind: business
+    checked_on: 2026-12-07
+  - id: thalasea-boat-rental-contact
+    url: https://thalasea-boats.gr/en/contact-us/
+    title: Thalasea Boat Rental contact details
+    kind: business
+    checked_on: 2026-12-07
+  - id: ac-yachting-milina
+    url: https://www.ac-yachtingmilina.com/
+    title: A&C Yachting Milina
+    kind: business
+    checked_on: 2026-12-07
+  - id: ac-yachting-milina-contact
+    url: https://www.ac-yachtingmilina.com/copy-of-contact
+    title: A&C Yachting Milina contact details
+    kind: business
+    checked_on: 2026-12-07
+  - id: katigiorgis-blue-boat-rental
+    url: https://katigiorgisbluehotelandspa.com/activities/boat-renting/
+    title: Katigiorgis Blue Hotel Boat Rental
+    kind: business
+    checked_on: 2026-12-07
   - id: milina-holidays
     url: https://www.milina-holidays.com/car-hire.php
     title: Milina Holidays – car, scooter and bike hire
@@ -3205,6 +3240,77 @@ places:
   # --- Rentals and activities --------------------------------------------------
   # From the businesses' own sites and the OSM extract; prices are indicative and
   # undated. Confirm opening months and prices before marking reviewed.
+
+  - id: en-plo-boat-rental
+    category: rental
+    ratings: [{"source": "Tripadvisor", "value": 5.0, "count": 1, "url": "https://www.tripadvisor.com/Attraction_Review-g1188095-d28049882-Reviews-Enplo-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
+    name_el: "Εν Πλω Watersports"
+    name_en: "En Plo Watersports"
+    description_en: "Self-drive motorboat rentals in Milina, including boats the operator rents without a boating licence."
+    description_el: "Ενοικίαση μηχανοκίνητων σκαφών στη Μηλίνα, με επιλογές χωρίς δίπλωμα χειριστή."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    rental_kinds: [boat]
+    phone: "+30 698 666 6449"
+    phone_source_id: en-plo-boat-rental-contact
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: en-plo-boat-rental
+
+  - id: thalasea-boat-rental
+    category: rental
+    ratings: [{"source": "Tripadvisor", "value": 5.0, "count": 7, "url": "https://www.tripadvisor.co.uk/Attraction_Review-g1188095-d26219252-Reviews-Thalasea_boat_rental-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
+    name_el: "Thalasea Ενοικιάσεις Σκαφών"
+    name_en: "Thalasea Boat Rental"
+    description_en: "Motorboat hire in Milina, with licence-free self-drive options and optional skippers on selected boats. Call for the pickup point."
+    description_el: "Ενοικιάσεις μηχανοκίνητων σκαφών στη Μηλίνα, με επιλογές χωρίς δίπλωμα και προαιρετικό κυβερνήτη σε επιλεγμένα σκάφη. Καλέστε για το σημείο παραλαβής."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    rental_kinds: [boat]
+    phone: "+30 698 045 6599, +30 694 442 4163"
+    phone_source_id: thalasea-boat-rental-contact
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: thalasea-boat-rental
+
+  - id: ac-yachting-milina
+    category: rental
+    ratings: [{"source": "Tripadvisor", "value": 4.9, "count": 9, "url": "https://www.tripadvisor.co.uk/Attraction_Review-g1188095-d7113388-Reviews-A_C_Yachting-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
+    name_el: "A&C Yachting Μηλίνα"
+    name_en: "A&C Yachting Milina"
+    description_en: "Sailing yacht charters with or without a skipper, based at Mavri Petra in Vathoudi Bay, near Milina."
+    description_el: "Ναύλωση ιστιοπλοϊκών με ή χωρίς κυβερνήτη, με βάση τη Μαύρη Πέτρα στον όρμο Βαθούδι, κοντά στη Μηλίνα."
+    lat: 39.155722
+    lon: 23.211251
+    access_kind: centre
+    rental_kinds: [boat]
+    phone: "+30 24230 65597, +30 693 726 2731"
+    phone_source_id: ac-yachting-milina-contact
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: ac-yachting-milina
+
+  - id: katigiorgis-blue-boat-rental
+    category: rental
+    name_el: "Ενοικίαση σκάφους Katigiorgis Blue Hotel"
+    name_en: "Katigiorgis Blue Hotel Boat Rental"
+    description_en: "Boat hire on request through Katigiorgis Blue Hotel, subject to weather and availability. Published capacity is 7–8 people."
+    description_el: "Ενοικίαση σκάφους κατόπιν αιτήματος μέσω του Katigiorgis Blue Hotel, ανάλογα με τον καιρό και τη διαθεσιμότητα. Αναφερόμενη χωρητικότητα 7–8 άτομα."
+    lat: 39.174015
+    lon: 23.342074
+    access_kind: entrance
+    rental_kinds: [boat]
+    phone: "+30 694 679 9818"
+    phone_source_id: katigiorgis-blue-boat-rental
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: katigiorgis-blue-boat-rental
 
   - id: milina-holidays-rental
     category: rental
@@ -6300,30 +6406,6 @@ places:
     description_el: "Εστιατόριο, Πλατανιάς."
     lat: 39.137751
     lon: 23.264558
-    access_kind: entrance
-    review_status: unverified
-    checked_on: 2026-12-06
-    source_id: osm-food
-
-  - id: trata-o-lariseos-platania
-    category: restaurant
-    # OpenStreetMap node/4922011680
-    establishment:
-      facts: []
-      external_ids:
-      - provider: openstreetmap
-        external_id: node/4922011680
-        source_id: osm-food
-        url: https://www.openstreetmap.org/node/4922011680
-        confidence: 0.9
-        checked_on: 2026-12-06
-    name_el: "Τράτα ο Λαρισαίος"
-    name_en: "Trata O Lariseos"
-    aliases: ["Trata O Lariseos", "Τράτα ο Λαρισαίος"]
-    description_en: "Restaurant in Platania."
-    description_el: "Εστιατόριο, Πλατανιάς."
-    lat: 39.140526
-    lon: 23.274865
     access_kind: entrance
     review_status: unverified
     checked_on: 2026-12-06

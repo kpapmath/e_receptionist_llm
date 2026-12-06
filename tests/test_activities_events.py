@@ -14,11 +14,20 @@ from .test_guide import ask
 
 def test_rentals_list_what_can_be_hired(guide):
     r = ask(guide, "where can I rent a scooter?")
-    assert r.text.startswith("Car, scooter and bike rentals")
+    assert r.text.startswith("Car, scooter, bike and boat rentals")
     line = next(ln for ln in r.text.splitlines() if "Test Rentals" in ln)
     assert "— Rental office — rents cars, scooters" in line
     el = ask(guide, "ενοικίαση αυτοκινήτου")
     assert "νοικιάζει αυτοκίνητα, σκούτερ" in el.text
+
+
+@pytest.mark.parametrize("message", ["rental boats", "yacht charter", "where can I rent sailing boats?"])
+def test_boat_queries_exclude_land_rentals(guide, message):
+    response = ask(guide, message)
+    assert response.kind == "unavailable"
+    assert "boat rentals" in response.text
+    assert not response.places
+    assert next(option for option in response.followups[0].options if option.id == "boat").selected
 
 
 def test_trails_show_length_time_and_difficulty(guide):
@@ -59,6 +68,8 @@ def test_events_in_date_order_with_next_occurrence(guide):
     assert "Old Concert" not in r.text and "Trail Race" not in r.text  # past one-off; sports filtered out
     assert any("church calendar" in n for n in r.notes)
     assert any("milina" in m.url or m.label == "Milina" for m in r.maps)
+    assert r.facebook_review_searches[0].label == "Find Facebook reviews for Milina Feast"
+    assert len(r.facebook_review_searches) == len(lines)
 
 
 def test_sport_events_show_unannounced_date(guide):
