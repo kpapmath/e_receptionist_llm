@@ -1,4 +1,10 @@
 .idea/
 .venv/
 __pycache__/
+.pytest_cache/
 .DS_Store
+# Built and downloaded artefacts (see docs/setup-*.md)
+data/*.sqlite
+data/valhalla/
+models/
+vendor/

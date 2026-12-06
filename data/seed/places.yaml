@@ -1,0 +1,183 @@
+# DEVELOPMENT SEED — NOT A REVIEWED CATALOG.
+#
+# Coordinates are approximate village/beach centres for wiring up the app and
+# must be confirmed against the OSM import. No opening hours or prices are
+# included: they must come from municipal or business sources through the
+# research workflow in docs/data-refresh.md. Every place is `unverified`,
+# so the app labels them and the importer requires --allow-unverified.
+#
+# Build: python scripts/build_catalog.py data/seed/places.yaml --allow-unverified
+
+snapshot_date: 2026-12-06
+
+sources:
+  - id: osm
+    url: https://www.openstreetmap.org/copyright
+    title: OpenStreetMap contributors (ODbL)
+    kind: map
+    checked_on: 2026-12-06
+
+places:
+  - id: camping-louisa
+    category: campsite
+    name_el: Κάμπινγκ Λουίζα
+    name_en: Camping Louisa
+    aliases: [Louisa, Λουίζα, campsite, camping, the campsite, το κάμπινγκ, κάμπινγκ]
+    lat: 39.14102
+    lon: 23.27441
+    review_status: unverified
+    checked_on: 2026-12-06
+
+  - id: platania-beach
+    category: beach
+    name_el: Παραλία Πλατανιά
+    name_en: Platania Beach
+    aliases: [Platania beach, Plataniá beach, Πλατανιάς παραλία]
+    lat: 39.1408
+    lon: 23.2760
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: platania-village
+    category: village
+    name_el: Πλατανιάς
+    name_en: Platania
+    aliases: [Platanias, Πλατανιά]
+    lat: 39.14102
+    lon: 23.27441
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: promyri
+    category: village
+    name_el: Προμύρι
+    name_en: Promyri
+    aliases: [Promiri]
+    lat: 39.1681
+    lon: 23.2497
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: lafkos
+    category: village
+    name_el: Λαύκος
+    name_en: Lafkos
+    aliases: [Lavkos, Λαύκο]
+    lat: 39.1606
+    lon: 23.2393
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: milina
+    category: village
+    name_el: Μηλίνα
+    name_en: Milina
+    aliases: [Milína]
+    lat: 39.1653
+    lon: 23.2183
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: argalasti
+    category: village
+    name_el: Αργαλαστή
+    name_en: Argalasti
+    aliases: [Argalastí]
+    lat: 39.2262
+    lon: 23.2183
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: trikeri
+    category: village
+    name_el: Τρίκερι
+    name_en: Trikeri
+    aliases: [Trikeri village, Τρικέρι]
+    lat: 39.1006
+    lon: 23.0769
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: mourtias-beach
+    category: beach
+    name_el: Παραλία Μούρτιας
+    name_en: Mourtias Beach
+    aliases: [Mourtias, Μούρτιας, Mourtia]
+    lat: 39.1440
+    lon: 23.2990
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: potistika-beach
+    category: beach
+    name_el: Παραλία Ποτιστικά
+    name_en: Potistika Beach
+    aliases: [Potistika, Ποτιστικά]
+    lat: 39.2060
+    lon: 23.3000
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: tsagarada
+    category: village
+    name_el: Τσαγκαράδα
+    name_en: Tsagarada
+    aliases: [Tsagkarada, Tsangarada]
+    lat: 39.3920
+    lon: 23.1810
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: makrinitsa
+    category: village
+    name_el: Μακρινίτσα
+    name_en: Makrinitsa
+    aliases: [Makrynitsa]
+    lat: 39.4000
+    lon: 22.9850
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  - id: volos
+    category: village
+    name_el: Βόλος
+    name_en: Volos
+    aliases: [Volos city, Βόλο]
+    lat: 39.3620
+    lon: 22.9420
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm
+
+  # Outside the radius on purpose: lets visitors ask and get the out-of-area reply.
+  - id: meteora
+    category: attraction
+    name_el: Μετέωρα
+    name_en: Meteora
+    aliases: [Meteora monasteries, Μονές Μετεώρων]
+    lat: 39.7217
+    lon: 21.6306
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm

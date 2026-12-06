@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camping Louisa Guide</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 id="guide-name">Camping Louisa</h1>
+      <p id="guide-area" class="sub">Platania, Pelion</p>
+    </div>
+    <div class="controls">
+      <label>
+        <span data-i18n="language">Language</span>
+        <select id="language"></select>
+      </label>
+      <label>
+        <span data-i18n="origin">Start from</span>
+        <select id="origin"></select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section id="log" aria-live="polite"></section>
+    <p id="status" class="status" role="status"></p>
+  </main>
+
+  <form id="ask">
+    <button type="button" id="mic" class="icon" aria-pressed="false" title="Hold to talk" data-i18n-title="mic">🎤</button>
+    <textarea id="message" rows="2" maxlength="800" required data-i18n-placeholder="placeholder"
+              placeholder="Ask about beaches, villages, food, directions or costs…"></textarea>
+    <button type="submit" id="send" data-i18n="send">Send</button>
+  </form>
+
+  <template id="reply-tpl">
+    <article class="msg guide">
+      <div class="text"></div>
+      <ul class="notes"></ul>
+      <details class="sources"><summary data-i18n="sources">Sources</summary><ul></ul></details>
+      <button type="button" class="listen" data-i18n="listen">▶ Listen</button>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

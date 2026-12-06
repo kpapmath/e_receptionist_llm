@@ -1,0 +1,99 @@
+# Runtime configuration for the Camping Louisa local guide.
+# Paths are relative to the project root unless absolute.
+# Override the file location with PLATANIA_GUIDE_CONFIG=/path/to/settings.yaml.
+
+guide:
+  id: camping-louisa
+  name:
+    el: Κάμπινγκ Λουίζα
+    en: Camping Louisa
+  area_label:
+    el: Πλατανιά Πηλίου
+    en: Platania, Pelion
+
+region:
+  # Mapped Platania village point (https://mapcarta.com/12855820).
+  # Confirm against the OSM import, then set verified: true.
+  center:
+    lat: 39.14102
+    lon: 23.27441
+    verified: false
+  radius_km: 60.0
+
+origin:
+  # Default departure point for directions. Set this to the verified
+  # Camping Louisa guest entrance. Until then it falls back to the village point
+  # and the UI shows that the origin is unverified.
+  default:
+    id: camping-louisa
+    name:
+      el: Κάμπινγκ Λουίζα (είσοδος)
+      en: Camping Louisa (entrance)
+    lat: 39.14102
+    lon: 23.27441
+    verified: false
+
+languages:
+  released: [el, en]
+  planned: [fr, de, it]
+  default: en
+  route_locales:
+    el: el-GR
+    en: en-GB
+    fr: fr-FR
+    de: de-DE
+    it: it-IT
+
+llm:
+  # llama_server: llama.cpp server with a Qwen3 GGUF model.
+  # rules: built-in keyword extractor (no model, used for tests and as a fallback).
+  backend: llama_server
+  base_url: http://127.0.0.1:8080
+  model: qwen3-4b-q4_k_m
+  timeout_s: 30
+  fallback_to_rules: true
+
+routing:
+  # valhalla or none
+  backend: valhalla
+  base_url: http://127.0.0.1:8002
+  timeout_s: 10
+
+speech:
+  stt:
+    backend: whisper_cpp
+    binary: vendor/whisper.cpp/build/bin/whisper-cli
+    model: models/whisper/ggml-base.bin
+    ffmpeg: ffmpeg
+    timeout_s: 60
+  tts:
+    # auto: macOS `say` on Darwin, eSpeak NG elsewhere. none disables speech output.
+    backend: auto
+    timeout_s: 30
+    voices:
+      say:
+        el: Melina
+        en: Samantha
+        fr: Thomas
+        de: Anna
+        it: Alice
+      espeak:
+        el: el
+        en: en-gb
+        fr: fr-fr
+        de: de
+        it: it
+
+catalog:
+  path: data/catalog.sqlite
+  # Days after which a field checked on a given date is treated as stale.
+  stale_after_days:
+    price: 365
+    hours: 180
+    place: 730
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  max_message_chars: 800
+  max_audio_bytes: 8000000
