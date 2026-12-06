@@ -1,7 +1,7 @@
 """Multiple-choice follow-ups: offered under list answers, applied when the guest clicks."""
 
-from platania_guide.personalize import clean
-from platania_guide.schemas import ChatContext
+from platania_guide.personalize import clean, matches
+from platania_guide.schemas import ChatContext, ChatRequest
 
 from .test_guide import ask
 from .test_llm_api import client  # noqa: F401  (fixture)
@@ -13,7 +13,8 @@ def ask_with(guide, message, **prefs):
 
 def test_restaurant_answer_offers_food_and_distance(guide):
     r = ask(guide, "Can you recommend a taverna?")
-    assert [f.id for f in r.followups] == ["food", "distance", "order", "dietary", "cuisine", "venue_features", "descriptions"]
+    # no "What type of establishment?": no restaurant in the test catalog has documented venue types
+    assert [f.id for f in r.followups] == ["food", "distance", "order", "dietary", "cuisine", "descriptions"]
     food = r.followups[0]
     assert food.multi and [o.id for o in food.options] == ["seafood", "grill", "taverna"]
     assert not any(o.selected for o in food.options)
@@ -58,14 +59,14 @@ def test_road_notice_for_beaches_without_listed_establishments(guide):
 def test_trail_length_choice(guide):
     r = ask_with(guide, "any trekking paths?", trail_length=["medium"])
     assert [p["id"] for p in r.places] == ["test-trail"]  # 6 km; the 10 km loop is "long"
-    assert [f.id for f in r.followups] == ["trail_length", "trail_start", "distance", "descriptions"]
+    assert [f.id for f in r.followups] == ["trail_length", "trail_start", "descriptions"]  # no "how far" for paths
 
 
 def test_outing_follows_interests(guide):
     r = ask_with(guide, "plan a day trip for us", interests=["walk", "food"])
-    assert any("(walking trail)" in line and " → " in line for line in r.text.splitlines())
+    assert any("(trekking path)" in line and " → " in line for line in r.text.splitlines())
     assert any("(restaurant)" in line and " → " in line for line in r.text.splitlines())
-    assert "Matching your choices: Walking, Food & tavernas." in r.text
+    assert "Matching your choices: Trekking paths, Food & tavernas." in r.text
     assert [f.id for f in r.followups] == [
         "interests", "outing_hours", "outing_mode", "outing_distance", "outing_first_stop", "outing_stops", "when", "browse",
         "descriptions"]
@@ -306,11 +307,43 @@ def test_start_endpoint(client):
 
 def test_beach_access_choice(guide):
     hidden = ask_with(guide, "recommend a beach", beach_access=["foot_boat"])
-    assert [p["id"] for p in hidden.places] == ["hidden-cove"]
-    assert "(no road access)" in hidden.text
+    assert "hidden-cove" in [p["id"] for p in hidden.places]  # on foot: every beach within walking range
+    assert "2.1 km on foot" in hidden.text and "road conditions" not in hidden.text  # walking-path distance
+    assert "sturdy walking shoes" in " ".join(hidden.notes) and "water" in " ".join(hidden.notes)
+    distance = next(f for f in hidden.followups if f.id == "distance")
+    assert distance.question == "How far would you walk (there and back)?"
+    assert [o.label for o in distance.options] == [
+        "Up to 2 km round trip", "Up to 4 km round trip", "Up to 10 km round trip", "Up to 20 km round trip",
+        "Up to 30 km round trip", "2–10 km round trip", "10–30 km round trip", "Any walk up to 30 km round trip"]
+    assert hidden.maps[0].url.endswith("travelmode=walking")
     by_car = ask_with(guide, "recommend a beach", beach_access=["car"])
     assert "hidden-cove" not in [p["id"] for p in by_car.places] and by_car.places
     assert [f.id for f in by_car.followups] == ["beach_vibe", "beach_access", "distance", "beach_facility", "descriptions"]
+    access = next(f for f in by_car.followups if f.id == "beach_access")
+    assert [o.id for o in access.options] == ["car", "motorbike", "bicycle", "foot_boat", "boat", "any"]
+
+
+def test_beaches_by_bicycle_show_climb_and_steepest_stretch(guide):
+    r = ask_with(guide, "recommend a beach", beach_access=["bicycle"])
+    assert "hidden-cove" not in [p["id"] for p in r.places]  # no road reaches it
+    assert "2.6 km by bicycle, about 14 min, 120 m of climbing, steepest stretch about 12%" in r.text
+    assert "helmet" in " ".join(r.notes) and r.maps[0].url.endswith("travelmode=bicycling")
+
+
+def test_beaches_by_motorbike_and_by_boat(guide):
+    moto = ask_with(guide, "recommend a beach", beach_access=["motorbike"])
+    assert "3.3 km by motorbike, about 6 min" in moto.text and "helmets are required" in " ".join(moto.notes)
+    boat = ask_with(guide, "recommend a beach", beach_access=["boat"])
+    assert [p["id"] for p in boat.places] == ["golden-beach"]  # the only beach with a sea route
+    assert "about 3.2 km by sea from the Platania jetty, about 13 min" in boat.text
+    assert "life jackets" in " ".join(boat.notes) and "road conditions" not in boat.text
+
+
+def test_stored_journeys_from_camp_need_no_router(guide, router):
+    r = ask_with(guide, "recommend a beach", beach_access=["bicycle"])
+    golden = next(line for line in r.text.splitlines() if "Golden Beach" in line)
+    assert "4.4 km by bicycle, about 21 min, 210 m of climbing, steepest stretch about 14%" in golden
+    assert not any(call[2] == "bicycle" and call[1] == (39.13, 23.29) for call in router.calls)
 
 
 def test_beaches_near_a_village(guide):
@@ -380,3 +413,89 @@ def test_organised_beaches_are_their_own_beach_type():
     assert matches(wild, "beach", {"beach_vibe": ["quiet"]}, near)
     # umbrellas known only from dated evidence: the guide passes that check in
     assert matches(wild, "beach", {"beach_vibe": ["organised"]}, near, organised=lambda p: True)
+
+
+def test_beach_kinds_do_not_overlap(guide):
+    start = ask(guide, "Can you recommend a beach?")
+    vibe = next(f for f in start.followups if f.id == "beach_vibe")
+    assert [o.id for o in vibe.options] == ["organised", "taverna", "quiet", "any"]
+    assert vibe.question == "What kind of beach do you prefer?"
+    day = guide.today()
+    for p in guide.catalog.by_category("beach"):  # each beach is exactly one kind
+        kinds = [k for k in ("organised", "taverna", "quiet")
+                 if matches(p, "beach", {"beach_vibe": [k]}, lambda _: 0.0,
+                            organised=lambda b: guide.beach_organised(b, day))]
+        assert len(kinds) == 1, (p.id, kinds)
+    assert ask_with(guide, "Can you recommend a beach?", beach_vibe=["with_food"]).kind == "answer"  # old id still works
+
+
+def test_beaches_on_foot_are_capped_at_a_30_km_round_trip():
+    from datetime import date
+    from platania_guide.catalog.models import Place
+    from platania_guide.personalize import matches
+    cove = Place(id="c", category="beach", name_el="Κ", name_en="Cove", lat=39.1, lon=23.2, checked_on=date(2026, 1, 1),
+                 description_en="No road reaches it: get there on foot along a path or by boat.")
+    on_foot = {"beach_access": ["foot_boat"]}
+    assert matches(cove, "beach", on_foot, lambda p: 14.0)
+    assert not matches(cove, "beach", on_foot, lambda p: 16.0)                      # over 30 km there and back
+    assert not matches(cove, "beach", {**on_foot, "distance": ["30_plus"]}, lambda p: 40.0)  # old choice is capped too
+    assert not matches(cove, "beach", {**on_foot, "distance": ["walk"]}, lambda p: 3.0)      # 4 km round trip
+
+
+def test_beach_details_list_every_stored_way_of_getting_there(guide):
+    r = ask(guide, "Tell me about Golden Beach")
+    assert "Other ways to get there from" in r.text
+    assert "4.4 km by bicycle, about 21 min, 210 m of climbing, steepest stretch about 14%" in r.text
+    assert "about 3.2 km by sea from the Platania jetty" in r.text
+
+
+def test_restaurant_phone_in_list_and_details(guide):
+    details = ask(guide, "Tell me about Sea Taverna")
+    assert "Phone +30 24230 00000." in details.text
+    assert any(s.title == "Sea Taverna menu 2026" for s in details.sources)  # the phone's source is cited
+    listing = ask(guide, "Can you recommend a taverna?")
+    line = next(x for x in listing.text.splitlines() if "Sea Taverna" in x)
+    assert "phone +30 24230 00000" in line
+
+
+def test_phone_needs_source_and_date():
+    import pytest
+    from datetime import date
+    from platania_guide.catalog.models import Place
+    with pytest.raises(ValueError, match="phone needs"):
+        Place(id="x", category="restaurant", name_el="Χ", name_en="X", lat=39.1, lon=23.2,
+              checked_on=date(2026, 7, 1), phone="+30 24230 11111")
+
+
+def test_boat_answers_give_the_sea_taxi_phone(guide):
+    boat = ask_with(guide, "recommend a beach", beach_access=["boat"])
+    assert "Sea taxi serving Platania: Isle Water Taxi, phone +30 690 000 0000" in " ".join(boat.notes)
+
+
+
+def test_places_on_islands_have_no_road_distance(guide):
+    from platania_guide.catalog.models import Place
+    from platania_guide.guide import Origin
+    island = guide.catalog.by_category("island")[0]
+    shop = Place(id="isle-pharmacy", category="medical", name_el="Φαρμακείο", name_en="Isle pharmacy",
+                 lat=island.lat + 0.01, lon=island.lon, checked_on=island.checked_on)
+    o = guide.s.origin.default
+    origin = Origin(id=o.id, name=o.name["en"], lat=o.lat, lon=o.lon, verified=True)
+    assert guide.on_island(shop)
+    assert guide.journey(origin, shop, "driving") is None  # never a road route to an island
+    assert "across the sea" in guide.distance_text(origin, shop, "en")
+
+
+
+def test_venue_types_suit_the_topic_and_the_catalog():
+    from platania_guide.personalize import followups
+
+    def options(topic, available, prefs=None):
+        group = next((f for f in followups(topic, prefs or {}, "en", available) if f["id"] == "venue_features"), None)
+        return [o["id"] for o in group["options"]] if group else None
+
+    bar = options("bar", {"bar", "beach_bar", "cocktail_bar", "beach_club", "restaurant", "pizzeria"})
+    assert bar == ["beach_bar", "cocktail_bar", "beach_club"]  # no pizzeria or bakery under bars
+    assert options("bar", {"beach_bar"}) is None  # one choice narrows nothing: question left out
+    assert options("bar", {"beach_bar"}, {"venue_features": ["nightclub"]}) == ["beach_bar", "nightclub"]  # keeps a choice made
+    assert "bakery" not in options("restaurant", {"traditional_tavern", "seafood_restaurant", "bakery"})

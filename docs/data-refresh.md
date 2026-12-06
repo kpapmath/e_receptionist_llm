@@ -1,6 +1,6 @@
 # Catalog research, review and refresh
 
-The guide serves a local SQLite snapshot offline. Research and refresh happen online, with source records stored in a YAML file. `scripts/build_catalog.py` validates and publishes the snapshot and keeps the previous file for rollback. The current schema is version 15. [Architecture](architecture.md#catalog-and-beach-classifications)
+The guide serves a local SQLite snapshot offline. Research and refresh happen online, with source records stored in a YAML file. `scripts/build_catalog.py` validates and publishes the snapshot and keeps the previous file for rollback. The current schema is version 17. [Architecture](architecture.md#catalog-and-beach-classifications)
 
 ## Before the first reviewed snapshot
 
@@ -73,9 +73,27 @@ Price units: `per_person` and `per_item` are charged to each person. `per_vehicl
 
 If a menu is scanned, use OCR, then check every number and unit against the original. If sources conflict, prefer a dated municipal notice for access and closures, and the business's own current page for venue details. If a conflict can't be resolved, leave the field out; the guide will report it as unknown.
 
+## Contact phones
+
+Restaurants, cafés, bars and rentals can carry `phone` (several numbers separated by commas, in `+30 24230 86010` form), with `phone_source_id` and `phone_checked_on`; the importer rejects a phone without both. Take numbers only from the venue's own site, a municipal page or a listing whose address and map point match the place (one Restaurant Guru "Theano Taverna" listing turned out to be a Platania in Chalkidiki). Sea taxis go in `connections:` with `mode: sea_taxi`, `operator` and `phone`; boat answers for beaches list every sea taxi with a phone that calls within 3 km of the camp.
+
+## Restaurants, cafés and bars from OpenStreetMap
+
+Named `amenity=restaurant|fast_food|cafe` places across the guide area come from OpenStreetMap (source `osm-food`; bars use `osm-bars-cafes`, below). Left out: Volos city, Nea Ionia and their suburbs, northern Evia, Skiathos, unnamed places, purely generic names ("Ταβερνάκι", "Η Πλατεία"), places already in the catalog (same name within 1.5 km, or the same OpenStreetMap id), a second OpenStreetMap entry for the same place within 150 m, and names that equal another place's name or alias. Rename those by hand, e.g. "Η Συνάντηση (Κισσός)". Types come from the `cuisine` tag and from the name ("Ταβέρνα", "Ψαροταβέρνα", "Ουζερί", "Ψησταριά", "Καφενείο", …) at confidence 0.8; "… Beach Bar" names become bars. The village in the description is the nearest catalog village within 1.5 km, otherwise the nearest OpenStreetMap settlement with a fixed English spelling. Records are `unverified`.
+
+Ratings for these come from aggregator lists (Wanderlog "best restaurants / lunch / dinner / seafood / cafés in Magnesia Region", Evendo "best restaurants / bars in Pelion"). They are matched by name *and* village and stored as `Google (via Wanderlog)` plus `Tripadvisor (via Wanderlog)`, or `Evendo`. An existing rating is not overwritten. After adding places, run `scripts/compute_routes.py` (Valhalla) and rebuild.
+
+## Bars and cafés
+
+Bars, pubs and cafés come from OpenStreetMap (`amenity=bar|pub|cafe`, source `osm-bars-cafes`; the node id is in a comment and in `external_ids`). Bars cover the whole guide area except Volos city and Evia; cafés only 20 km around the camp, so village cafés don't crowd the list. Records are `unverified`. A venue type (`category:beach_bar`, `category:coffee_shop`, …) is recorded only with a source: the OpenStreetMap `cuisine` tag, a name such as "… Beach Bar" (confidence 0.8), or the venue's own site. Types below confidence 0.8 are not used. Places in Koukounaries and the rest of Skiathos are island places (see below).
+
+## Pharmacies
+
+Each pharmacy is its own `medical` place named "… pharmacy" / "Φαρμακείο …", so "nearest pharmacy" lists them by road distance with their phones. Positions come from OpenStreetMap (`amenity=pharmacy`, node id in a comment); names and phones from OpenStreetMap or the vrisko.gr directory. Volos city (about 100 pharmacies) and Evia are left out on purpose: Argalasti, Promyri and Milina are much closer, and the Volos hospital entry covers the city. Places within 10 km of a catalog island point (Skiathos pharmacies, the Koukounaries bars) get no road distance: they show the distance across the sea and come after mainland places.
+
 ## Ratings and reviews
 
-Restaurants, cafés and bars carry review-site ratings in `ratings:`, each with its source, value, review count, page URL and check date. The guide shows the first entry and uses it for "best rated first". The snapshot builder includes them by default; `--omit-ratings` builds without them.
+Restaurants, cafés and bars carry review-site ratings in `ratings:`, each with its source, value, review count, page URL and check date. The guide shows the first entry and uses it for "best rated first". Any other place (beaches, villages, the campsite) may carry `ratings:` too: it is then shown in lists and details, while places without one show nothing (only restaurants, cafés and bars say "no rating yet"). A rating on another scale sets `scale` (ACSI: `"scale": 10`) and is shown out of 5. Where an aggregator's pages disagree on the review count, record the lower one. Label Google figures read from an aggregator as `Google (via Wanderlog)` / `Google (via Evendo)`; Evendo figures with no stated platform as `Evendo`. The snapshot builder includes them by default; `--omit-ratings` builds without them.
 
 ```yaml
     ratings: [{"source": "Tripadvisor", "value": 4.4, "count": 84, "url": "https://www.tripadvisor.com/...", "checked_on": "2026-12-06"}]
@@ -90,7 +108,7 @@ Restaurants, cafés and bars carry review-site ratings in `ratings:`, each with 
 - Record verified shoreline tavernas, restaurants, cantinas, and beach bars on the beach record with `food_nearby: [restaurant, canteen, beach_bar]`, listing only the types supported by the evidence. Set `food_source_id` to a dated entry in `sources`.
 - Use Google Maps to locate or cross-check a venue when a listing is accessible. Confirm that it serves the same beach or shoreline. Prefer the venue's own page, a municipal record, or corroborating local guidance for the stored source. Keep access, hours, and seasonal service as separate facts.
 - The runtime also associates reviewed restaurant records within 300 m straight-line of the mapped beach point. Check beach and restaurant coordinates before relying on that association. A beach without a listed establishment gets a notice to confirm current road conditions.
-- **Organised beaches.** In "What kind of beach?" a beach counts as organised when dated facility evidence in its `beach_profile` confirms umbrellas, sunbeds or a beach club or hotel section, or when `food_nearby` lists a `canteen` or `beach_bar`. "Quiet" leaves out both organised beaches and beaches with establishments.
+- **Organised beaches.** In "What kind of beach?" a beach counts as organised when dated facility evidence in its `beach_profile` confirms umbrellas, sunbeds or a beach club or hotel section, or when `food_nearby` lists a `canteen` or `beach_bar`. "Natural, with a taverna nearby" is a beach with an establishment that is not organised; "Quiet and natural" has neither.
 
 ## Photos
 
@@ -140,4 +158,6 @@ Refresh each data set on its own schedule:
 | --- | --- |
 | Places, hours, prices, notices | Edit YAML, then `build_catalog.py` |
 | Routing graph | `scripts/valhalla.sh build` writes the graph build date to `data/valhalla/EXTRACT_DATE`. Keep a copy of the previous tiles directory for rollback |
+| Terrain data | `scripts/valhalla.sh elevation` downloads the four SRTM tiles (about 100 MB) into `data/valhalla/elevation_data/`; restart with `serve` |
+| Journeys (car, motorbike, bicycle, walking, boat) | With Valhalla and terrain data running: `.venv/bin/python scripts/compute_routes.py`, then `build_catalog.py`. Re-run after moving places, adding places, or rebuilding the graph |
 | Models | Change `scripts/versions.env`, run `download_models.sh`, then re-run `eval_extractor.py` and `check_components.py` |

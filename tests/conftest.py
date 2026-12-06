@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 from platania_guide.catalog.importer import write_snapshot
-from platania_guide.catalog.models import (CatalogFile, Connection, Event, Notice, OpeningHours, MenuItem, Photo, Place, Price, Rating,
-                                           Source, Timetable)
+from platania_guide.catalog.models import (CatalogFile, Connection, Event, Notice, OpeningHours, MenuItem, Photo, Place, PlaceRoute,
+                                           Price, Rating, Source, Timetable)
 from platania_guide.catalog.repository import SqliteCatalog
 from platania_guide.config import load_settings
 from platania_guide.geo import destination_point
@@ -48,6 +48,7 @@ def fixture_catalog() -> CatalogFile:
     places = [
         _place("camping-louisa", "campsite", "Camping Louisa", "Κάμπινγκ Λουίζα", *CAMP, aliases=["campsite", "Louisa"]),
         _place("sea-taverna", "restaurant", "Sea Taverna", "Ταβέρνα Θάλασσα", 39.1450, 23.2800,
+               phone="+30 24230 00000", phone_source_id="menu", phone_checked_on=date(2026, 7, 1),
                aliases=["Thalassa taverna", "Ταβέρνα Θάλασσα"], access_lat=39.1452, access_lon=23.2802,
                ratings=[Rating(source="Tripadvisor", value=4.2, count=31, url="https://example.org/ta",
                                checked_on=date(2026, 7, 1))],
@@ -157,7 +158,8 @@ def fixture_catalog() -> CatalogFile:
         Connection(id="ferry-isle", mode="ferry", operator="Test Lines", from_id="port-town", to_id="ferry-isle",
                    duration_min=140, duration_max=230, summary_en="Daily in season.", summary_el="Καθημερινά.",
                    source_id="map", checked_on=date(2026, 6, 1)),
-        Connection(id="taxi-isle", mode="sea_taxi", from_id="home-village", to_id="ferry-isle",
+        Connection(id="taxi-isle", mode="sea_taxi", operator="Isle Water Taxi", from_id="home-village",
+                   to_id="ferry-isle", phone="+30 690 000 0000",
                    summary_en="On request in summer.", summary_el="Κατόπιν συνεννόησης.",
                    source_id="map", checked_on=date(2026, 6, 1)),
     ]
@@ -177,8 +179,14 @@ def fixture_catalog() -> CatalogFile:
         Event(id="one-off", kind="culture", name_en="Old Concert", name_el="Παλιά Συναυλία",
               place_id="milina", start=date(2026, 7, 2), **ev),
     ]
+    computed = dict(origin_id="camping-louisa", computed_on=date(2026, 7, 1))
+    routes = [  # precomputed journeys from the default origin (scripts/compute_routes.py)
+        PlaceRoute(place_id="golden-beach", mode="boat", distance_km=3.2, duration_min=12.7, method="sea_route", **computed),
+        PlaceRoute(place_id="golden-beach", mode="bicycle", distance_km=4.4, duration_min=21, ascent_m=210,
+                   descent_m=190, max_slope_pct=14.2, **computed),
+    ]
     return CatalogFile(snapshot_date=date(2026, 7, 1), sources=sources, places=places, notices=notices,
-                       connections=connections, events=events)
+                       connections=connections, events=events, routes=routes)
 
 
 @pytest.fixture
@@ -204,12 +212,15 @@ class FakeRouter:
     def available(self) -> bool:
         return not self.fail
 
-    def route(self, origin, dest, mode, locale):
+    def route(self, origin, dest, mode, locale, elevation=False):
         self.calls.append((origin, dest, mode, locale))
         if self.fail:
             raise RouteUnavailable("down")
-        return RouteResult(mode, 3.4 if mode == "driving" else 2.1, 7 if mode == "driving" else 28,
-                           list(self.steps))
+        km, minutes = {"driving": (3.4, 7), "motorbike": (3.3, 6), "bicycle": (2.6, 14)}.get(mode, (2.1, 28))
+        result = RouteResult(mode, km, minutes, list(self.steps))
+        if elevation:
+            result.ascent_m, result.descent_m, result.max_slope_pct = 120.0, 40.0, 11.6
+        return result
 
 
 @pytest.fixture

@@ -20,8 +20,9 @@ def directions_url(origin: tuple[float, float], dest: tuple[float, float], mode:
     params = {"api": "1", "origin": _point(*origin), "destination": _point(*dest)}
     if via is not None:
         params["waypoints"] = _point(*via)
-    if mode in ("driving", "walking"):
-        params["travelmode"] = mode
+    travelmode = {"driving": "driving", "motorbike": "driving", "walking": "walking", "bicycle": "bicycling"}.get(mode or "")
+    if travelmode:
+        params["travelmode"] = travelmode
     return f"{BASE}/dir/?{urlencode(params, safe=',')}"
 
 

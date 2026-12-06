@@ -3,6 +3,7 @@
 // UI strings for the interface chrome. Guide replies are localized on the server.
 const UI = {
   en: {
+    welcomeHello: "Welcome!", welcomeGo: "Let's explore",
     language: "Language", origin: "Start from", send: "Send", listen: "▶ Listen", sources: "Sources",
     placeholder: "Ask about beaches, villages, food, directions or costs…", auto: "Auto-detect",
     mic: "Click to record, click again to stop", recording: "Recording… click the microphone to stop.",
@@ -25,6 +26,7 @@ const UI = {
     emptyAudio: "I didn't hear anything. Check the microphone and try again.",
   },
   el: {
+    welcomeHello: "Καλώς ήρθατε!", welcomeGo: "Ας ξεκινήσουμε",
     language: "Γλώσσα", origin: "Αφετηρία", send: "Αποστολή", listen: "▶ Ακρόαση", sources: "Πηγές",
     placeholder: "Ρωτήστε για παραλίες, χωριά, φαγητό, διαδρομές ή κόστος…", auto: "Αυτόματη ανίχνευση",
     mic: "Πατήστε για ηχογράφηση, ξανά για διακοπή", recording: "Ηχογράφηση… πατήστε το μικρόφωνο για διακοπή.",
@@ -86,6 +88,8 @@ async function loadStart() {
     $("start-title").textContent = data.title;
     const grid = $("start-topics");
     grid.replaceChildren();
+    // Always two rows across the full width, however many topics there are.
+    grid.style.setProperty("--topic-cols", String(Math.max(1, Math.ceil(data.topics.length / 2))));
     data.topics.forEach((tp) => {
       const b = document.createElement("button");
       b.type = "button";
@@ -95,6 +99,7 @@ async function loadStart() {
       icon.textContent = tp.icon;
       icon.setAttribute("aria-hidden", "true");
       const label = document.createElement("span");
+      label.className = "topic-label";
       label.textContent = tp.label;
       b.append(icon, label);
       b.addEventListener("click", () => startTopic(tp));
@@ -105,7 +110,7 @@ async function loadStart() {
 
 // --- Language flags on the start page ---
 function renderFlags() {
-  const box = $("start-flags");
+  const box = $("welcome-flags");
   box.replaceChildren();
   (state.config ? state.config.languages : []).forEach((code) => {
     const b = document.createElement("button");
@@ -129,7 +134,27 @@ function setLanguage(code) {
   try { localStorage.setItem("guide.lang", code); } catch (_) { /* storage unavailable */ }
   state.uiLang = code;
   applyUi();
-  loadStart();
+  loadStart().then(replayWelcomeText);
+}
+
+// --- First screen (flags, e-receptionist, one button) and the guide behind it ---
+function showWelcome(show) {
+  $("welcome").hidden = !show;
+  document.body.classList.toggle("welcome-mode", show);
+  if (show) { replayWelcomeText(); window.scrollTo(0, 0); }
+}
+
+function replayWelcomeText() {
+  const box = document.querySelector(".welcome-text");
+  box.classList.remove("play");
+  void box.offsetWidth;  // restart the CSS animation
+  box.classList.add("play");
+}
+
+function enterGuide() {
+  showWelcome(false);
+  showStart(true);
+  window.scrollTo(0, 0);
 }
 
 // --- New start: clears the conversation for the next guest (button, or automatically when idle) ---
@@ -149,27 +174,26 @@ function resetGuide() {
   try { localStorage.removeItem("guide.lang"); } catch (_) { /* storage unavailable */ }
   state.uiLang = (navigator.language || "en").slice(0, 2) === "el" ? "el" : "en";
   applyUi();
-  loadStart();
+  loadStart().then(replayWelcomeText);
   showStart(true);
-  window.scrollTo(0, 0);
+  showWelcome(true);
 }
 
 const idle = { last: Date.now() };
 ["pointerdown", "keydown", "touchstart", "wheel"].forEach((ev) =>
   document.addEventListener(ev, () => { idle.last = Date.now(); }, { passive: true }));
 setInterval(() => {
-  const minutes = state.config && state.config.ui ? state.config.ui.idle_reset_minutes : 5;
+  const minutes = state.config && state.config.ui ? state.config.ui.idle_reset_minutes : 3;
   if (!minutes || Date.now() - idle.last < minutes * 60000) return;
   idle.last = Date.now();
-  const atStart = !$("log").children.length && !$("start").hidden && !$("start-topics").hidden;
-  if (!atStart || $("language").value !== "auto") resetGuide();
+  // Idle anywhere but the first screen (or there with a language picked): back to the first screen.
+  if ($("welcome").hidden || $("language").value !== "auto") resetGuide();
 }, 15000);
 
 function showStart(show) {
   $("start").hidden = !show;
   $("log").hidden = show;
   if (show) {
-    $("start-intro").hidden = false;
     $("start-topics").hidden = false;
     $("start-wizard").hidden = true;
   }
@@ -184,7 +208,6 @@ function updatePrevious() {
 function openWizard() {
   $("start").hidden = false;
   $("log").hidden = true;
-  $("start-intro").hidden = true;
   $("start-topics").hidden = true;
   $("start-wizard").hidden = false;
   renderStep();
@@ -452,6 +475,7 @@ function restoreAfterOutside() {
   state.history = saved.history || [];
   state.historyStart = saved.historyStart || 0;
   state.history.forEach((h) => (h.g !== undefined ? addGuest(h.g, true) : addReply(h.r, true, h.request)));
+  showWelcome(false);
   showStart(!saved.startHidden);
   const last = $("log").lastElementChild;
   if (last) last.scrollIntoView({ block: "end" });
@@ -781,6 +805,7 @@ $("wizard-next").addEventListener("click", () => {
 $("wizard-skip").addEventListener("click", () => nextStep([]));
 $("previous").addEventListener("click", goPrevious);
 $("reset").addEventListener("click", resetGuide);
+$("welcome-go").addEventListener("click", enterGuide);
 $("home").addEventListener("click", () => {
   if ($("send").disabled) return;
   state.historyStart = state.history.length;
@@ -799,3 +824,12 @@ $("language").addEventListener("change", () => {
   if (v !== "auto") { state.uiLang = v; applyUi(); loadStart(); }
 });
 loadConfig().catch(() => setStatus(UI.en.error));
+
+// Keep the latest answer in view when the space for the conversation changes, e.g. when the on-screen
+// keyboard opens or closes (only if the guest was already at the bottom, not reading further up).
+{
+  const main = document.querySelector("main");
+  let pinned = true;
+  main.addEventListener("scroll", () => { pinned = main.scrollTop + main.clientHeight >= main.scrollHeight - 40; });
+  new ResizeObserver(() => { if (pinned && $("start").hidden) main.scrollTop = main.scrollHeight; }).observe(main);
+}

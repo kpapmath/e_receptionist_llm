@@ -472,10 +472,68 @@ sources:
     title: Volos railway station (trains to Larissa, Athens, Thessaloniki)
     kind: other
     checked_on: 2026-12-06
+  - id: skiathos-water-taxi
+    title: Skiathos Water Taxi – routes (Koukounaries to Platanias Pelion, 25 min) and contact
+    url: https://www.skiathoswatertaxi.gr/
+    kind: business
+    checked_on: 2026-12-06
+  - id: costa-kali-site
+    title: Costa Kali Beach Bar Restaurant – contact
+    url: https://costakali.gr
+    kind: business
+    checked_on: 2026-12-06
+  - id: gibraltar-restaurantguru
+    title: Restaurant Guru – Gibraltar Taverna, Milina (listed as temporarily closed)
+    url: https://restaurantguru.com/Gibraltar-Cafe-Restaurant-Milina-Pelion-Milina
+    kind: other
+    checked_on: 2026-12-06
+  - id: osm-pharmacies
+    title: OpenStreetMap – pharmacies (amenity=pharmacy) around South Pelion, with their phone tags
+    url: https://www.openstreetmap.org/
+    kind: map
+    checked_on: 2026-12-06
+  - id: vrisko-argalasti-pharmacies
+    title: vrisko.gr – pharmacies in Argalasti (Papamarkakis, Ekklisiarchi, Andreou in Promyri)
+    url: https://www.vrisko.gr/dir/farmakeia/argalasti/
+    kind: other
+    checked_on: 2026-12-06
+  - id: vrisko-milies-pharmacies
+    title: vrisko.gr – pharmacies in Milies
+    url: https://www.vrisko.gr/dir/farmakeia/milies/
+    kind: other
+    checked_on: 2026-12-06
+  - id: vrisko-trikeri-pharmacy
+    title: vrisko.gr – pharmacy in Trikeri (Dafereras)
+    url: https://www.vrisko.gr/dir-cat/farmakeytika-kai-iatrika-eidi/trikeri
+    kind: other
+    checked_on: 2026-12-06
+  - id: villa-marina-milina
+    title: Villa Marina, Milina – local information (Milina pharmacy telephone)
+    url: https://sites.google.com/view/villa-marina/information
+    kind: other
+    checked_on: 2026-12-06
+  - id: osm-bars-cafes
+    title: OpenStreetMap – bars, pubs and cafés around South Pelion (amenity=bar|pub|cafe), with their tags
+    url: https://www.openstreetmap.org/
+    kind: map
+    checked_on: 2026-12-06
+  - id: greeka-anapodo-platani
+    title: Greeka – Anapodo Platani, wine bar in Tsagarada
+    url: https://www.greeka.com/thessaly/pelion/eat-drink/bars/tsagarada/anapodo-platani/
+    kind: other
+    checked_on: 2026-12-06
+  - id: osm-food
+    title: OpenStreetMap – named restaurants, fast food and cafés in the guide area (amenity=restaurant|fast_food|cafe), with their tags
+    url: https://www.openstreetmap.org/
+    kind: map
+    checked_on: 2026-12-06
 
 places:
   - id: kritsa-portaria
     category: restaurant
+    phone: "+30 24280 99121, +30 24280 90006, +30 697 240 5836"
+    phone_source_id: kritsa-operator
+    phone_checked_on: 2026-12-06
     ratings: [{"source": "e-restaurants.gr", "value": 4.9, "count": 73, "url": "https://e-restaurants.gr/en/estiatorio/kritsa-restaurant-volos", "checked_on": "2026-12-06"}]
     name_el: Κριτσά
     name_en: Kritsa Restaurant
@@ -514,7 +572,11 @@ places:
         checked_on: 2026-12-06
         confidence: 0.9
   - id: salkimi-milies
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 1878, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.4, "count": 356, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
     category: restaurant
+    phone: "+30 24230 86010, +30 697 730 6075"
+    phone_source_id: salkimi-operator
+    phone_checked_on: 2026-12-06
     name_el: Το Σαλκίμι
     name_en: To Salkimi
     aliases:
@@ -828,6 +890,7 @@ places:
     - beach_bar
     food_source_id: leda-operator
   - id: beach-kato-gatzea
+    ratings: [{"source": "Evendo", "value": 4.2, "count": 26, "url": "https://evendo.com/locations/greece/mount-pelion/attraction/kato-gatzea-beach", "checked_on": "2026-12-06"}]
     category: beach
     name_el: Παραλία Κάτω Γατζέα
     name_en: Kato Gatzea Beach
@@ -887,6 +950,9 @@ places:
       sections: []
   - id: monk-beachouse-agioi-saranta
     category: bar
+    phone: "+30 697 570 1775, +30 698 727 4938"
+    phone_source_id: monk-agioi-saranta
+    phone_checked_on: 2026-12-06
     establishment:
       village: Makrirrachi
       municipality: Zagora–Mouresi
@@ -939,6 +1005,9 @@ places:
     source_id: monk-agioi-saranta
   - id: costa-kali-beach-bar
     category: bar
+    phone: "+30 693 898 0240"
+    phone_source_id: costa-kali-site
+    phone_checked_on: 2026-12-06
     ratings: [{"source": "TripAligner", "value": 3.8, "count": 52, "url": "https://tripaligner.com/countries/greece-2/destinations/bolos-7509/places/costa-kali-beach-bar-12786950", "checked_on": "2026-12-06"}]
     establishment:
       village: Afissos
@@ -1020,6 +1089,7 @@ places:
     source_id: sarande-discovery
 
   - id: camping-louisa
+    ratings: [{"source": "ACSI Eurocampings", "value": 8.8, "scale": 10, "count": 2, "url": "https://www.eurocampings.co.uk/greece/thessaly/platania/camping-louisa-106280/", "checked_on": "2026-12-06"}]
     category: campsite
     name_el: Κάμπινγκ Λουίζα
     name_en: Camping Louisa
@@ -1239,6 +1309,7 @@ places:
     source_id: osm
 
   - id: makrinitsa
+    ratings: [{"source": "Google, central square (via Evendo)", "value": 4.8, "count": 4795, "url": "https://evendo.com/locations/greece/volos/attraction/makrinitsa-central-square", "checked_on": "2026-12-06"}]
     category: village
     name_el: Μακρινίτσα
     name_en: Makrinitsa
@@ -1326,6 +1397,7 @@ places:
   # boat only; 150–400 m = short walk. Facilities (tavernas, sunbeds) are not recorded yet.
 
   - id: beach-agioi-saranta
+    ratings: [{"source": "Evendo", "value": 4.7, "count": 1611, "url": "https://evendo.com/locations/greece/volos/attraction/agii-saranta-beach", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: Zagora–Mouresi
@@ -1512,6 +1584,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-anavros
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.3, "count": 452, "url": "https://wanderlog.com/place/details/4230127/anavros-beach", "checked_on": "2026-12-06"}]
     category: beach
     food_nearby: [restaurant]
     food_source_id: volos-beach-food
@@ -1540,6 +1613,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-abovos
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.4, "count": 564, "url": "https://wanderlog.com/place/details/1220818/paralia-ampovos", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: South Pelion
@@ -1897,6 +1971,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-mylopotamos
+    ratings: [{"source": "Evendo", "value": 4.7, "count": 3281, "url": "https://evendo.com/locations/greece/volos/attraction/paralia-milopotamos", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: Zagora–Mouresi
@@ -1944,6 +2019,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-limionas
+    ratings: [{"source": "Google (via Evendo)", "value": 4.5, "count": 292, "url": "https://evendo.com/locations/greece/pelion/attraction/limnionas-beach", "checked_on": "2026-12-06"}]
     category: beach
     food_nearby: [restaurant]
     food_source_id: limionas-taverna
@@ -1959,6 +2035,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-damouchari
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 876, "url": "https://wanderlog.com/place/details/243568/damouchari-beach", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 138, "url": "https://wanderlog.com/place/details/243568/damouchari-beach", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: Zagora–Mouresi
@@ -2084,6 +2161,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-plaka
+    ratings: [{"source": "Google (via Evendo)", "value": 4.7, "count": 861, "url": "https://evendo.com/locations/greece/volos/attraction/plaka-beach", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: Zagora–Mouresi
@@ -2119,6 +2197,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-fakistra
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.8, "count": 1890, "url": "https://wanderlog.com/place/details/1020487/paralia-fakistra", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: Zagora–Mouresi
@@ -2161,6 +2240,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-chorevto
+    ratings: [{"source": "Google (via Evendo)", "value": 4.5, "count": 2077, "url": "https://evendo.com/locations/greece/mount-pelion/landmark/chorefto-beach", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: Zagora–Mouresi
@@ -2755,6 +2835,7 @@ places:
     source_id: osm-extract-2026-12
 
   - id: beach-agios-ioannis
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.3, "count": 447, "url": "https://wanderlog.com/place/details/1220783/paralia-agios-ioannis", "checked_on": "2026-12-06"}]
     category: beach
     beach_profile:
       municipality: Zagora–Mouresi
@@ -3142,6 +3223,9 @@ places:
 
   - id: cycle-plus-hike
     category: rental
+    phone: "+30 24210 27419, +30 694 540 5591 (WhatsApp)"
+    phone_source_id: cycle-plus-hike
+    phone_checked_on: 2026-12-06
     name_el: "Cycle+hike Hellas"
     name_en: "Cycle+hike Hellas"
     aliases: ["Cycle plus hike", "Cycle+hike", "e-bike Pelion"]
@@ -3583,14 +3667,5066 @@ places:
     name_el: Φαρμακεία Αργαλαστής
     name_en: Argalasti pharmacies
     aliases: [pharmacy Argalasti, φαρμακείο Αργαλαστή]
-    description_en: Pharmacies in the village centre. Confirm which one is on duty.
-    description_el: Φαρμακεία στο κέντρο του χωριού. Επιβεβαιώστε ποιο εφημερεύει.
+    description_en: "Two pharmacies in the village centre: Papamarkakis (central square) and Ekklisiarchi. Confirm which one is on duty."
+    description_el: "Δύο φαρμακεία στο κέντρο του χωριού: Παπαμαρκάκης (κεντρική πλατεία) και Εκκλησιάρχη. Επιβεβαιώστε ποιο εφημερεύει."
+    phone: "+30 24230 55901 (Papamarkakis), +30 24230 54590 (Ekklisiarchi)"
+    phone_source_id: vrisko-argalasti-pharmacies
+    phone_checked_on: 2026-12-06
     lat: 39.2266
     lon: 23.2192
     access_kind: centre
     review_status: unverified
     checked_on: 2026-12-06
     source_id: osm
+
+  - id: pharmacy-promyri
+    category: medical
+    # OpenStreetMap node/13226626405
+    name_el: "Φαρμακείο Προμυρίου (Ανδρέου)"
+    name_en: "Promyri pharmacy (Andreou)"
+    aliases: ["pharmacy Promyri"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24230 71171"
+    phone_source_id: vrisko-argalasti-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.19032
+    lon: 23.28677
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-milina
+    category: medical
+    # OpenStreetMap node/13226576477 (its phone tag repeats the Milies number)
+    name_el: "Φαρμακείο Μηλίνας"
+    name_en: "Milina pharmacy"
+    aliases: ["pharmacy Milina"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24230 65715"
+    phone_source_id: villa-marina-milina
+    phone_checked_on: 2026-12-06
+    lat: 39.17437
+    lon: 23.22188
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-trikeri
+    category: medical
+    # OpenStreetMap village centre (no map point found)
+    name_el: "Φαρμακείο Τρικερίου (Δαφερέρας)"
+    name_en: "Trikeri pharmacy (Dafereras)"
+    aliases: ["pharmacy Trikeri"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24230 91417"
+    phone_source_id: vrisko-trikeri-pharmacy
+    phone_checked_on: 2026-12-06
+    lat: 39.1006
+    lon: 23.0769
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: vrisko-trikeri-pharmacy
+
+  - id: pharmacy-neochori
+    category: medical
+    # OpenStreetMap node/3183783714
+    name_el: "Φαρμακείο Νεοχωρίου"
+    name_en: "Neochori pharmacy"
+    aliases: ["pharmacy Neochori"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    lat: 39.30413
+    lon: 23.22037
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-milies
+    category: medical
+    # OpenStreetMap node/13226587384
+    name_el: "Φαρμακείο Μηλεών"
+    name_en: "Milies pharmacy"
+    aliases: ["pharmacy Milies"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24230 86196"
+    phone_source_id: vrisko-milies-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.32806
+    lon: 23.15049
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-kala-nera
+    category: medical
+    # OpenStreetMap node/13226551352
+    name_el: "Φαρμακείο Καλών Νερών"
+    name_en: "Kala Nera pharmacy"
+    aliases: ["pharmacy Kala Nera"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24230 22385"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.30569
+    lon: 23.12
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-kato-gatzea
+    category: medical
+    # OpenStreetMap node/864856651
+    name_el: "Φαρμακείο Κάτω Γατζέας"
+    name_en: "Kato Gatzea pharmacy"
+    aliases: ["pharmacy Kato Gatzea"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24230 22160"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.31111
+    lon: 23.10004
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-ano-lechonia
+    category: medical
+    # OpenStreetMap node/13226711698
+    name_el: "Φαρμακείο Άνω Λεχωνίων"
+    name_en: "Ano Lechonia pharmacy"
+    aliases: ["pharmacy Ano Lechonia"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24280 93425"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.32559
+    lon: 23.05338
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-agios-vlasios
+    category: medical
+    # OpenStreetMap node/13226711697
+    name_el: "Φαρμακείο Αγίου Βλασίου"
+    name_en: "Agios Vlasios pharmacy"
+    aliases: ["pharmacy Agios Vlasios"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24280 93373"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.34075
+    lon: 23.06779
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-kato-lechonia
+    category: medical
+    # OpenStreetMap node/13226728703
+    name_el: "Φαρμακείο Κάτω Λεχωνίων"
+    name_en: "Kato Lechonia pharmacy"
+    aliases: ["pharmacy Kato Lechonia"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24280 93289"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.33067
+    lon: 23.03733
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-agria
+    category: medical
+    # OpenStreetMap node/6434188689
+    name_el: "Φαρμακεία Αγριάς (Μαγουλιανίτη & Αλεξοπούλου)"
+    name_en: "Agria pharmacies (Magoulianiti & Alexopoulou)"
+    aliases: ["pharmacy Agria"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24280 91111"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.33986
+    lon: 23.0056
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-drakia
+    category: medical
+    # OpenStreetMap node/13226711694
+    name_el: "Φαρμακείο Δράκειας"
+    name_en: "Drakia pharmacy"
+    aliases: ["pharmacy Drakia"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24280 96449"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.37474
+    lon: 23.04871
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-portaria
+    category: medical
+    # OpenStreetMap node/2631573820
+    name_el: "Φαρμακείο Πορταριάς"
+    name_en: "Portaria pharmacy"
+    aliases: ["pharmacy Portaria"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    lat: 39.3905
+    lon: 22.9988
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-tsagarada
+    category: medical
+    # OpenStreetMap node/5849575822
+    name_el: "Φαρμακείο Τσαγκαράδας"
+    name_en: "Tsagarada pharmacy"
+    aliases: ["pharmacy Tsagarada"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24260 49464"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.38803
+    lon: 23.17275
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-makrirrachi
+    category: medical
+    # OpenStreetMap node/13226685884
+    name_el: "Φαρμακείο Μακρυρράχης"
+    name_en: "Makrirrachi pharmacy"
+    aliases: ["pharmacy Makrirrachi"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24260 32100"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.42804
+    lon: 23.12422
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-zagora-samaras
+    category: medical
+    # OpenStreetMap node/13226685889
+    name_el: "Φαρμακείο Ζαγοράς (Σαμαράς)"
+    name_en: "Zagora pharmacy (Samaras)"
+    aliases: ["pharmacy Zagora"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24260 22306"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.44024
+    lon: 23.10321
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-zagora
+    category: medical
+    # OpenStreetMap node/5855865284
+    name_el: "Φαρμακείο Ζαγοράς"
+    name_en: "Zagora pharmacy"
+    aliases: ["pharmacy Zagora"]
+    description_en: "Pharmacy. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    phone: "+30 24260 22400"
+    phone_source_id: osm-pharmacies
+    phone_checked_on: 2026-12-06
+    lat: 39.44389
+    lon: 23.10293
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-skiathos-zoucha
+    category: medical
+    # OpenStreetMap node/6679458325
+    name_el: "Φαρμακείο Σκιάθου (Ζούχα-Τσούκα)"
+    name_en: "Skiathos pharmacy (Zoucha-Tsouka)"
+    aliases: ["pharmacy Skiathos"]
+    description_en: "Pharmacy on Skiathos. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο στη Σκιάθο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    lat: 39.16362
+    lon: 23.48792
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: pharmacy-skiathos-fragkou
+    category: medical
+    # OpenStreetMap node/6679458317
+    name_el: "Φαρμακείο Σκιάθου (Φράγκου)"
+    name_en: "Skiathos pharmacy (Fragkou)"
+    aliases: ["pharmacy Skiathos"]
+    description_en: "Pharmacy on Skiathos. Opening hours vary; call ahead or ask for the duty pharmacy (εφημερεύον φαρμακείο)."
+    description_el: "Φαρμακείο στη Σκιάθο. Το ωράριο διαφέρει· τηλεφωνήστε πριν ή ρωτήστε για το εφημερεύον φαρμακείο."
+    lat: 39.16341
+    lon: 23.48921
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-pharmacies
+
+  - id: agkyra-platania
+    category: cafe
+    # OpenStreetMap node/5044802744
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5044802744
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/5044802744
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Άγκυρα"
+    name_en: "Agkyra Café"
+    aliases: ["Agkyra Café", "Άγκυρα"]
+    description_en: "Café in Platania."
+    description_el: "Καφέ στην Πλατανιά."
+    lat: 39.14022
+    lon: 23.27551
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: forlida-lafkos
+    category: cafe
+    # OpenStreetMap node/5621493932
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5621493932
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/5621493932
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Καφενείο Φορλίδα"
+    name_en: "Forlida Kafeneio"
+    aliases: ["Forlida Kafeneio", "Καφενείο Φορλίδα"]
+    description_en: "Traditional kafeneio in Lafkos."
+    description_el: "Παραδοσιακό καφενείο στον Λαύκο."
+    lat: 39.17737
+    lon: 23.24646
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: ostria-milina
+    category: cafe
+    # OpenStreetMap node/5629439052
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.2, "count": 198, "url": "https://wanderlog.com/place/details/7799335/ostria-cafe-bar", "checked_on": "2026-12-06"}]
+    establishment:
+      facts:
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5629439052
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/5629439052
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "ΟΣΤΡΙΑ Coffee snack bar"
+    name_en: "Ostria Coffee Snack Bar"
+    aliases: ["Ostria Coffee Snack Bar", "ΟΣΤΡΙΑ Coffee snack bar"]
+    description_en: "Coffee shop in Milina."
+    description_el: "Καφετέρια στη Μηλίνα."
+    lat: 39.17006
+    lon: 23.21993
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: central-coffee-milina
+    category: cafe
+    # OpenStreetMap node/14105193779
+    establishment:
+      facts:
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14105193779
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/14105193779
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Central Coffee"
+    name_en: "Central Coffee"
+    aliases: ["Central Coffee"]
+    description_en: "Coffee shop in Milina."
+    description_el: "Καφετέρια στη Μηλίνα."
+    lat: 39.17385
+    lon: 23.22166
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: avra-katigiorgis
+    category: cafe
+    # OpenStreetMap node/901120397
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/901120397
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/901120397
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Καφέ Αύρα"
+    name_en: "Cafe Avra"
+    aliases: ["Cafe Avra", "Καφέ Αύρα"]
+    description_en: "Café in Katigiorgis."
+    description_el: "Καφέ στον Κατηγιώργη."
+    lat: 39.17214
+    lon: 23.34242
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: markiz-afissos
+    category: cafe
+    # OpenStreetMap node/9929135818
+    phone: "+30 24230 33212"
+    phone_source_id: osm-bars-cafes
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/9929135818
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/9929135818
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μαρκιζ Καφέ Ζαχαροπλαστείο"
+    name_en: "Markiz coffee and traditional pastry shop"
+    aliases: ["Markiz coffee and traditional pastry shop", "Μαρκιζ Καφέ Ζαχαροπλαστείο"]
+    description_en: "Café and traditional pastry shop in Afissos."
+    description_el: "Καφέ και παραδοσιακό ζαχαροπλαστείο στην Άφησσο."
+    lat: 39.27338
+    lon: 23.16352
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: sorbet-beachlife-afissos
+    category: cafe
+    # OpenStreetMap way/848075886
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/848075886
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/way/848075886
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Sorbet Beachlife"
+    name_en: "Sorbet Beachlife"
+    aliases: ["Sorbet Beachlife"]
+    description_en: "Café in Afissos."
+    description_el: "Καφέ στην Άφησσο."
+    lat: 39.28998
+    lon: 23.14341
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: nest-beach-bar-koukounaries
+    category: bar
+    # OpenStreetMap node/13133986566
+    establishment:
+      facts:
+      - attribute: category:beach_bar
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/13133986566
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/13133986566
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Nest Beach Bar"
+    name_en: "Nest Beach Bar"
+    aliases: ["Nest Beach Bar"]
+    description_en: "Beach bar at Koukounaries, Skiathos."
+    description_el: "Beach bar στις Κουκουναριές της Σκιάθου."
+    lat: 39.14683
+    lon: 23.39297
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: grace-beach-bar-koukounaries
+    category: bar
+    # OpenStreetMap node/13137555908
+    establishment:
+      facts:
+      - attribute: category:beach_bar
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/13137555908
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/13137555908
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Grace Beach Bar"
+    name_en: "Grace Beach Bar"
+    aliases: ["Grace Beach Bar"]
+    description_en: "Beach bar at Koukounaries, Skiathos."
+    description_el: "Beach bar στις Κουκουναριές της Σκιάθου."
+    lat: 39.14629
+    lon: 23.39784
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: xenia-bar-koukounaries
+    category: bar
+    # OpenStreetMap node/13134362501
+    ratings: [{"source": "Google (via Wanderlog)", "value": 2.5, "count": 183, "url": "https://wanderlog.com/place/details/11279601", "checked_on": "2026-12-06"}]
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/13134362501
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/13134362501
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Xenia Bar"
+    name_en: "Xenia Bar"
+    aliases: ["Xenia Bar"]
+    description_en: "Bar at Koukounaries, Skiathos."
+    description_el: "Μπαρ στις Κουκουναριές της Σκιάθου."
+    lat: 39.14753
+    lon: 23.39897
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: foinikas-argalasti
+    category: bar
+    # OpenStreetMap node/3043208916
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/3043208916
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/3043208916
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Φοίνικας"
+    name_en: "Foinikas"
+    aliases: ["Foinikas", "Φοίνικας"]
+    description_en: "Bar in Argalasti."
+    description_el: "Μπαρ στην Αργαλαστή."
+    lat: 39.22609
+    lon: 23.21906
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: kalogeros-argalasti
+    category: bar
+    # OpenStreetMap node/1877253677
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/1877253677
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/1877253677
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ο Καλόγερος"
+    name_en: "O Kalogeros"
+    aliases: ["O Kalogeros", "Ο Καλόγερος"]
+    description_en: "Bar in Argalasti."
+    description_el: "Μπαρ στην Αργαλαστή."
+    lat: 39.2265
+    lon: 23.21809
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: deep-green-argalasti
+    category: bar
+    # OpenStreetMap node/1877252508
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/1877252508
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/1877252508
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Deep Green"
+    name_en: "Deep Green"
+    aliases: ["Deep Green"]
+    description_en: "Bar in Argalasti."
+    description_el: "Μπαρ στην Αργαλαστή."
+    lat: 39.22903
+    lon: 23.22013
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: sunset-lefokastro
+    category: bar
+    # OpenStreetMap node/521578475
+    phone: "+30 24230 33486"
+    phone_source_id: osm-bars-cafes
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/521578475
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/521578475
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Sunset café snack bar"
+    name_en: "Sunset café snack bar"
+    aliases: ["Sunset café snack bar"]
+    description_en: "Bar in Lefokastro."
+    description_el: "Μπαρ στο Λεφόκαστρο."
+    lat: 39.24877
+    lon: 23.18226
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: piazza-trikeri
+    category: bar
+    # OpenStreetMap node/6405099580
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6405099580
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/6405099580
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Piazza coffee - bar"
+    name_en: "Piazza coffee-bar"
+    aliases: ["Piazza coffee - bar", "Piazza coffee-bar"]
+    description_en: "Bar in Trikeri."
+    description_el: "Μπαρ στο Τρίκερι."
+    lat: 39.10009
+    lon: 23.07682
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: skala-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.4, "count": 732, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.2, "count": 197, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: bar
+    # OpenStreetMap node/5854052308
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5854052308
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/5854052308
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Σκάλα"
+    name_en: "Skala"
+    aliases: ["Skala", "Σκάλα"]
+    description_en: "Bar in Tsagarada."
+    description_el: "Μπαρ στην Τσαγκαράδα."
+    lat: 39.38436
+    lon: 23.1744
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: anapodo-platani-tsagarada
+    category: bar
+    # OpenStreetMap node/5849574998
+    establishment:
+      facts:
+      - attribute: category:wine_bar
+        value: true
+        source_id: greeka-anapodo-platani
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5849574998
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/5849574998
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ανάποδο πλατάνι"
+    name_en: "Anapodo Platani"
+    aliases: ["Anapodo Platani", "Ανάποδο πλατάνι"]
+    description_en: "Wine bar in Tsagarada."
+    description_el: "Μπαρ κρασιού στην Τσαγκαράδα."
+    lat: 39.39419
+    lon: 23.18154
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: cleopatras-miramare
+    category: bar
+    # OpenStreetMap node/5864795569
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5864795569
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/5864795569
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Cleopatra's Miramare"
+    name_en: "Cleopatra's Miramare"
+    aliases: ["Cleopatra's Miramare"]
+    description_en: "Bar at Damouchari."
+    description_el: "Μπαρ στο Νταμούχαρη."
+    lat: 39.40507
+    lon: 23.18088
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: paralos-agios-ioannis
+    category: bar
+    # OpenStreetMap way/705508573
+    ratings: [{"source": "Evendo", "value": 4.5, "count": 288, "url": "https://evendo.com/locations/greece/mount-pelion/landmark/pelion-ski-centre/best-bars", "checked_on": "2026-12-06"}]
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/705508573
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/way/705508573
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Παραλος"
+    name_en: "Paralos"
+    aliases: ["Paralos", "Παραλος"]
+    description_en: "Bar at Agios Ioannis beach."
+    description_el: "Μπαρ στην παραλία του Αϊ-Γιάννη."
+    lat: 39.41759
+    lon: 23.15992
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: lychnari-agria
+    category: bar
+    # OpenStreetMap node/12136009644
+    establishment:
+      facts:
+      - attribute: category:pub
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12136009644
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/12136009644
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Λυχνάρι"
+    name_en: "Lychnari"
+    aliases: ["Lychnari", "Λυχνάρι"]
+    description_en: "Pub in Agria."
+    description_el: "Παμπ στην Αγριά."
+    lat: 39.33989
+    lon: 23.01089
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: blackbird-koukounaries
+    category: restaurant
+    # OpenStreetMap node/5924881585
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5924881585
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/5924881585
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "The Blackbird Taverna"
+    name_en: "The Blackbird Taverna"
+    aliases: ["The Blackbird Taverna"]
+    description_en: "Taverna at Koukounaries, Skiathos."
+    description_el: "Ταβέρνα στις Κουκουναριές της Σκιάθου."
+    lat: 39.14878
+    lon: 23.39188
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: barbagiannis-trikeri
+    category: restaurant
+    # OpenStreetMap node/6405099579
+    establishment:
+      facts:
+      - attribute: category:ouzeri
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:grill_house
+        value: true
+        source_id: osm-bars-cafes
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6405099579
+        source_id: osm-bars-cafes
+        url: https://www.openstreetmap.org/node/6405099579
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ουζερί Ψησταριά ο Μπαρμπαγιάννης"
+    name_en: "O Barbagiannis ouzeri-grill"
+    aliases: ["O Barbagiannis ouzeri-grill", "Ουζερί Ψησταριά ο Μπαρμπαγιάννης"]
+    description_en: "Ouzeri and grill in Trikeri."
+    description_el: "Ουζερί και ψησταριά στο Τρίκερι."
+    lat: 39.1001
+    lon: 23.0766
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-bars-cafes
+
+  - id: ta-5-platania-afetes
+    category: restaurant
+    # OpenStreetMap node/10074803517
+    phone: "+30 2423 033659"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/10074803517
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/10074803517
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Τα 5 Πλατάνια"
+    name_en: "Ta 5 Platania"
+    aliases: ["Ta 5 Platania", "Τα 5 Πλατάνια"]
+    description_en: "Greek restaurant in Afetes."
+    description_el: "Ελληνικό εστιατόριο, Αφέτες."
+    lat: 39.28248
+    lon: 23.181465
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: peliades-makrinitsa
+    category: restaurant
+    # OpenStreetMap node/10129853201
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/10129853201
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/10129853201
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Peliades"
+    name_en: "Peliades"
+    aliases: ["Peliades"]
+    description_en: "Restaurant in Makrinitsa."
+    description_el: "Εστιατόριο, Μακρινίτσα."
+    lat: 39.401947
+    lon: 22.987707
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: o-christos-agios-ioannis
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.5, "count": 792, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.4, "count": 219, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/10577202204
+    establishment:
+      facts:
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/10577202204
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/10577202204
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "O Christos"
+    name_en: "O Christos"
+    aliases: ["O Christos"]
+    description_en: "Seafood restaurant in Agios Ioannis."
+    description_el: "Εστιατόριο με θαλασσινά, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.418785
+    lon: 23.159676
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: oasis-lefokastro
+    category: restaurant
+    # OpenStreetMap node/10852647747
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/10852647747
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/10852647747
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Oasis"
+    name_en: "Oasis"
+    aliases: ["Oasis"]
+    description_en: "Restaurant in Lefokastro."
+    description_el: "Εστιατόριο, Λεφόκαστρο."
+    lat: 39.251182
+    lon: 23.180515
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: i-platia-mas-kafe-estiatorio-agios-georgios-nileias
+    category: restaurant
+    # OpenStreetMap node/10957973943
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/10957973943
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/10957973943
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Η Πλατεία μας - Καφέ Εστιατόριο"
+    name_en: "I Platia Mas"
+    aliases: ["I Platia Mas - Kafe Estiatorio", "Η Πλατεία μας - Καφέ Εστιατόριο", "I Platia Mas"]
+    description_en: "Restaurant in Agios Georgios Nileias."
+    description_el: "Εστιατόριο, Άγιος Γεώργιος Νηλείας."
+    lat: 39.342996
+    lon: 23.085221
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: naftilos-kala-nera
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1583, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 137, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/10966303723
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/10966303723
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/10966303723
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Naftilos"
+    name_en: "Naftilos"
+    aliases: ["Naftilos"]
+    description_en: "Café in Kala Nera."
+    description_el: "Καφέ, Καλά Νερά."
+    lat: 39.30409
+    lon: 23.122337
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: armonia-agios-ioannis
+    ratings: [{"source": "Evendo", "value": 4.4, "count": 514, "url": "https://evendo.com/locations/greece/pelion/best-restaurants", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/11113971958
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/11113971958
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/11113971958
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αρμονία"
+    name_en: "Armonia"
+    aliases: ["Armonia", "Αρμονία"]
+    description_en: "Restaurant in Agios Ioannis."
+    description_el: "Εστιατόριο, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.414753
+    lon: 23.164415
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: maro-agios-ioannis
+    category: cafe
+    # OpenStreetMap node/11113990918
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/11113990918
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/11113990918
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Maro"
+    name_en: "Maro"
+    aliases: ["Maro"]
+    description_en: "Café in Agios Ioannis."
+    description_el: "Καφέ, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.415307
+    lon: 23.163747
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: special-de-light-agios-ioannis
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 845, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.8, "count": 120, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/11114075122
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/11114075122
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/11114075122
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Special De Light"
+    name_en: "Special De Light"
+    aliases: ["Special De Light"]
+    description_en: "Restaurant in Agios Ioannis."
+    description_el: "Εστιατόριο, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.416285
+    lon: 23.161922
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: gialoparmeno-kato-gatzea
+    category: cafe
+    # OpenStreetMap node/11165443006
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/11165443006
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/11165443006
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Γιαλοπαρμένο"
+    name_en: "Gialoparmeno"
+    aliases: ["Gialoparmeno", "Γιαλοπαρμένο"]
+    description_en: "Café in Kato Gatzea."
+    description_el: "Καφέ, Κάτω Γατζέα."
+    lat: 39.310023
+    lon: 23.10344
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: machina-afetes
+    category: restaurant
+    # OpenStreetMap node/11632375370
+    phone: "+306982095520"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:pastry_shop
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:creperie
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:fish_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:grill_house
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:ice_cream
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:international_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/11632375370
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/11632375370
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μασίνα"
+    name_en: "Machina"
+    aliases: ["Machina", "Μασίνα"]
+    description_en: "Café and pastry shop in Afetes."
+    description_el: "Καφέ-ζαχαροπλαστείο, Αφέτες."
+    lat: 39.282613
+    lon: 23.181282
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: uzeri-i-palia-skala-papadis-agria
+    category: restaurant
+    # OpenStreetMap node/11710815016
+    establishment:
+      facts:
+      - attribute: category:ouzeri
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:fish_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/11710815016
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/11710815016
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ουζερί - Η παλιά σκάλα - ΠΑΠΑΔΗΣ"
+    name_en: "Papadis ouzeri (I Palia Skala)"
+    aliases: ["Uzeri - I Palia Skala - Papadis", "Ουζερί - Η παλιά σκάλα - ΠΑΠΑΔΗΣ", "Papadis ouzeri (I Palia Skala)"]
+    description_en: "Ouzeri in Agria."
+    description_el: "Ουζερί, Αγριά."
+    lat: 39.340088
+    lon: 23.009895
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: suvlatzidiko-to-steki-tu-nikola-agria
+    category: restaurant
+    # OpenStreetMap node/11710815018
+    establishment:
+      facts:
+      - attribute: category:souvlaki
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/11710815018
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/11710815018
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Σουβλατζίδικο - Το στέκι του Νικόλα"
+    name_en: "To Steki tou Nikola (souvlaki)"
+    aliases: ["Suvlatzidiko - To Steki Tu Nikola", "Σουβλατζίδικο - Το στέκι του Νικόλα", "To Steki tou Nikola (souvlaki)"]
+    description_en: "Souvlaki in Agria."
+    description_el: "Σουβλατζίδικο, Αγριά."
+    lat: 39.340055
+    lon: 23.010211
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: gialos-agria
+    category: restaurant
+    # OpenStreetMap node/12135974076
+    establishment:
+      facts:
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12135974076
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12135974076
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Gialos"
+    name_en: "Gialos"
+    aliases: ["Gialos"]
+    description_en: "Seafood restaurant in Agria."
+    description_el: "Εστιατόριο με θαλασσινά, Αγριά."
+    lat: 39.340006
+    lon: 23.006353
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: da-leste-agria
+    category: cafe
+    # OpenStreetMap node/12135985956
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12135985956
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12135985956
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Da Leste"
+    name_en: "Da Leste"
+    aliases: ["Da Leste"]
+    description_en: "Café in Agria."
+    description_el: "Καφέ, Αγριά."
+    lat: 39.340044
+    lon: 23.006565
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: akrogiali-agria
+    category: restaurant
+    # OpenStreetMap node/12135987141
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12135987141
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12135987141
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ακρογιάλι"
+    name_en: "Akrogiali"
+    aliases: ["Akrogiali", "Ακρογιάλι"]
+    description_en: "Greek restaurant in Agria."
+    description_el: "Ελληνικό εστιατόριο, Αγριά."
+    lat: 39.339955
+    lon: 23.010642
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-diatiriteon-agria
+    category: cafe
+    # OpenStreetMap node/12135998878
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12135998878
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12135998878
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το Διατηρητέον"
+    name_en: "To Diatiriteon"
+    aliases: ["To Diatiriteon", "Το Διατηρητέον"]
+    description_en: "Café in Agria."
+    description_el: "Καφέ, Αγριά."
+    lat: 39.340078
+    lon: 23.007583
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: potspot-hookah-agria
+    category: cafe
+    # OpenStreetMap node/12136009643
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12136009643
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12136009643
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Potspot Hookah"
+    name_en: "Potspot Hookah"
+    aliases: ["Potspot Hookah"]
+    description_en: "Café in Agria."
+    description_el: "Καφέ, Αγριά."
+    lat: 39.340084
+    lon: 23.007249
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: mikel-agria
+    category: cafe
+    # OpenStreetMap node/12136011492
+    establishment:
+      facts:
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12136011492
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12136011492
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Mikel"
+    name_en: "Mikel"
+    aliases: ["Mikel"]
+    description_en: "Coffee shop in Agria."
+    description_el: "Καφετέρια, Αγριά."
+    lat: 39.33939
+    lon: 23.011716
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: ta-gorilakia-agria
+    category: restaurant
+    # OpenStreetMap node/12136016221
+    establishment:
+      facts:
+      - attribute: category:fast_food
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12136016221
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12136016221
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Τα Γοριλάκια"
+    name_en: "Ta Gorilakia"
+    aliases: ["Ta Gorilakia", "Τα Γοριλάκια"]
+    description_en: "Fast food in Agria."
+    description_el: "Γρήγορο φαγητό, Αγριά."
+    lat: 39.338504
+    lon: 23.012392
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: mestrali-agria
+    category: restaurant
+    # OpenStreetMap node/12136020818
+    establishment:
+      facts:
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12136020818
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12136020818
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μαϊστράλι"
+    name_en: "Mestrali"
+    aliases: ["Mestrali", "Μαϊστράλι"]
+    description_en: "Seafood restaurant in Agria."
+    description_el: "Εστιατόριο με θαλασσινά, Αγριά."
+    lat: 39.338414
+    lon: 23.012469
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: poz-platanidia
+    category: restaurant
+    # OpenStreetMap node/12149328901
+    establishment:
+      facts:
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12149328901
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12149328901
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Poz"
+    name_en: "Poz"
+    aliases: ["Poz"]
+    description_en: "Coffee shop in Platanidia."
+    description_el: "Καφετέρια, Πλατανίδια."
+    lat: 39.314764
+    lon: 23.049189
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: arhodiko-portaria
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 645, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.4, "count": 175, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/12318892615
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12318892615
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12318892615
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αρχοντικό"
+    name_en: "Arhodiko"
+    aliases: ["Arhodiko", "Αρχοντικό"]
+    description_en: "Restaurant in Portaria."
+    description_el: "Εστιατόριο, Πορταριά."
+    lat: 39.390432
+    lon: 22.999542
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: balkoni-portaria
+    category: restaurant
+    # OpenStreetMap node/12320365141
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12320365141
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12320365141
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μπαλκόνι"
+    name_en: "Balkoni"
+    aliases: ["Balkoni", "Μπαλκόνι"]
+    description_en: "Restaurant in Portaria."
+    description_el: "Εστιατόριο, Πορταριά."
+    lat: 39.390876
+    lon: 22.998118
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: dekko-platanidia
+    category: cafe
+    # OpenStreetMap node/12486505671
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12486505671
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12486505671
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Dekko"
+    name_en: "Dekko"
+    aliases: ["Dekko"]
+    description_en: "Café in Platanidia."
+    description_el: "Καφέ, Πλατανίδια."
+    lat: 39.312631
+    lon: 23.053109
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: taverna-skourgias-skurgias-taverna-kato-gatzea
+    category: restaurant
+    # OpenStreetMap node/12823694101
+    establishment:
+      facts:
+      - attribute: category:traditional_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/12823694101
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/12823694101
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Taverna Skourgias \"Σκουργιάς\" ταβέρνα"
+    name_en: "Taverna Skourgias"
+    aliases: ["Taverna Skourgias \"skurgias\" Taverna", "Taverna Skourgias \"Σκουργιάς\" ταβέρνα", "Taverna Skourgias"]
+    description_en: "Taverna in Kato Gatzea."
+    description_el: "Ταβέρνα, Κάτω Γατζέα."
+    lat: 39.309217
+    lon: 23.100124
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: station-food-more-agios-dimitrios
+    category: restaurant
+    # OpenStreetMap node/13606000101
+    phone: "+30 2426 031935"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:burger
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:creperie
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:sandwich
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:fast_food
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/13606000101
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/13606000101
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Station Food & More"
+    name_en: "Station Food & More"
+    aliases: ["Station Food & More"]
+    description_en: "Burgers in Agios Dimitrios."
+    description_el: "Μπεργκεράδικο, Άγιος Δημήτριος."
+    lat: 39.416551
+    lon: 23.143969
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: cafe-sikia-kato-gatzea
+    category: cafe
+    # OpenStreetMap node/13809383100
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/13809383100
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/13809383100
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Cafe Sikia"
+    name_en: "Cafe Sikia"
+    aliases: ["Cafe Sikia"]
+    description_en: "Café in Kato Gatzea."
+    description_el: "Καφέ, Κάτω Γατζέα."
+    lat: 39.309242
+    lon: 23.109007
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: o-erotas-agios-dimitrios
+    category: restaurant
+    # OpenStreetMap node/14071004201
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14071004201
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14071004201
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ο Έρωτας"
+    name_en: "O Erotas"
+    aliases: ["O Erotas", "Ο Έρωτας"]
+    description_en: "Greek restaurant in Agios Dimitrios."
+    description_el: "Ελληνικό εστιατόριο, Άγιος Δημήτριος."
+    lat: 39.416029
+    lon: 23.146182
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: beeratis-agioi-saranta
+    category: cafe
+    # OpenStreetMap node/14087393401
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14087393401
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14087393401
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Beerατής"
+    name_en: "Beeratis"
+    aliases: ["Beeratis", "Beerατής"]
+    description_en: "Café in Agioi Saranta."
+    description_el: "Καφέ, Άγιοι Σαράντα."
+    lat: 39.441596
+    lon: 23.135225
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: psitopolion-stu-psilu-zagora
+    category: restaurant
+    # OpenStreetMap node/14094408201
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14094408201
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14094408201
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ψητοπωλείον \"στου Ψηλού\""
+    name_en: "Psitopolion \"stu Psilu\""
+    aliases: ["Psitopolion \"stu Psilu\"", "Ψητοπωλείον \"στου Ψηλού\""]
+    description_en: "Restaurant in Zagora."
+    description_el: "Εστιατόριο, Ζαγορά."
+    lat: 39.444314
+    lon: 23.102767
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-pilion-estiatorio-pistaria-kafeteria-zagora
+    category: restaurant
+    # OpenStreetMap node/14094761404
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:italian_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14094761404
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14094761404
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το Πήλιον Εστιατόριο Πισταρια Καφετέρια"
+    name_en: "To Pilion"
+    aliases: ["To Pilion Estiatorio Pistaria Kafeteria", "Το Πήλιον Εστιατόριο Πισταρια Καφετέρια", "To Pilion"]
+    description_en: "Greek restaurant in Zagora."
+    description_el: "Ελληνικό εστιατόριο, Ζαγορά."
+    lat: 39.443524
+    lon: 23.103428
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: pithari-argalasti
+    category: restaurant
+    # OpenStreetMap node/14094984909
+    establishment:
+      facts:
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14094984909
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14094984909
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "ΠΥΘΑΡΙ"
+    name_en: "Pithari"
+    aliases: ["Pithari", "ΠΥΘΑΡΙ"]
+    description_en: "Coffee shop in Argalasti."
+    description_el: "Καφετέρια, Αργαλαστή."
+    lat: 39.226505
+    lon: 23.21842
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: kafe-xenonas-thetis-vyzitsa
+    category: cafe
+    # OpenStreetMap node/14096403401
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14096403401
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14096403401
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Καφέ Ξενώνας ΘΕΤΙΣ"
+    name_en: "Kafe Xenonas Thetis"
+    aliases: ["Kafe Xenonas Thetis", "Καφέ Ξενώνας ΘΕΤΙΣ"]
+    description_en: "Café in Vyzitsa."
+    description_el: "Καφέ, Βυζίτσα."
+    lat: 39.333359
+    lon: 23.131813
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: meraki-milina
+    category: restaurant
+    # OpenStreetMap node/14097397738
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14097397738
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14097397738
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Meraki"
+    name_en: "Meraki"
+    aliases: ["Meraki"]
+    description_en: "Restaurant in Milina."
+    description_el: "Εστιατόριο, Μηλίνα."
+    lat: 39.17091
+    lon: 23.220269
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: i-orea-ammudia-agios-ioannis
+    category: restaurant
+    # OpenStreetMap node/14099388901
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14099388901
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14099388901
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Η Ωραία Αμμουδιά"
+    name_en: "I Orea Ammudia"
+    aliases: ["I Orea Ammudia", "Η Ωραία Αμμουδιά"]
+    description_en: "Restaurant in Agios Ioannis."
+    description_el: "Εστιατόριο, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.408599
+    lon: 23.168777
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: kawa-makrirrachi
+    category: cafe
+    # OpenStreetMap node/14100967321
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14100967321
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14100967321
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Kawa"
+    name_en: "Kawa"
+    aliases: ["Kawa"]
+    description_en: "Café in Makrirrachi."
+    description_el: "Καφέ, Μακρυρράχη."
+    lat: 39.423446
+    lon: 23.122656
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: cafe-souvkaki-kalamaki
+    category: restaurant
+    # OpenStreetMap node/14101041964
+    establishment:
+      facts:
+      - attribute: category:fast_food
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14101041964
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14101041964
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Cafe souvkaki"
+    name_en: "Cafe souvkaki"
+    aliases: ["Cafe souvkaki"]
+    description_en: "Fast food in Kalamaki."
+    description_el: "Γρήγορο φαγητό, Καλαμάκι."
+    lat: 39.35045
+    lon: 23.204003
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: aristos-agioi-saranta
+    category: cafe
+    # OpenStreetMap node/14101449001
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14101449001
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14101449001
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αρίστος"
+    name_en: "Aristos"
+    aliases: ["Aristos", "Αρίστος"]
+    description_en: "Café in Agioi Saranta."
+    description_el: "Καφέ, Άγιοι Σαράντα."
+    lat: 39.442043
+    lon: 23.134768
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: pame-nitsa-milina
+    category: restaurant
+    # OpenStreetMap node/14105193777
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14105193777
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14105193777
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "πάμε Νίτσα"
+    name_en: "Pame Nitsa"
+    aliases: ["Pame Nitsa", "πάμε Νίτσα"]
+    description_en: "Greek restaurant in Milina."
+    description_el: "Ελληνικό εστιατόριο, Μηλίνα."
+    lat: 39.173612
+    lon: 23.221509
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: molos-seaside-all-day-milina
+    category: restaurant
+    # OpenStreetMap node/14105193778
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14105193778
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14105193778
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "MOLOS Seaside All Day"
+    name_en: "MOLOS Seaside All Day"
+    aliases: ["MOLOS Seaside All Day"]
+    description_en: "Restaurant in Milina."
+    description_el: "Εστιατόριο, Μηλίνα."
+    lat: 39.173722
+    lon: 23.221592
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: sfidio-argalasti
+    category: restaurant
+    # OpenStreetMap node/14105919058
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14105919058
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14105919058
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "ΣΦΙΝΤΕΙΟ"
+    name_en: "Sfidio"
+    aliases: ["Sfidio", "ΣΦΙΝΤΕΙΟ"]
+    description_en: "Restaurant in Argalasti."
+    description_el: "Εστιατόριο, Αργαλαστή."
+    lat: 39.226805
+    lon: 23.218227
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: restaurant-elytis-potistika
+    category: restaurant
+    # OpenStreetMap node/14109962577
+    phone: "+30 2423 054482"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14109962577
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14109962577
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Restaurant Elytis"
+    name_en: "Restaurant Elytis"
+    aliases: ["Restaurant Elytis"]
+    description_en: "Restaurant in Potistika."
+    description_el: "Εστιατόριο, Ποτιστικά."
+    lat: 39.26534
+    lon: 23.287254
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: hayatt-agios-apostolos-o-neos
+    category: cafe
+    # OpenStreetMap node/14181068901
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/14181068901
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/14181068901
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Hayatt"
+    name_en: "Hayatt"
+    aliases: ["Hayatt"]
+    description_en: "Café in Agios Apostolos."
+    description_el: "Καφέ, Αγιος Απόστολος ο Νέος."
+    lat: 39.334044
+    lon: 23.012999
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: stefano-s-tavern-lefokastro
+    category: restaurant
+    # OpenStreetMap node/1821407372
+    establishment:
+      facts:
+      - attribute: category:traditional_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/1821407372
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/1821407372
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Stefano's tavern"
+    name_en: "Stefano's tavern"
+    aliases: ["Stefano's tavern"]
+    description_en: "Taverna in Lefokastro."
+    description_el: "Ταβέρνα, Λεφόκαστρο."
+    lat: 39.250938
+    lon: 23.180821
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: karlas-potistika
+    category: restaurant
+    # OpenStreetMap node/1865594415
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/1865594415
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/1865594415
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Karlas"
+    name_en: "Karlas"
+    aliases: ["Karlas"]
+    description_en: "Restaurant in Potistika."
+    description_el: "Εστιατόριο, Ποτιστικά."
+    lat: 39.268518
+    lon: 23.288294
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: kardamo-oinomagerion-makrinitsa
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 4549, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.4, "count": 1055, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/2623479583
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/2623479583
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/2623479583
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Kardamo Oinomagerion"
+    name_en: "Kardamo Oinomagerion"
+    aliases: ["Kardamo Oinomagerion"]
+    description_en: "Greek restaurant in Makrinitsa."
+    description_el: "Ελληνικό εστιατόριο, Μακρινίτσα."
+    lat: 39.401809
+    lon: 22.985453
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: o-diakumis-portaria
+    category: restaurant
+    # OpenStreetMap node/2623514355
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/2623514355
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/2623514355
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ο Διακουμής"
+    name_en: "O Diakumis"
+    aliases: ["O Diakumis", "Ο Διακουμής"]
+    description_en: "Restaurant in Portaria."
+    description_el: "Εστιατόριο, Πορταριά."
+    lat: 39.390423
+    lon: 22.998509
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: alkistis-portaria
+    category: cafe
+    # OpenStreetMap node/2631584074
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/2631584074
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/2631584074
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Άλκηστις"
+    name_en: "Alkistis"
+    aliases: ["Alkistis", "Άλκηστις"]
+    description_en: "Café in Portaria."
+    description_el: "Καφέ, Πορταριά."
+    lat: 39.391503
+    lon: 22.999848
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: enallax-argalasti
+    category: restaurant
+    # OpenStreetMap node/3043208917
+    establishment:
+      facts:
+      - attribute: category:fast_food
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/3043208917
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/3043208917
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Εναλλάξ"
+    name_en: "Enallax"
+    aliases: ["Enallax", "Εναλλάξ"]
+    description_en: "Fast food in Argalasti."
+    description_el: "Γρήγορο φαγητό, Αργαλαστή."
+    lat: 39.225863
+    lon: 23.219475
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: giannis-o-germanos-neochori
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 1545, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 140, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/3183783724
+    phone: "+302423055390"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/3183783724
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/3183783724
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Γιάννης ο Γερμανός"
+    name_en: "Giannis O Germanos"
+    aliases: ["Giannis O Germanos", "Γιάννης ο Γερμανός"]
+    description_en: "Greek restaurant in Neochori."
+    description_el: "Ελληνικό εστιατόριο, Νεοχώρι."
+    lat: 39.304202
+    lon: 23.220658
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: glezos-amaliapoli
+    category: cafe
+    # OpenStreetMap node/3278249914
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/3278249914
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/3278249914
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Glezos"
+    name_en: "Glezos"
+    aliases: ["Glezos"]
+    description_en: "Café in Amaliapoli."
+    description_el: "Καφέ, Αμαλιάπολη."
+    lat: 39.168138
+    lon: 22.888219
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: i-klimataria-kissos
+    category: restaurant
+    # OpenStreetMap node/3770745877
+    phone: "+30 2426 031214"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/3770745877
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/3770745877
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Η κληματαριά"
+    name_en: "I Klimataria"
+    aliases: ["I Klimataria", "Η κληματαριά"]
+    description_en: "Greek restaurant in Kissos."
+    description_el: "Ελληνικό εστιατόριο, Κισσός."
+    lat: 39.406519
+    lon: 23.131895
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: hromata-beach-bar-labinou
+    category: bar
+    # OpenStreetMap node/4305131991
+    establishment:
+      facts:
+      - attribute: category:beach_bar
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4305131991
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4305131991
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Χρώματα Beach Bar"
+    name_en: "Hromata Beach Bar"
+    aliases: ["Hromata Beach Bar", "Χρώματα Beach Bar"]
+    description_en: "Beach bar in Labinou."
+    description_el: "Beach bar, Λαμπινού."
+    lat: 39.360432
+    lon: 23.212921
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: menagia-katigiorgis
+    category: restaurant
+    # OpenStreetMap node/4326572094
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4326572094
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4326572094
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "MeNaGia"
+    name_en: "MeNaGia"
+    aliases: ["MeNaGia"]
+    description_en: "Greek restaurant in Katigiorgis."
+    description_el: "Ελληνικό εστιατόριο, Κατηγιώργης."
+    lat: 39.163843
+    lon: 23.333798
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: restaurant-aktaion-kalamos
+    category: restaurant
+    # OpenStreetMap node/432968452
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/432968452
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/432968452
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Restaurant Aktaion"
+    name_en: "Restaurant Aktaion"
+    aliases: ["Restaurant Aktaion"]
+    description_en: "Restaurant in Kalamos."
+    description_el: "Εστιατόριο, Κάλαμος."
+    lat: 39.224149
+    lon: 23.185032
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: egli-milies
+    category: restaurant
+    # OpenStreetMap node/433481764
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/433481764
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/433481764
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αίγλη"
+    name_en: "Egli"
+    aliases: ["Egli", "Αίγλη"]
+    description_en: "Restaurant in Milies."
+    description_el: "Εστιατόριο, Μηλιές."
+    lat: 39.328179
+    lon: 23.149708
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-muragio-agia-kyriaki
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.3, "count": 234, "url": "https://wanderlog.com/list/geoCategory/264040/best-seafood-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.1, "count": 41, "url": "https://wanderlog.com/list/geoCategory/264040/best-seafood-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/4394576619
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4394576619
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4394576619
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το Μουράγιο"
+    name_en: "To Muragio"
+    aliases: ["To Muragio", "Το Μουράγιο"]
+    description_en: "Restaurant in Agia Kyriaki."
+    description_el: "Εστιατόριο, Αγία Κυριακή."
+    lat: 39.092676
+    lon: 23.069106
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: palios-stathmos-milies
+    category: restaurant
+    # OpenStreetMap node/4893645119
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:sandwich
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4893645119
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4893645119
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Παλιός Σταθμός"
+    name_en: "Palios Stathmos"
+    aliases: ["Palios Stathmos", "Παλιός Σταθμός"]
+    description_en: "Greek restaurant in Milies."
+    description_el: "Ελληνικό εστιατόριο, Μηλιές."
+    lat: 39.327264
+    lon: 23.144781
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: piatsa-tsagarada
+    category: restaurant
+    # OpenStreetMap node/4904489393
+    phone: "+30 2426049878"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:italian_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4904489393
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4904489393
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "ΠΙΑΤΣΑ"
+    name_en: "Piatsa"
+    aliases: ["Piatsa", "ΠΙΑΤΣΑ"]
+    description_en: "Greek restaurant in Tsagarada."
+    description_el: "Ελληνικό εστιατόριο, Τσαγκαράδα."
+    lat: 39.376739
+    lon: 23.17923
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: hrisi-akti-platania
+    category: restaurant
+    # OpenStreetMap node/4922005494
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4922005494
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4922005494
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Χρυσή Ακτή"
+    name_en: "Hrisi Akti"
+    aliases: ["Hrisi Akti", "Χρυσή Ακτή"]
+    description_en: "Restaurant in Platania."
+    description_el: "Εστιατόριο, Πλατανιάς."
+    lat: 39.137751
+    lon: 23.264558
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: trata-o-lariseos-platania
+    category: restaurant
+    # OpenStreetMap node/4922011680
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4922011680
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4922011680
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Τράτα ο Λαρισαίος"
+    name_en: "Trata O Lariseos"
+    aliases: ["Trata O Lariseos", "Τράτα ο Λαρισαίος"]
+    description_en: "Restaurant in Platania."
+    description_el: "Εστιατόριο, Πλατανιάς."
+    lat: 39.140526
+    lon: 23.274865
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: milonas-agia-kyriaki
+    category: restaurant
+    # OpenStreetMap node/4922019867
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4922019867
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4922019867
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μυλωνάς"
+    name_en: "Milonas"
+    aliases: ["Milonas", "Μυλωνάς"]
+    description_en: "Restaurant in Agia Kyriaki."
+    description_el: "Εστιατόριο, Αγία Κυριακή."
+    lat: 39.092683
+    lon: 23.068805
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: o-kavos-agia-kyriaki
+    category: restaurant
+    # OpenStreetMap node/4922020196
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4922020196
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4922020196
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "ο κάβος"
+    name_en: "O Kavos"
+    aliases: ["O Kavos", "ο κάβος"]
+    description_en: "Restaurant in Agia Kyriaki."
+    description_el: "Εστιατόριο, Αγία Κυριακή."
+    lat: 39.092549
+    lon: 23.068007
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: sakis-milina
+    category: restaurant
+    # OpenStreetMap node/4922095639
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/4922095639
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/4922095639
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "ΣΑΚΗΣ"
+    name_en: "Sakis"
+    aliases: ["Sakis", "ΣΑΚΗΣ"]
+    description_en: "Restaurant in Milina."
+    description_el: "Εστιατόριο, Μηλίνα."
+    lat: 39.171005
+    lon: 23.220323
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: remetzo-platania
+    category: restaurant
+    # OpenStreetMap node/5044801439
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5044801439
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5044801439
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ρεμέτζο"
+    name_en: "Remetzo"
+    aliases: ["Remetzo", "Ρεμέτζο"]
+    description_en: "Restaurant in Platania."
+    description_el: "Εστιατόριο, Πλατανιάς."
+    lat: 39.140272
+    lon: 23.275457
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: taverna-angelos-kottes
+    category: restaurant
+    # OpenStreetMap node/5157109624
+    establishment:
+      facts:
+      - attribute: category:traditional_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:fish_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5157109624
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5157109624
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ψαροταβέρνα Αγγελοσ"
+    name_en: "Taverna Angelos"
+    aliases: ["Taverna Angelos", "Ψαροταβέρνα Αγγελοσ"]
+    description_en: "Taverna in Kottes."
+    description_el: "Ταβέρνα, Κόττες."
+    lat: 39.11611
+    lon: 23.101334
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: aloni-milies
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 997, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 104, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5541323327
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5541323327
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5541323327
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "ΤΟ ΑΛΩΝΙ"
+    name_en: "ALONI"
+    aliases: ["ALONI", "ΤΟ ΑΛΩΝΙ"]
+    description_en: "Greek restaurant in Milies."
+    description_el: "Ελληνικό εστιατόριο, Μηλιές."
+    lat: 39.330912
+    lon: 23.144851
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: anna-na-ena-milo-milies
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1752, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 348, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/5541323331
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5541323331
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5541323331
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Άννα να ένα μήλο"
+    name_en: "Anna Na Ena Milo"
+    aliases: ["Anna Na Ena Milo", "Άννα να ένα μήλο"]
+    description_en: "Café in Milies."
+    description_el: "Καφέ, Μηλιές."
+    lat: 39.328197
+    lon: 23.15068
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: jim-oclock-milies
+    category: cafe
+    # OpenStreetMap node/5541323332
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5541323332
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5541323332
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Jim'Oclock"
+    name_en: "Jim'Oclock"
+    aliases: ["Jim'Oclock"]
+    description_en: "Café in Milies."
+    description_el: "Καφέ, Μηλιές."
+    lat: 39.328179
+    lon: 23.15006
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: cafe-victoria-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 212, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 121, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/5607761023
+    phone: "+30 24260 49872"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:ice_cream
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:coffee_shop
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:pastry_shop
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:sandwich
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5607761023
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5607761023
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Café Victoria"
+    name_en: "Café Victoria"
+    aliases: ["Café Victoria"]
+    description_en: "Ice cream in Tsagarada."
+    description_el: "Παγωτό, Τσαγκαράδα."
+    lat: 39.404683
+    lon: 23.179783
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-kalyvi-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1204, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 445, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5612951123
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5612951123
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5612951123
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "To Kalyvi"
+    name_en: "To Kalyvi"
+    aliases: ["To Kalyvi"]
+    description_en: "Restaurant in Tsagarada."
+    description_el: "Εστιατόριο, Τσαγκαράδα."
+    lat: 39.376432
+    lon: 23.179415
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-agnadi-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.4, "count": 1516, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.2, "count": 618, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5612953723
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5612953723
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5612953723
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "To Agnadi"
+    name_en: "To Agnadi"
+    aliases: ["To Agnadi"]
+    description_en: "Restaurant in Tsagarada."
+    description_el: "Εστιατόριο, Τσαγκαράδα."
+    lat: 39.376473
+    lon: 23.179271
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: i-drosia-lafkos
+    category: restaurant
+    # OpenStreetMap node/5623136976
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5623136976
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5623136976
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Η ΔΡΟΣΙΑ"
+    name_en: "I Drosia"
+    aliases: ["I Drosia", "Η ΔΡΟΣΙΑ"]
+    description_en: "Restaurant in Lafkos."
+    description_el: "Εστιατόριο, Λαύκος."
+    lat: 39.177576
+    lon: 23.246089
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: istros-agios-apostolos-o-neos
+    category: cafe
+    # OpenStreetMap node/5661440832
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5661440832
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5661440832
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Οίστρος"
+    name_en: "Istros"
+    aliases: ["Istros", "Οίστρος"]
+    description_en: "Café in Agios Apostolos."
+    description_el: "Καφέ, Αγιος Απόστολος ο Νέος."
+    lat: 39.325187
+    lon: 23.014424
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: artemis-argalasti
+    category: restaurant
+    # OpenStreetMap node/5662912821
+    phone: "+30 2423 054682"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5662912821
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5662912821
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Artemis"
+    name_en: "Artemis"
+    aliases: ["Artemis"]
+    description_en: "Greek restaurant in Argalasti."
+    description_el: "Ελληνικό εστιατόριο, Αργαλαστή."
+    lat: 39.226375
+    lon: 23.217987
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: onar-katochori
+    category: cafe
+    # OpenStreetMap node/5821552844
+    phone: "+30 2428099301"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5821552844
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5821552844
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Όναρ"
+    name_en: "Onar"
+    aliases: ["Onar", "Όναρ"]
+    description_en: "Café in Katochori."
+    description_el: "Καφέ, Κατωχώρι."
+    lat: 39.383261
+    lon: 22.997156
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: veranda-portaria
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.5, "count": 492, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.3, "count": 66, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/5824197629
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5824197629
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5824197629
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Veranda"
+    name_en: "Veranda"
+    aliases: ["Veranda"]
+    description_en: "Café in Portaria."
+    description_el: "Καφέ, Πορταριά."
+    lat: 39.388164
+    lon: 22.99406
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: mostra-portaria
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 1317, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 215, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5824197643
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5824197643
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5824197643
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μόστρα"
+    name_en: "Mostra"
+    aliases: ["Mostra", "Μόστρα"]
+    description_en: "Restaurant in Portaria."
+    description_el: "Εστιατόριο, Πορταριά."
+    lat: 39.389928
+    lon: 22.999612
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: marea-chorefto
+    category: restaurant
+    # OpenStreetMap node/5833869385
+    phone: "+30 2426 023710"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5833869385
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5833869385
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Marea"
+    name_en: "Marea"
+    aliases: ["Marea"]
+    description_en: "Greek restaurant in Chorefto."
+    description_el: "Ελληνικό εστιατόριο, Χορευτό."
+    lat: 39.448836
+    lon: 23.12736
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: anatoli-tsagarada
+    category: restaurant
+    # OpenStreetMap node/5849546671
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5849546671
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5849546671
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ανατολή"
+    name_en: "Anatoli"
+    aliases: ["Anatoli", "Ανατολή"]
+    description_en: "Restaurant in Tsagarada."
+    description_el: "Εστιατόριο, Τσαγκαράδα."
+    lat: 39.38733
+    lon: 23.173889
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: the-lost-unicorn-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 576, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.1, "count": 253, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5849547000
+    phone: "+30 2426 049930"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5849547000
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5849547000
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "The Lost Unicorn"
+    name_en: "The Lost Unicorn"
+    aliases: ["The Lost Unicorn"]
+    description_en: "Restaurant in Tsagarada."
+    description_el: "Εστιατόριο, Τσαγκαράδα."
+    lat: 39.386576
+    lon: 23.174828
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: apalu-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1345, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.7, "count": 253, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5849574994
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5849574994
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5849574994
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Απαλού"
+    name_en: "Apalu"
+    aliases: ["Apalu", "Απαλού"]
+    description_en: "Restaurant in Tsagarada."
+    description_el: "Εστιατόριο, Τσαγκαράδα."
+    lat: 39.387676
+    lon: 23.172845
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: avli-tsagarada
+    category: restaurant
+    # OpenStreetMap node/5849575820
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5849575820
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5849575820
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αυλή"
+    name_en: "Avli"
+    aliases: ["Avli", "Αυλή"]
+    description_en: "Restaurant in Tsagarada."
+    description_el: "Εστιατόριο, Τσαγκαράδα."
+    lat: 39.387451
+    lon: 23.174104
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: agnadi-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1690, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.4, "count": 191, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/5849575821
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5849575821
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5849575821
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Agnadi"
+    name_en: "Agnadi"
+    aliases: ["Agnadi"]
+    description_en: "Café in Tsagarada."
+    description_el: "Καφέ, Τσαγκαράδα."
+    lat: 39.387921
+    lon: 23.172787
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: aleka-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.5, "count": 1481, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.1, "count": 819, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5849575825
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5849575825
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5849575825
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Aleka"
+    name_en: "Aleka"
+    aliases: ["Aleka"]
+    description_en: "Restaurant in Tsagarada."
+    description_el: "Εστιατόριο, Τσαγκαράδα."
+    lat: 39.388011
+    lon: 23.172461
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: art-cafe-tsagarada
+    category: cafe
+    # OpenStreetMap node/5854051387
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5854051387
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5854051387
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Art cafe"
+    name_en: "Art cafe"
+    aliases: ["Art cafe"]
+    description_en: "Café in Tsagarada."
+    description_el: "Καφέ, Τσαγκαράδα."
+    lat: 39.384588
+    lon: 23.17463
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: el-resto-bar-agios-ioannis
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1039, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.8, "count": 848, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5860144088
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5860144088
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5860144088
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "El Resto Bar"
+    name_en: "El Resto Bar"
+    aliases: ["El Resto Bar"]
+    description_en: "Greek restaurant in Agios Ioannis."
+    description_el: "Ελληνικό εστιατόριο, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.410345
+    lon: 23.165877
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: martha-agios-ioannis
+    category: cafe
+    # OpenStreetMap node/5866180196
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5866180196
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5866180196
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μάρθα"
+    name_en: "Martha"
+    aliases: ["Martha", "Μάρθα"]
+    description_en: "Café in Agios Ioannis."
+    description_el: "Καφέ, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.414965
+    lon: 23.164264
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-katofli-tis-ketis-katochori
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.8, "count": 1293, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 642, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/5919130855
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/5919130855
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/5919130855
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το κατώφλι της Καίτης"
+    name_en: "To Katofli Tis Ketis"
+    aliases: ["To Katofli Tis Ketis", "Το κατώφλι της Καίτης"]
+    description_en: "Restaurant in Katochori."
+    description_el: "Εστιατόριο, Κατωχώρι."
+    lat: 39.382527
+    lon: 22.996901
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: sibosio-milies
+    category: restaurant
+    # OpenStreetMap node/6193326045
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6193326045
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6193326045
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Συμπόσιο"
+    name_en: "Sibosio"
+    aliases: ["Sibosio", "Συμπόσιο"]
+    description_en: "Restaurant in Milies."
+    description_el: "Εστιατόριο, Μηλιές."
+    lat: 39.328595
+    lon: 23.149311
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: akroniro-trikeri
+    category: restaurant
+    # OpenStreetMap node/6405099581
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6405099581
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6405099581
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ακρόνειρο"
+    name_en: "Akroniro"
+    aliases: ["Akroniro", "Ακρόνειρο"]
+    description_en: "Greek restaurant in Trikeri."
+    description_el: "Ελληνικό εστιατόριο, Τρίκερι."
+    lat: 39.099917
+    lon: 23.076581
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: paradisos-neochori
+    category: restaurant
+    # OpenStreetMap node/6499199085
+    phone: "+302423058012"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6499199085
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6499199085
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Παράδεισος"
+    name_en: "Paradisos"
+    aliases: ["Paradisos", "Παράδεισος"]
+    description_en: "Restaurant in Neochori."
+    description_el: "Εστιατόριο, Νεοχώρι."
+    lat: 39.306177
+    lon: 23.217576
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: old-bridge-cafe-xorihti
+    category: cafe
+    # OpenStreetMap node/6499261787
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6499261787
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6499261787
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Παλιό Γεφύρι"
+    name_en: "Old Bridge Cafe"
+    aliases: ["Old Bridge Cafe", "Παλιό Γεφύρι"]
+    description_en: "Café in Chorychti."
+    description_el: "Καφέ, Ξορύχτι."
+    lat: 39.369087
+    lon: 23.174955
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: ki-opoy-to-pei-neochori
+    category: restaurant
+    # OpenStreetMap node/6712816259
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6712816259
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6712816259
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ki Opoy To Pei"
+    name_en: "Ki Opou To Pei"
+    aliases: ["Ki Opoy To Pei"]
+    description_en: "Greek restaurant in Neochori."
+    description_el: "Ελληνικό εστιατόριο, Νεοχώρι."
+    lat: 39.305805
+    lon: 23.218204
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: diavlos-palaio-trikeri-island
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.4, "count": 197, "url": "https://wanderlog.com/list/geoCategory/264040/best-seafood-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 3.9, "count": 48, "url": "https://wanderlog.com/list/geoCategory/264040/best-seafood-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/679935274
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/679935274
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/679935274
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Δίαυλος"
+    name_en: "Diavlos"
+    aliases: ["Diavlos", "Δίαυλος"]
+    description_en: "Greek restaurant in Palaio Trikeri island."
+    description_el: "Ελληνικό εστιατόριο, Παλαιό Τρίκερι."
+    lat: 39.154456
+    lon: 23.076595
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: cafe-del-mare-mylopotamos
+    category: cafe
+    # OpenStreetMap node/6896596148
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6896596148
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6896596148
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Cafe del Mare"
+    name_en: "Cafe del Mare"
+    aliases: ["Cafe del Mare"]
+    description_en: "Café in Mylopotamos."
+    description_el: "Καφέ, Μυλοπόταμος."
+    lat: 39.374639
+    lon: 23.20368
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: mirtillo-ano-volos
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 3051, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.4, "count": 98, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/6939649934
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6939649934
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6939649934
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μύρτιλλο"
+    name_en: "Mirtillo"
+    aliases: ["Mirtillo", "Μύρτιλλο"]
+    description_en: "Café in Ano Volos."
+    description_el: "Καφέ, Άνω Βόλος."
+    lat: 39.379512
+    lon: 22.987589
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: aeriko-makrinitsa
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.8, "count": 5720, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 1025, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/6982805086
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/6982805086
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/6982805086
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αερικό"
+    name_en: "Aeriko"
+    aliases: ["Aeriko", "Αερικό"]
+    description_en: "Café in Makrinitsa."
+    description_el: "Καφέ, Μακρινίτσα."
+    lat: 39.39628
+    lon: 22.994243
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: drosia-muresi
+    category: restaurant
+    # OpenStreetMap node/7650161113
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7650161113
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7650161113
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το πρώτο μπαλκόνι"
+    name_en: "Drosia"
+    aliases: ["Drosia", "Το πρώτο μπαλκόνι"]
+    description_en: "Greek restaurant in Mouresi."
+    description_el: "Ελληνικό εστιατόριο, Μούρεσι."
+    lat: 39.398813
+    lon: 23.158873
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: angelikon-vyzitsa
+    category: cafe
+    # OpenStreetMap node/7801865654
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7801865654
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7801865654
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αγγελικόν"
+    name_en: "Angelikon"
+    aliases: ["Angelikon", "Αγγελικόν"]
+    description_en: "Café in Vyzitsa."
+    description_el: "Καφέ, Βυζίτσα."
+    lat: 39.333703
+    lon: 23.132223
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: liostasi-milies
+    category: restaurant
+    # OpenStreetMap node/7804506076
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7804506076
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7804506076
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Λιοστάσι"
+    name_en: "Liostasi"
+    aliases: ["Liostasi", "Λιοστάσι"]
+    description_en: "Greek restaurant in Milies."
+    description_el: "Ελληνικό εστιατόριο, Μηλιές."
+    lat: 39.317575
+    lon: 23.153279
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: pinakoti-pinakoti-pinakates
+    category: restaurant
+    # OpenStreetMap node/7809657298
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7809657298
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7809657298
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Πινακωτή Πινακωτή"
+    name_en: "Pinakoti"
+    aliases: ["Pinakoti Pinakoti", "Πινακωτή Πινακωτή", "Pinakoti"]
+    description_en: "Restaurant in Pinakates."
+    description_el: "Εστιατόριο, Πινακάτες."
+    lat: 39.336542
+    lon: 23.117404
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: nostimon-imar-vyzitsa
+    category: cafe
+    # OpenStreetMap node/7813885462
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7813885462
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7813885462
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Νόστιμον Ήμαρ"
+    name_en: "Nostimon Imar"
+    aliases: ["Nostimon Imar", "Νόστιμον Ήμαρ"]
+    description_en: "Café in Vyzitsa."
+    description_el: "Καφέ, Βυζίτσα."
+    lat: 39.334039
+    lon: 23.131581
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: o-giorgaras-vyzitsa
+    category: restaurant
+    # OpenStreetMap node/7813885463
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7813885463
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7813885463
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ο Γιωργάρας"
+    name_en: "O Giorgaras"
+    aliases: ["O Giorgaras", "Ο Γιωργάρας"]
+    description_en: "Greek restaurant in Vyzitsa."
+    description_el: "Ελληνικό εστιατόριο, Βυζίτσα."
+    lat: 39.333845
+    lon: 23.131941
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: erodios-vyzitsa
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 291, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.1, "count": 17, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap node/7813946584
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7813946584
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7813946584
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ερωδιός"
+    name_en: "Erodios"
+    aliases: ["Erodios", "Ερωδιός"]
+    description_en: "Café in Vyzitsa."
+    description_el: "Καφέ, Βυζίτσα."
+    lat: 39.333662
+    lon: 23.131985
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-balkonaki-vyzitsa
+    category: restaurant
+    # OpenStreetMap node/7817713643
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7817713643
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7817713643
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το μπαλκονάκι"
+    name_en: "To Balkonaki"
+    aliases: ["To Balkonaki", "Το μπαλκονάκι"]
+    description_en: "Restaurant in Vyzitsa."
+    description_el: "Εστιατόριο, Βυζίτσα."
+    lat: 39.333918
+    lon: 23.131912
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: restaurant-karagatsi-tsagarada
+    category: restaurant
+    # OpenStreetMap node/7896414764
+    phone: "+302426049840"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:grill_house
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:fish_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7896414764
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7896414764
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Restaurant Karagatsi"
+    name_en: "Restaurant Karagatsi"
+    aliases: ["Restaurant Karagatsi"]
+    description_en: "Greek restaurant in Tsagarada."
+    description_el: "Ελληνικό εστιατόριο, Τσαγκαράδα."
+    lat: 39.404668
+    lon: 23.180015
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: central-seaside-chorefto
+    category: cafe
+    # OpenStreetMap node/7899412251
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7899412251
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7899412251
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Central Seaside"
+    name_en: "Central Seaside"
+    aliases: ["Central Seaside"]
+    description_en: "Café in Chorefto."
+    description_el: "Καφέ, Χορευτό."
+    lat: 39.453496
+    lon: 23.121494
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: platanos-beach-side-agios-ioannis
+    category: cafe
+    # OpenStreetMap node/7904838328
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7904838328
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7904838328
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Platanos Beach Side"
+    name_en: "Platanos Beach Side"
+    aliases: ["Platanos Beach Side"]
+    description_en: "Café in Agios Ioannis."
+    description_el: "Καφέ, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.409568
+    lon: 23.167807
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: akro-agios-ioannis
+    category: cafe
+    # OpenStreetMap node/7905446974
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7905446974
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7905446974
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "akro"
+    name_en: "akro"
+    aliases: ["akro"]
+    description_en: "Café in Agios Ioannis."
+    description_el: "Καφέ, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.415793
+    lon: 23.162771
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: ivas-agios-ioannis
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 369, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 142, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/7905446977
+    establishment:
+      facts:
+      - attribute: category:fast_food
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7905446977
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7905446977
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ivas"
+    name_en: "Ivas"
+    aliases: ["Ivas"]
+    description_en: "Fast food in Agios Ioannis."
+    description_el: "Γρήγορο φαγητό, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.415216
+    lon: 23.163939
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: poseidonas-agios-ioannis
+    category: restaurant
+    # OpenStreetMap node/7911230366
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/7911230366
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/7911230366
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Poseidonas"
+    name_en: "Poseidonas"
+    aliases: ["Poseidonas"]
+    description_en: "Restaurant in Agios Ioannis."
+    description_el: "Εστιατόριο, Άγιος Ιωάννης Αγίου Δημητρίου."
+    lat: 39.416636
+    lon: 23.161521
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: taverna-kritharia-kritharia
+    category: restaurant
+    # OpenStreetMap node/8247776731
+    establishment:
+      facts:
+      - attribute: category:traditional_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8247776731
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8247776731
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ταβέρνα Κριθαριά"
+    name_en: "Taverna Kritharia"
+    aliases: ["Taverna Kritharia", "Ταβέρνα Κριθαριά"]
+    description_en: "Taverna in Kritharia."
+    description_el: "Ταβέρνα, Κριθαριά."
+    lat: 39.295487
+    lon: 22.904535
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: issalos-palaio-trikeri-island
+    category: restaurant
+    # OpenStreetMap node/8850969287
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8850969287
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8850969287
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Issalos"
+    name_en: "Issalos"
+    aliases: ["Issalos"]
+    description_en: "Greek restaurant in Palaio Trikeri island."
+    description_el: "Ελληνικό εστιατόριο, Παλαιό Τρίκερι."
+    lat: 39.154274
+    lon: 23.075878
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: dianthos-chorefto
+    category: cafe
+    # OpenStreetMap node/8869433889
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8869433889
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8869433889
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Διανθος"
+    name_en: "Dianthos"
+    aliases: ["Dianthos", "Διανθος"]
+    description_en: "Café in Chorefto."
+    description_el: "Καφέ, Χορευτό."
+    lat: 39.453949
+    lon: 23.120982
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-kima-chorefto
+    ratings: [{"source": "Evendo", "value": 4.4, "count": 712, "url": "https://evendo.com/locations/greece/pelion/best-restaurants", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/8869443126
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8869443126
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8869443126
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το κύμα"
+    name_en: "To Kima"
+    aliases: ["To Kima", "Το κύμα"]
+    description_en: "Restaurant in Chorefto."
+    description_el: "Εστιατόριο, Χορευτό."
+    lat: 39.453623
+    lon: 23.121415
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: one-way-chorefto
+    category: cafe
+    # OpenStreetMap node/8869448021
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8869448021
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8869448021
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "One way"
+    name_en: "One way"
+    aliases: ["One way"]
+    description_en: "Café in Chorefto."
+    description_el: "Καφέ, Χορευτό."
+    lat: 39.45474
+    lon: 23.120567
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: o-platanos-chorefto
+    category: restaurant
+    # OpenStreetMap node/8869453120
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8869453120
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8869453120
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ο Πλάτανος"
+    name_en: "O Platanos"
+    aliases: ["O Platanos", "Ο Πλάτανος"]
+    description_en: "Restaurant in Chorefto."
+    description_el: "Εστιατόριο, Χορευτό."
+    lat: 39.454107
+    lon: 23.120835
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: sevah-chorefto
+    category: restaurant
+    # OpenStreetMap node/8869456464
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8869456464
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8869456464
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Σεβάχ"
+    name_en: "Sevah"
+    aliases: ["Sevah", "Σεβάχ"]
+    description_en: "Restaurant in Chorefto."
+    description_el: "Εστιατόριο, Χορευτό."
+    lat: 39.453909
+    lon: 23.121023
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: dia-hiron-chorefto
+    category: restaurant
+    # OpenStreetMap node/8869460727
+    establishment:
+      facts:
+      - attribute: category:souvlaki
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:fast_food
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8869460727
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8869460727
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Δια Χοιρων"
+    name_en: "Dia Hiron"
+    aliases: ["Dia Hiron", "Δια Χοιρων"]
+    description_en: "Souvlaki in Chorefto."
+    description_el: "Σουβλατζίδικο, Χορευτό."
+    lat: 39.453557
+    lon: 23.121465
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: petros-o-sogambros-chorefto
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.3, "count": 1126, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 3.8, "count": 151, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/8869509477
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8869509477
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8869509477
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Πέτρος ο Σώγαμπρος"
+    name_en: "Petros o Sogambros"
+    aliases: ["Petros o Sogambros", "Πέτρος ο Σώγαμπρος"]
+    description_en: "Restaurant in Chorefto."
+    description_el: "Εστιατόριο, Χορευτό."
+    lat: 39.453035
+    lon: 23.122152
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: arriba-afissos
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 456, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.4, "count": 117, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/8983656917
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/8983656917
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/8983656917
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Arriba"
+    name_en: "Arriba"
+    aliases: ["Arriba"]
+    description_en: "Restaurant in Afissos."
+    description_el: "Εστιατόριο, Άφησσος."
+    lat: 39.27323
+    lon: 23.163705
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: i-drosia-papadia-pinakates
+    category: restaurant
+    # OpenStreetMap node/9066589236
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/9066589236
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/9066589236
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Η Δροσιά (Παπαδιά)"
+    name_en: "I Drosia (Papadia)"
+    aliases: ["I Drosia (Papadia)", "Η Δροσιά (Παπαδιά)"]
+    description_en: "Greek restaurant in Pinakates."
+    description_el: "Ελληνικό εστιατόριο, Πινακάτες."
+    lat: 39.337709
+    lon: 23.115199
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-karnagio-agia-kiriaki-notiu-piliu-agia-kyriaki
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.9, "count": 950, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.9, "count": 139, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/9094412421
+    phone: "+306978618199"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:fish_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/9094412421
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/9094412421
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το Καρνάγιο - Αγία Κυριακή Νοτίου Πηλίου"
+    name_en: "To Karnagio (Agia Kyriaki)"
+    aliases: ["To Karnagio - Agia Kiriaki Notiu Piliu", "Το Καρνάγιο - Αγία Κυριακή Νοτίου Πηλίου", "To Karnagio (Agia Kyriaki)"]
+    description_en: "Greek restaurant in Agia Kyriaki."
+    description_el: "Ελληνικό εστιατόριο, Αγία Κυριακή."
+    lat: 39.092753
+    lon: 23.06864
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: tzimis-agria
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.4, "count": 1628, "url": "https://wanderlog.com/list/geoCategory/264040/best-seafood-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 3.9, "count": 38, "url": "https://wanderlog.com/list/geoCategory/264040/best-seafood-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap node/9116807117
+    establishment:
+      facts:
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/9116807117
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/9116807117
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Τζιμης"
+    name_en: "Tzimis"
+    aliases: ["Tzimis", "Τζιμης"]
+    description_en: "Seafood restaurant in Agria."
+    description_el: "Εστιατόριο με θαλασσινά, Αγριά."
+    lat: 39.340105
+    lon: 23.008577
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: marabou-afissos
+    category: restaurant
+    # OpenStreetMap node/9352140567
+    phone: "+302423033402"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: node/9352140567
+        source_id: osm-food
+        url: https://www.openstreetmap.org/node/9352140567
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Μαραμπογ"
+    name_en: "Marabou"
+    aliases: ["Marabou", "Μαραμπογ"]
+    description_en: "Greek restaurant in Afissos."
+    description_el: "Ελληνικό εστιατόριο, Άφησσος."
+    lat: 39.268827
+    lon: 23.166456
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: o-salos-kissos
+    category: restaurant
+    # OpenStreetMap way/1546603261
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1546603261
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1546603261
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ο Σάλος"
+    name_en: "O Salos"
+    aliases: ["O Salos", "Ο Σάλος"]
+    description_en: "Greek restaurant in Kissos."
+    description_el: "Ελληνικό εστιατόριο, Κισσός."
+    lat: 39.406425
+    lon: 23.131379
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: ta-5-f-kissos
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.5, "count": 1120, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.3, "count": 247, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/1547165595
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1547165595
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1547165595
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Τα 5 Φ"
+    name_en: "Ta 5 F"
+    aliases: ["Ta 5 F", "Τα 5 Φ"]
+    description_en: "Greek restaurant in Kissos."
+    description_el: "Ελληνικό εστιατόριο, Κισσός."
+    lat: 39.406781
+    lon: 23.131442
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: stu-sofokli-kissos
+    category: restaurant
+    # OpenStreetMap way/1548056870
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1548056870
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1548056870
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Στου Σοφοκλή"
+    name_en: "Stu Sofokli"
+    aliases: ["Stu Sofokli", "Στου Σοφοκλή"]
+    description_en: "Greek restaurant in Kissos."
+    description_el: "Ελληνικό εστιατόριο, Κισσός."
+    lat: 39.406484
+    lon: 23.131959
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: platanus-tsagarada
+    category: cafe
+    # OpenStreetMap way/1548061472
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1548061472
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1548061472
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Platanus"
+    name_en: "Platanus"
+    aliases: ["Platanus"]
+    description_en: "Greek restaurant in Tsagarada."
+    description_el: "Ελληνικό εστιατόριο, Τσαγκαράδα."
+    lat: 39.38716
+    lon: 23.17436
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-petrino-kissos
+    category: cafe
+    # OpenStreetMap way/1548145879
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1548145879
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1548145879
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "To Petrino"
+    name_en: "To Petrino"
+    aliases: ["To Petrino"]
+    description_en: "Café in Kissos."
+    description_el: "Καφέ, Κισσός."
+    lat: 39.406071
+    lon: 23.131727
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: souare-anilio
+    ratings: [{"source": "Evendo", "value": 4.9, "count": 158, "url": "https://evendo.com/locations/greece/pelion/best-restaurants", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/1548149163
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1548149163
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1548149163
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Souare"
+    name_en: "Souare"
+    aliases: ["Souare"]
+    description_en: "Restaurant in Anilio."
+    description_el: "Εστιατόριο, Ανήλιο."
+    lat: 39.418363
+    lon: 23.13463
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: ilien-zagora
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 967, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.3, "count": 76, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: cafe
+    # OpenStreetMap way/1550347933
+    phone: "+302426023577"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1550347933
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1550347933
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Υληεν"
+    name_en: "Ilien"
+    aliases: ["Ilien", "Υληεν"]
+    description_en: "Café in Zagora."
+    description_el: "Καφέ, Ζαγορά."
+    lat: 39.443856
+    lon: 23.103504
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: the-zlap-vyzitsa
+    category: restaurant
+    # OpenStreetMap way/1550356903
+    establishment:
+      facts:
+      - attribute: category:fast_food
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1550356903
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1550356903
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "The Zlap"
+    name_en: "The Zlap"
+    aliases: ["The Zlap"]
+    description_en: "Fast food in Vyzitsa."
+    description_el: "Γρήγορο φαγητό, Βυζίτσα."
+    lat: 39.333052
+    lon: 23.1324
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: to-sholarhio-kissos
+    category: cafe
+    # OpenStreetMap way/1550561728
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1550561728
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1550561728
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Το Σχολαρχείο"
+    name_en: "To Sholarhio"
+    aliases: ["To Sholarhio", "Το Σχολαρχείο"]
+    description_en: "Café in Kissos."
+    description_el: "Καφέ, Κισσός."
+    lat: 39.40607
+    lon: 23.132298
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: magisaki-potistika
+    category: restaurant
+    # OpenStreetMap way/372154629
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/372154629
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/372154629
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Magisaki"
+    name_en: "Magisaki"
+    aliases: ["Magisaki"]
+    description_en: "Greek restaurant in Potistika."
+    description_el: "Ελληνικό εστιατόριο, Ποτιστικά."
+    lat: 39.257917
+    lon: 23.294192
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: climax-potistika
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.3, "count": 666, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.2, "count": 126, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/372154630
+    establishment:
+      facts:
+      - attribute: category:international_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/372154630
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/372154630
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Climax"
+    name_en: "Climax"
+    aliases: ["Climax"]
+    description_en: "Restaurant in Potistika."
+    description_el: "Εστιατόριο, Ποτιστικά."
+    lat: 39.263801
+    lon: 23.291881
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: kripti-chorefto
+    category: cafe
+    # OpenStreetMap way/402971174
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/402971174
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/402971174
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Kripti"
+    name_en: "Kripti"
+    aliases: ["Kripti"]
+    description_en: "Café in Chorefto."
+    description_el: "Καφέ, Χορευτό."
+    lat: 39.46164
+    lon: 23.114807
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: olivetree-garden-kato-gatzea
+    category: restaurant
+    # OpenStreetMap way/514009771
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/514009771
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/514009771
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Olivetree Garden"
+    name_en: "Olivetree Garden"
+    aliases: ["Olivetree Garden"]
+    description_en: "Restaurant in Kato Gatzea."
+    description_el: "Εστιατόριο, Κάτω Γατζέα."
+    lat: 39.309624
+    lon: 23.108229
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: aggelika-fish-tavern-mylopotamos
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1339, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 336, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/517263802
+    phone: "+30 2426 049588"
+    phone_source_id: osm-food
+    phone_checked_on: 2026-12-06
+    establishment:
+      facts:
+      - attribute: category:fish_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/517263802
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/517263802
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Aggelika Fish Tavern"
+    name_en: "Aggelika Fish Tavern"
+    aliases: ["Aggelika Fish Tavern"]
+    description_en: "Fish taverna in Mylopotamos."
+    description_el: "Ψαροταβέρνα, Μυλοπόταμος."
+    lat: 39.374469
+    lon: 23.203379
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: tavern-grill-uncle-stergios-tsagarada
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.6, "count": 878, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.3, "count": 138, "url": "https://wanderlog.com/list/geoCategory/320384/best-spots-for-lunch-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/517263807
+    establishment:
+      facts:
+      - attribute: category:traditional_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/517263807
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/517263807
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ψαροταβέρνα Ψησταριά Μπαρμπα-Στέργιος"
+    name_en: "Tavern Grill Uncle Stergios"
+    aliases: ["Tavern Grill Uncle Stergios", "Ψαροταβέρνα Ψησταριά Μπαρμπα-Στέργιος"]
+    description_en: "Taverna in Tsagarada."
+    description_el: "Ταβέρνα, Τσαγκαράδα."
+    lat: 39.404676
+    lon: 23.180536
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: old-ntamouxari-tsagarada
+    category: restaurant
+    # OpenStreetMap way/517263811
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      - attribute: category:seafood_restaurant
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/517263811
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/517263811
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Old Ntamouxari"
+    name_en: "Old Ntamouxari"
+    aliases: ["Old Ntamouxari"]
+    description_en: "Greek restaurant in Tsagarada."
+    description_el: "Ελληνικό εστιατόριο, Τσαγκαράδα."
+    lat: 39.403961
+    lon: 23.180916
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: plimari-analipsi
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1379, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.5, "count": 233, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/619980754
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/619980754
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/619980754
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Πλυμάρι"
+    name_en: "Plimari"
+    aliases: ["Plimari", "Πλυμάρι"]
+    description_en: "Restaurant in Analipsi."
+    description_el: "Εστιατόριο, Ανάληψη."
+    lat: 39.470322
+    lon: 23.111141
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: niki-s-restaurant-zagora
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.5, "count": 1872, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.1, "count": 268, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/620320204
+    establishment:
+      facts:
+      - attribute: category:traditional_greek
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/620320204
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/620320204
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Niki's Restaurant"
+    name_en: "Niki's Restaurant"
+    aliases: ["Niki's Restaurant"]
+    description_en: "Greek restaurant in Zagora."
+    description_el: "Ελληνικό εστιατόριο, Ζαγορά."
+    lat: 39.448214
+    lon: 23.101208
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: kostas-fish-tavern-malaki
+    category: restaurant
+    # OpenStreetMap way/663560155
+    establishment:
+      facts:
+      - attribute: category:fish_tavern
+        value: true
+        source_id: osm-food
+        checked_on: 2026-12-06
+        confidence: 0.8
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/663560155
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/663560155
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Kostas Fish Tavern"
+    name_en: "Kostas Fish Tavern"
+    aliases: ["Kostas Fish Tavern"]
+    description_en: "Fish taverna in Malaki."
+    description_el: "Ψαροταβέρνα, Μαλάκι."
+    lat: 39.314343
+    lon: 23.068158
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: aidonofolies-potistika
+    category: restaurant
+    # OpenStreetMap way/840821459
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/840821459
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/840821459
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Αηδονοφωλιές"
+    name_en: "Aidonofolies"
+    aliases: ["Aidonofolies", "Αηδονοφωλιές"]
+    description_en: "Restaurant in Potistika."
+    description_el: "Εστιατόριο, Ποτιστικά."
+    lat: 39.264598
+    lon: 23.289968
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: ortansies-katochori
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1279, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 366, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/874836207
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/874836207
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/874836207
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Ορτανσίες"
+    name_en: "Ortansies"
+    aliases: ["Ortansies", "Ορτανσίες"]
+    description_en: "Restaurant in Katochori."
+    description_el: "Εστιατόριο, Κατωχώρι."
+    lat: 39.382269
+    lon: 23.000748
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
+
+  - id: synantisi-kissos
+    ratings: [{"source": "Google (via Wanderlog)", "value": 4.8, "count": 3829, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.7, "count": 1120, "url": "https://wanderlog.com/list/geoCategory/207696/where-to-eat-best-restaurants-in-magnesia-region", "checked_on": "2026-12-06"}]
+    category: restaurant
+    # OpenStreetMap way/1547161483 ("Η Συνάντηση"); Greek name qualified so it does not clash with Sarande's
+    establishment:
+      facts: []
+      external_ids:
+      - provider: openstreetmap
+        external_id: way/1547161483
+        source_id: osm-food
+        url: https://www.openstreetmap.org/way/1547161483
+        confidence: 0.9
+        checked_on: 2026-12-06
+    name_el: "Η Συνάντηση (Κισσός)"
+    name_en: "Synantisi (Kissos)"
+    aliases: ["Synantisi Kissos", "Συνάντηση Κισσός", "Synantisi Kissos taverna"]
+    description_en: "Restaurant in Kissos."
+    description_el: "Εστιατόριο, Κισσός."
+    lat: 39.406508
+    lon: 23.131637
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-06
+    source_id: osm-food
 
   - id: volos-hospital
     category: medical
@@ -3651,7 +8787,8 @@ places:
 
   - id: theano-platania
     category: restaurant
-    ratings: [{"source": "Google (via Restaurant Guru)", "value": 4.4, "count": 119, "url": "https://restaurantguru.com/Theano-taverna-Greece", "checked_on": "2026-12-06"}]
+    # No rating: the Restaurant Guru "Theano Taverna" listing is in a different Platania (Chalkidiki,
+    # 40.075, 23.984), checked 2026-12-06; no listing for this Pelion taverna was found.
     name_el: "Ταβέρνα Θεανώ"
     name_en: "Theano Taverna"
     aliases: ["Theano", "Θεανώ"]
@@ -3666,12 +8803,14 @@ places:
 
   - id: eleni-platania
     category: restaurant
-    ratings: [{"source": "Tripadvisor", "value": 4.4, "count": 84, "url": "https://www.tripadvisor.com/Restaurants-g4600624-Platanias_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
-    name_el: "Ταβέρνα Ελένη"
-    name_en: "Eleni Tavern"
-    aliases: ["Eleni", "Ελένη", "Taverna Eleni"]
-    description_en: "Taverna in Platania."
-    description_el: "Ταβέρνα στην Πλατανιά."
+    ratings: [{"source": "Tripadvisor (Eleni Tavern)", "value": 4.4, "count": 84, "url": "https://www.tripadvisor.com/Restaurants-g4600624-Platanias_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-06"}]
+    # Renamed from Eleni Tavern (Ταβέρνα Ελένη) to Ktima, as reported by the campsite on 2026-12-06.
+    # The id stays eleni-platania so stored journeys and links keep working.
+    name_el: "Κτήμα"
+    name_en: "Ktima"
+    aliases: ["Ktima", "Κτήμα", "Ktima Platania", "Eleni", "Ελένη", "Taverna Eleni", "Eleni Tavern", "Ταβέρνα Ελένη"]
+    description_en: "Taverna in Platania, formerly Eleni Tavern."
+    description_el: "Ταβέρνα στην Πλατανιά, πρώην Ταβέρνα Ελένη."
     lat: 39.14102
     lon: 23.27441
     access_kind: centre
@@ -3810,6 +8949,9 @@ places:
 
   - id: gibraltar-milina
     category: restaurant
+    phone: "+30 24230 65033"
+    phone_source_id: gibraltar-restaurantguru
+    phone_checked_on: 2026-12-06
     ratings: [{"source": "Restaurant Guru", "value": 4.5, "count": 88, "url": "https://restaurantguru.com/Gibraltar-Cafe-Restaurant-Milina-Pelion-Milina", "checked_on": "2026-12-06"}]
     name_el: "Ταβέρνα Γιβραλτάρ"
     name_en: "Gibraltar Taverna"
@@ -4188,6 +9330,19 @@ connections:
     summary_el: "Δεν υπάρχει τακτικό πλοίο από την Πλατανιά. Το καλοκαίρι ιδιωτικά θαλάσσια ταξί φεύγουν από το μόλο της Πλατανιάς κατόπιν συνεννόησης (και για Μικρό, Τρίκερι και νησίδα Αλάτας)· συμφωνήστε ώρα και τιμή με τον καπετάνιο. Η πιο σύντομη διαδρομή για Σκιάθο είναι από τον Κατηγιώργη, περίπου 15 λεπτά."
     review_status: unverified
     source_id: visit-platanias-info
+    checked_on: 2026-12-06
+
+  - id: sea-taxi-skiathos-water-taxi
+    mode: sea_taxi
+    operator: Skiathos Water Taxi
+    from_id: platania-village
+    to_id: skiathos
+    duration_min: 25
+    summary_en: "On request, any day, weather permitting: Koukounaries beach (Skiathos) to Platania about 25 minutes. Book by phone; also Katigiorgis, Skopelos and Alonissos."
+    summary_el: "Κατόπιν συνεννόησης, όλες τις μέρες, αν το επιτρέπει ο καιρός: παραλία Κουκουναριές (Σκιάθος) – Πλατανιά περίπου 25 λεπτά. Κράτηση τηλεφωνικά· επίσης Κατηγιώργης, Σκόπελος και Αλόννησος."
+    phone: "+30 698 020 0200"
+    review_status: unverified
+    source_id: skiathos-water-taxi
     checked_on: 2026-12-06
 
 # Events. Church feasts fall on the same date every year (annual: true); dates are

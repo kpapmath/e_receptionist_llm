@@ -6,7 +6,30 @@
   <title>Camping Louisa Guide</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
+<body class="welcome-mode">
+  <!-- First screen: language flags, the e-receptionist and one button into the guide. -->
+  <section id="welcome" class="welcome" aria-labelledby="welcome-hello">
+    <div class="welcome-sea" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div id="welcome-flags" class="flags welcome-flags" role="group" aria-label="Language"></div>
+    <div class="welcome-stage">
+      <div class="avatar-wrap">
+        <span class="avatar-halo" aria-hidden="true"></span>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/static/e-receptionist.png">
+          <img class="avatar" src="/static/e-receptionist.gif" width="195" height="200" alt="">
+        </picture>
+        <span class="avatar-shadow" aria-hidden="true"></span>
+      </div>
+      <div class="welcome-text">
+        <h2 id="welcome-hello" class="welcome-hello" data-i18n="welcomeHello">Welcome!</h2>
+        <p id="start-title" class="welcome-title"></p>
+      </div>
+    </div>
+    <button type="button" id="welcome-go" class="welcome-go">
+      <span data-i18n="welcomeGo">Let's explore</span> <span class="go-arrow" aria-hidden="true">→</span>
+    </button>
+  </section>
+
   <header>
     <div>
       <h1 id="guide-name">Camping Louisa</h1>
@@ -29,15 +52,7 @@
   </header>
 
   <main>
-    <section id="start" class="start" aria-labelledby="start-title">
-      <div id="start-flags" class="flags" role="group" aria-label="Language"></div>
-      <div id="start-intro" class="start-intro">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="/static/e-receptionist.png">
-          <img src="/static/e-receptionist.gif" width="195" height="200" alt="">
-        </picture>
-        <p id="start-title" class="start-title"></p>
-      </div>
+    <section id="start" class="start" aria-label="Topics">
       <div id="start-topics" class="start-topics"></div>
       <div id="start-wizard" class="wizard" hidden>
         <div class="wizard-head">

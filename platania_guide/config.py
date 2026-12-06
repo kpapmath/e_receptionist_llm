@@ -89,7 +89,7 @@ class MonitoringConfig(BaseModel):
 
 
 class KioskConfig(BaseModel):
-    idle_reset_minutes: float = Field(default=5, ge=0)  # 0 turns the automatic reset off
+    idle_reset_minutes: float = Field(default=3, ge=0)  # 0 turns the automatic reset off
 
 
 class AdminConfig(BaseModel):

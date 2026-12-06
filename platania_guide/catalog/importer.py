@@ -40,8 +40,14 @@ class ImportErrorList(ValueError):
 
 
 def load_catalog_file(path: Path) -> CatalogFile:
+    """The catalog YAML, plus the generated journeys in routes.yaml beside it when present."""
     with open(path, encoding="utf-8") as fh:
-        return CatalogFile.model_validate(yaml.safe_load(fh))
+        raw = yaml.safe_load(fh)
+    routes_path = path.with_name("routes.yaml")
+    if routes_path.exists() and routes_path != path:
+        with open(routes_path, encoding="utf-8") as fh:
+            raw.setdefault("routes", []).extend((yaml.safe_load(fh) or {}).get("routes", []))
+    return CatalogFile.model_validate(raw)
 
 
 def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float,
@@ -54,6 +60,8 @@ def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float,
     section_ids: set[str] = set()
     external_ids: set[tuple[str, str]] = set()
     for p in cat.places:
+        if p.phone_source_id and p.phone_source_id not in source_ids:
+            errors.append(f"{p.id}: unknown phone source {p.phone_source_id}")
         if p.establishment:
             profile = p.establishment
             if p.category not in ("restaurant", "cafe", "bar", "attraction"):
@@ -153,6 +161,9 @@ def validate(cat: CatalogFile, center: tuple[float, float], radius_m: float,
             errors.append(f"notice {n.id}: unknown source {n.source_id}")
         if n.place_id and n.place_id not in place_ids:
             errors.append(f"notice {n.id}: unknown place {n.place_id}")
+    stale = sorted({r.place_id for r in cat.routes if r.place_id not in all_place_ids})
+    if stale:  # routes.yaml is generated: a removed place leaves stale rows, which are skipped
+        report.warnings.append(f"routes for unknown places skipped (re-run scripts/compute_routes.py): {', '.join(stale)}")
     if errors:
         raise ImportErrorList("; ".join(errors))
     return report
@@ -180,8 +191,9 @@ def write_snapshot(cat: CatalogFile, out_path: Path, insights: tuple[ReviewInsig
                 " access_kind, description_el, description_en, accessibility, seasonality, review_status,"
                 " checked_on, source_id, google_rating, google_reviews, google_checked_on, getting_there_el,"
                 " getting_there_en, rental_kinds, trail_km, trail_minutes, trail_ascent_m, trail_difficulty,"
-                " trail_end_lat, trail_end_lon, trail_via_lat, trail_via_lon, trail_url, food_nearby, food_source_id)"
-                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                " trail_end_lat, trail_end_lon, trail_via_lat, trail_via_lon, trail_url, food_nearby, food_source_id,"
+                " phone, phone_source_id, phone_checked_on)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (p.id, p.category, p.name_el, p.name_en, p.lat, p.lon, p.access_lat, p.access_lon,
                  p.access_kind, p.description_el, p.description_en, p.accessibility, p.seasonality,
                  p.review_status, p.checked_on.isoformat(), p.source_id,
@@ -189,7 +201,8 @@ def write_snapshot(cat: CatalogFile, out_path: Path, insights: tuple[ReviewInsig
                  p.google_checked_on.isoformat() if retain_legacy_ratings and p.google_checked_on else None,
                  p.getting_there_el, p.getting_there_en, ",".join(p.rental_kinds), p.trail_km, p.trail_minutes,
                  p.trail_ascent_m, p.trail_difficulty, p.trail_end_lat, p.trail_end_lon, p.trail_via_lat,
-                 p.trail_via_lon, p.trail_url, ",".join(p.food_nearby), p.food_source_id),
+                 p.trail_via_lon, p.trail_url, ",".join(p.food_nearby), p.food_source_id,
+                 p.phone, p.phone_source_id, p.phone_checked_on.isoformat() if p.phone_checked_on else None),
             )
             keys: dict[str, str] = {}
             for alias in [p.name_el, p.name_en, *p.aliases]:
@@ -301,6 +314,11 @@ def write_snapshot(cat: CatalogFile, out_path: Path, insights: tuple[ReviewInsig
                  e.description_el, e.description_en, e.review_status, e.source_id, e.checked_on.isoformat()),
             )
             report.events += 1
+        known = {p.id for p in cat.places}
+        conn.executemany(
+            "INSERT OR REPLACE INTO place_routes VALUES (?,?,?,?,?,?,?,?,?,?)",
+            [(r.origin_id, r.place_id, r.mode, r.distance_km, r.duration_min, r.ascent_m, r.descent_m,
+              r.max_slope_pct, r.method, r.computed_on.isoformat()) for r in cat.routes if r.place_id in known])
         conn.executemany("INSERT INTO review_insights VALUES (?,?,?)",
                          [(r.place_id, r.expires_at.isoformat(), r.model_dump_json()) for r in insights])
         conn.commit()

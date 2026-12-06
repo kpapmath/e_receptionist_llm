@@ -134,9 +134,9 @@ admin:
   path: data/admin.json
 
 kiosk:
-  # After this many minutes without a tap or key press, the screen returns to the start page
+  # After this many minutes without a tap or key press, the screen returns to the first (welcome) page
   # for the next guest (conversation, choices and language are cleared). 0 turns it off.
-  idle_reset_minutes: 5
+  idle_reset_minutes: 3
 
 monitoring:
   # Step-by-step logs, shown live in the admin panel (⚙ → Logs) and written to a rotating file.

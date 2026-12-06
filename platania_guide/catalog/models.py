@@ -189,6 +189,11 @@ class Place(BaseModel):
     google_checked_on: date | None = None
     ratings: list[Rating] = []  # other review sites, used when there is no Google rating
     menu: list[MenuItem] = []   # menu extract, shown for restaurants, cafés and bars
+    # Contact telephone as published by a source ("+30 24230 86010, +30 697 730 6075"); needs the source
+    # and the date it was read, like every other fact.
+    phone: str | None = Field(default=None, max_length=80)
+    phone_source_id: str | None = None
+    phone_checked_on: date | None = None
 
     @property
     def has_food(self) -> bool:
@@ -208,6 +213,8 @@ class Place(BaseModel):
     def _rating_dated(self) -> "Place":
         if self.google_rating is not None and self.google_checked_on is None:
             raise ValueError(f"{self.id}: google_rating needs google_checked_on")
+        if self.phone and not (self.phone_source_id and self.phone_checked_on):
+            raise ValueError(f"{self.id}: phone needs phone_source_id and phone_checked_on")
         return self
 
     def name(self, lang: str) -> str:
@@ -338,6 +345,24 @@ class Event(BaseModel):
         return None
 
 
+TravelMode = Literal["driving", "motorbike", "bicycle", "walking", "boat"]
+
+
+class PlaceRoute(BaseModel):
+    """A precomputed journey from an origin to a place (scripts/compute_routes.py)."""
+
+    origin_id: str
+    place_id: str
+    mode: TravelMode
+    distance_km: float = Field(ge=0)
+    duration_min: float = Field(ge=0)
+    ascent_m: float | None = Field(default=None, ge=0)       # total climb along the route (terrain data)
+    descent_m: float | None = Field(default=None, ge=0)
+    max_slope_pct: float | None = Field(default=None, ge=0)  # steepest stretch, uphill or downhill
+    method: Literal["valhalla", "sea_route"] = "valhalla"
+    computed_on: date
+
+
 class CatalogFile(BaseModel):
     """Shape of a reviewed YAML snapshot passed to the importer."""
 
@@ -347,3 +372,4 @@ class CatalogFile(BaseModel):
     notices: list[Notice] = []
     connections: list[Connection] = []
     events: list[Event] = []
+    routes: list[PlaceRoute] = []  # usually from routes.yaml next to the catalog YAML

@@ -91,3 +91,13 @@ def destination_point(lat: float, lon: float, bearing_deg: float, distance_m: fl
 def within_radius(distance_m: float, radius_m: float) -> bool:
     """A destination exactly on the radius is eligible. Compared at millimetre precision."""
     return round(distance_m, 3) <= round(radius_m, 3)
+
+
+# A place this close to a catalog island point (Skiathos, Skopelos, Alonissos town) is on that island: it
+# has no road route from the mainland. Koukounaries, at the far end of Skiathos, is 8.6 km from the town
+# point; the nearest Pelion place (Katigiorgis) is 12.8 km away.
+ISLAND_RADIUS_M = 10000.0
+
+
+def on_island(lat: float, lon: float, islands: list[tuple[float, float]]) -> bool:
+    return any(geodesic_distance_m(lat, lon, ilat, ilon) <= ISLAND_RADIUS_M for ilat, ilon in islands)

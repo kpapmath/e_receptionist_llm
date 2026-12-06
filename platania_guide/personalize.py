@@ -27,10 +27,23 @@ DISTANCE_BANDS: dict[str, tuple[float, float | None]] = {
     "short_drive": (0.0, SHORT_DRIVE_KM), "30": (0.0, 30.0),
     "1_5": (1.0, 5.0), "5_15": (5.0, 15.0), "15_30": (15.0, 30.0), "30_plus": (30.0, None),
 }
+# Beaches "only on foot": distances follow walking paths and every choice is capped at a 30 km
+# round trip (15 km each way). The buttons show round-trip distances; ids are the one-way bands above.
+WALK_ROUND_TRIP_MAX_KM = 30.0
+WALK_DISTANCE_OPTIONS = ("1", "walk", "5", "10", "short_drive", "1_5", "5_15", "any")
 # beach facilities that make a beach "organised": umbrellas or sunbeds, a beach bar or canteen
 ORGANISED_FACILITIES = frozenset({"umbrellas", "sunbeds", "furniture", "equipped", "full_service",
                                   "beach_club", "resort_beach"})
 ORGANISED_FOOD = frozenset({"canteen", "beach_bar"})
+
+# "What type of establishment?": the venue types that suit each topic (catalog establishment classes).
+# Only types at least one catalog place of that topic has are offered (see followups).
+VENUE_TYPES: dict[str, tuple[str, ...]] = {
+    "restaurant": ("traditional_tavern", "seafood_restaurant", "meze_restaurant", "beachfront_restaurant",
+                   "pizzeria", "hotel_restaurant", "winery"),
+    "cafe": ("beach_cafe", "coffee_shop", "bakery"),
+    "bar": ("beach_bar", "cocktail_bar", "beach_club", "wine_bar", "nightclub", "live_music_venue"),
+}
 
 # group id -> (multiple choice?, option ids)
 GROUPS: dict[str, tuple[bool, tuple[str, ...]]] = {
@@ -54,14 +67,15 @@ GROUPS: dict[str, tuple[bool, tuple[str, ...]]] = {
     "when": (False, ("today", "tomorrow", "saturday", "sunday")),
     "party": (False, ("1", "2", "4", "6")),
     "order": (False, ("rating", "distance")),
-    "beach_vibe": (False, ("with_food", "organised", "quiet", "any")),
-    "beach_access": (False, ("car", "foot_boat", "any")),
+    # three kinds that do not overlap, so every beach is exactly one of them; "with_food" (any beach
+    # with food) is still accepted from older conversations but no longer offered
+    "beach_vibe": (False, ("organised", "taverna", "quiet", "any", "with_food")),
+    "beach_access": (False, ("car", "motorbike", "bicycle", "foot_boat", "boat", "any")),
     "beach_facility": (True, ("full_service", "equipped", "beach_club", "resort_beach", "sunbeds",
                              "umbrellas", "accessibility", "food", "family_friendly")),
     "dietary": (True, ("vegetarian", "vegan", "gluten_free")),
     "cuisine": (True, ("greek", "local_pelion", "seafood", "italian", "mediterranean")),
-    "venue_features": (True, ("traditional_tavern", "seafood_restaurant", "pizzeria", "cocktail_bar",
-                              "wine_bar", "nightclub", "live_music_venue", "beach_club", "bakery", "winery")),
+    "venue_features": (True, tuple(dict.fromkeys(o for opts in VENUE_TYPES.values() for o in opts))),
     "event_when": (False, ("soon", "summer", "any")),
 }
 # which follow-ups each kind of answer offers, in display order
@@ -70,7 +84,7 @@ FOR_TOPIC: dict[str, tuple[str, ...]] = {
     "cafe": ("distance", "order", "dietary", "venue_features"),
     "bar": ("distance", "order", "venue_features"),
     "beach": ("beach_vibe", "beach_access", "distance", "beach_facility"),
-    "trail": ("trail_length", "trail_start", "distance"),
+    "trail": ("trail_length", "trail_start"),  # "how far" makes no sense for paths: "start from here" covers it
     "activity": ("activity_type", "distance"),
     "outing": ("interests", "outing_hours", "outing_mode", "outing_distance", "outing_first_stop", "outing_stops", "when"),
     "village": ("village_type", "distance"),
@@ -124,24 +138,65 @@ def clean(prefs: dict | None) -> dict[str, list[str]]:
     return out
 
 
-def followups(topic: str, prefs: dict[str, list[str]], lang: str) -> list[dict]:
-    """The follow-up questions for this topic, with the guest's current choices marked."""
+def followups(topic: str, prefs: dict[str, list[str]], lang: str,
+              venue_types: set[str] | None = None) -> list[dict]:
+    """The follow-up questions for this topic, with the guest's current choices marked.
+
+    `venue_types`: establishment types the catalog has for this topic; "What type of establishment?"
+    offers only those (and is left out when fewer than two remain)."""
     groups = []
     for group in FOR_TOPIC.get(topic, ()):
         multi, options = GROUPS[group]
+        if group == "venue_features":
+            chosen_now = set(prefs.get(group, []))
+            options = tuple(o for o in VENUE_TYPES.get(topic, ())
+                            if venue_types is None or o in venue_types or o in chosen_now)
+            if len(options) < 2:
+                continue
+        if group == "beach_vibe":
+            options = tuple(o for o in options if o != "with_food")
         if group == "outing_distance":
             # Keep accepting "walk" in older conversations without offering it as a driving distance.
             if prefs.get("outing_mode") == ["walking"]:
                 continue
             options = (*OUTING_DISTANCE_KM, *OUTING_DISTANCE_RANGES, "any")
+        walking = group == "distance" and beach_on_foot(topic, prefs)
+        if walking:
+            options = WALK_DISTANCE_OPTIONS
         chosen = set(prefs.get(group, []))
-        groups.append({"id": group, "question": t(lang, f"fu_{group}"), "multi": multi,
-                       "options": [{"id": o, "label": option_label(lang, group, o), "selected": o in chosen}
+        groups.append({"id": group, "question": t(lang, "fu_distance_walk_question" if walking else f"fu_{group}"),
+                       "multi": multi,
+                       "options": [{"id": o, "label": option_label(lang, group, o, walking), "selected": o in chosen}
                                    for o in options]})
     return groups
 
 
-def option_label(lang: str, group: str, option: str) -> str:
+# "Getting there?" choice for beaches -> how distances are measured
+BEACH_ACCESS_MODE = {"car": "driving", "motorbike": "motorbike", "bicycle": "bicycle", "foot_boat": "walking",
+                     "boat": "boat"}
+
+
+def travel_mode(topic: str, prefs: dict[str, list[str]]) -> str:
+    """How the guest travels for this answer: driving unless they chose another way for beaches."""
+    if topic != "beach":
+        return "driving"
+    return BEACH_ACCESS_MODE.get(prefs.get("beach_access", ["any"])[0], "driving")
+
+
+def beach_on_foot(topic: str, prefs: dict[str, list[str]]) -> bool:
+    """The guest asked for beaches reached only on foot: walking distances, capped at a 30 km round trip."""
+    return topic == "beach" and prefs.get("beach_access") == ["foot_boat"]
+
+
+def option_label(lang: str, group: str, option: str, walking: bool = False) -> str:
+    if walking and group == "distance":
+        if option == "any":
+            return t(lang, "fu_distance_walk_any", km=f"{WALK_ROUND_TRIP_MAX_KM:g}")
+        low, high = DISTANCE_BANDS[option]
+        high = min(high or WALK_ROUND_TRIP_MAX_KM / 2, WALK_ROUND_TRIP_MAX_KM / 2)
+        if low:
+            return t(lang, "fu_distance_walk_range", low=f"{2 * low:g}", high=f"{2 * high:g}")
+        return t(lang, "fu_distance_walk_limit", km=f"{2 * high:g}")
     if group == "beach_facility":
         return t(lang, f"beach_attribute_{option}")
     if group in ("dietary", "cuisine", "venue_features"):
@@ -172,14 +227,15 @@ def option_label(lang: str, group: str, option: str) -> str:
 
 
 def chosen_labels(topic: str, prefs: dict[str, list[str]], lang: str) -> list[str]:
-    return [option_label(lang, g, o) for g in FOR_TOPIC.get(topic, ()) for o in prefs.get(g, [])
+    walking = beach_on_foot(topic, prefs)
+    return [option_label(lang, g, o, walking) for g in FOR_TOPIC.get(topic, ()) for o in prefs.get(g, [])
             if o != "any" and g not in ("mode", "outing_mode", "when", "party", "order")]
 
 
 _BEACH_TERMS = {
     "full_service": "full service beach|full-service beach|πληρως οργανωμενη παραλια",
     "equipped": "organized beach|organised beach|equipped beach|οργανωμενη παραλια|ausgestatteter strand|plage amenagee|spiaggia attrezzata|strand met voorzieningen|plaza z udogodnieniami|plaja amenajata|оборудван плаж|uredjena plaza|uređena plaža",
-    "beach_club": "beach club|beach bar|μπιτς μπαρ|παραλιακο μπαρ|strandclub|club de plage|club de playa|club sulla spiaggia|klub plazowy|club de plaja|плажен клуб|klub na plazi",
+    "beach_club": "beach club|strandclub|club de plage|club de playa|club sulla spiaggia|klub plazowy|club de plaja|плажен клуб|klub na plazi",
     "resort_beach": "resort beach|hotel beach|παραλια ξενοδοχειου|hotelstrand|plage d’hotel|plage d'hotel|spiaggia dell’hotel|spiaggia dell'hotel|plaza hotelowa|plaja hotelului|хотелски плаж|hotelska plaza",
     "sunbeds": "sunbed|sun lounger|ξαπλωστρ|sonnenlieg|transat|lettin|ligbed|lezak|sezlong|шезлонг|lezaljk",
     "umbrellas": "with umbrella|with parasol|ομπρελ|sonnenschirm|avec parasol|con ombrellon|met parasol|parasolem|cu umbrele|с чадър|sa suncobran",
@@ -198,7 +254,9 @@ _VENUE_TERMS = {
     "traditional_tavern": "traditional tavern|παραδοσιακη ταβερνα|taverne traditionnelle|taverna tradizionale",
     "seafood_restaurant": "seafood restaurant|fish tavern|ψαροταβερνα|fischrestaurant|restaurant de fruits de mer",
     "pizzeria": "pizzeria|πιτσαρια|pizza restaurant|pizzerie|пицария",
-    "cocktail_bar": "cocktail bar|cocktailbar|bar a cocktails|μπαρ κοκτειλ|коктейл бар|koktel bar",
+    "beach_bar": "beach bar|beachbar|μπιτσ μπαρ|μπιτς μπαρ|beach μπαρ|παραλιακο μπαρ|μπαρ στην παραλια|strandbar|bar de plage|bar sulla spiaggia|bar na plazy|bar pe plaja|плажен бар|bar na plazi",
+    "beach_cafe": "beach cafe|beach coffee|καφε στην παραλια|παραλιακο καφε|strandcafe|cafe de plage|caffe in spiaggia|strandcafe|kawiarnia na plazy|cafenea pe plaja|плажно кафене|kafic na plazi",
+    "cocktail_bar": "cocktail bar|cocktailbar|cocktails|bar a cocktails|μπαρ κοκτειλ|κοκτειλ|коктейл бар|koktel bar",
     "wine_bar": "wine bar|weinbar|bar a vin|μπαρ κρασιου|vinoteca|винен бар",
     "nightclub": "nightclub|night club|νυχτερινο κλαμπ|discotheque|discoteca|nachtclub|klub nocny|нощен клуб|nocni klub",
     "live_music_venue": "live music venue|ζωντανη μουσικη|livemusik|musique live|musica dal vivo|muzica live",
@@ -210,6 +268,11 @@ _DIET_TERMS = {
     "vegan": "vegan|veganes|veganistisch|wegansk|веган|βιγκαν|veganски",
     "gluten_free": "gluten-free|gluten free|χωρις γλουτενη|glutenfrei|sans gluten|senza glutine|glutenvrij|bezgluten|fara gluten|без глутен|bez glutena",
 }
+
+
+def venue_topic(venues: list[str]) -> str | None:
+    """The topic (bar, cafe, restaurant) a typed venue type belongs to: "beach bar" is a bar search."""
+    return next((topic for v in venues for topic, types in VENUE_TYPES.items() if v in types), None)
 
 
 def venue_terms(message: str) -> tuple[list[str], list[str]]:
@@ -254,6 +317,9 @@ def matches(p: Place, topic: str, prefs: dict[str, list[str]], km_from_guest: Ca
     groups = FOR_TOPIC.get(topic, ())
     distance = prefs.get("distance", ["any"])[0] if "distance" in groups else "any"
     band = DISTANCE_BANDS.get(distance)
+    if beach_on_foot(topic, prefs):  # walking: never more than a 30 km round trip, whatever was chosen
+        low, high = band or (0.0, None)
+        band = (low, min(high or WALK_ROUND_TRIP_MAX_KM / 2, WALK_ROUND_TRIP_MAX_KM / 2))
     if band is not None and p.category != "island":
         km = km_from_guest(p)
         low, high = band
@@ -273,13 +339,11 @@ def matches(p: Place, topic: str, prefs: dict[str, list[str]], km_from_guest: Ca
     if vibe != "any":
         org = is_organised(p, set()) if organised is None else organised(p)
         if (vibe == "with_food" and not p.has_food) or (vibe == "organised" and not org) or (
-                vibe == "quiet" and (p.has_food or org)):
+                vibe == "taverna" and (org or not p.has_food)) or (vibe == "quiet" and (p.has_food or org)):
             return False
     if "beach_access" in groups and prefs.get("beach_access", ["any"])[0] != "any":
         choice = prefs["beach_access"][0]
-        if choice == "car" and _has(p, "no_road"):
-            return False
-        if choice == "foot_boat" and not (_has(p, "no_road") or _has(p, "short_walk")):
+        if choice in ("car", "motorbike", "bicycle") and _has(p, "no_road"):
             return False
     for key in ("village_type", "medical_need"):
         choice = prefs.get(key, ["any"])[0] if key in groups else "any"

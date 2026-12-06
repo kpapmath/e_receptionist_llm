@@ -15,8 +15,8 @@ from .db import LATEST_VERSION, connect_ro
 from .establishments import EstablishmentProfile
 from .food import link_food
 from .review_analytics import ReviewInsight
-from .models import (Connection, Event, MenuItem, Notice, OpeningHours, Photo, Place, Price, Rating, Source,
-                     Timetable)
+from .models import (Connection, Event, MenuItem, Notice, OpeningHours, Photo, Place, PlaceRoute, Price, Rating,
+                     Source, Timetable)
 
 
 @dataclass(frozen=True)
@@ -36,6 +36,7 @@ class Catalog(Protocol):
     def connections(self) -> list[Connection]: ...
     def events(self) -> list[Event]: ...
     def snapshot_date(self) -> str | None: ...
+    def route(self, origin_id: str, place_id: str, mode: str) -> PlaceRoute | None: ...
 
 
 class SqliteCatalog:
@@ -44,7 +45,7 @@ class SqliteCatalog:
         self._conn = connect_ro(path)
         self._lock = threading.Lock()
         version = self._conn.execute("PRAGMA user_version").fetchone()[0]
-        if version not in (13, 14, LATEST_VERSION):
+        if version not in (13, 14, 15, 16, LATEST_VERSION):
             raise RuntimeError(f"Catalog schema v{version}, app expects v{LATEST_VERSION}. Rebuild the catalog.")
         self._places = self._load_places()
         if version >= 14:
@@ -54,6 +55,8 @@ class SqliteCatalog:
         self._alias_keys = self._load_aliases()
         self._connections = self._load_connections()
         self._events = [Event.model_validate(dict(r)) for r in self._rows("SELECT * FROM events ORDER BY start, id")]
+        self._routes = {(r["origin_id"], r["place_id"], r["mode"]): PlaceRoute.model_validate(dict(r))
+                        for r in self._rows("SELECT * FROM place_routes")} if version >= 16 else {}
 
     # -- loading -----------------------------------------------------------
     def _rows(self, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
@@ -227,3 +230,7 @@ class SqliteCatalog:
     def snapshot_date(self) -> str | None:
         rows = self._rows("SELECT value FROM meta WHERE key = 'snapshot_date'")
         return rows[0]["value"] if rows else None
+
+    def route(self, origin_id: str, place_id: str, mode: str) -> PlaceRoute | None:
+        """The precomputed journey from an origin to a place for one way of travelling, if any."""
+        return self._routes.get((origin_id, place_id, mode))

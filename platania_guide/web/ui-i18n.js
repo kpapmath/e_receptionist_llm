@@ -4,6 +4,7 @@
 // Guide replies are translated on the server (platania_guide/locales/*.json).
 const UI_EXTRA = {
   de: {
+    welcomeHello: "Willkommen!", welcomeGo: "Los geht's",
     closePopup: "✕ Schließen",
     photoLoading: "Foto wird geladen…", morePhotos: "▦ Weitere Fotos",
     backToGuide: "← Zurück zum Guide",
@@ -29,6 +30,7 @@ const UI_EXTRA = {
     emptyAudio: "Ich habe nichts gehört. Prüfen Sie das Mikrofon und versuchen Sie es erneut.",
   },
   fr: {
+    welcomeHello: "Bienvenue !", welcomeGo: "C'est parti",
     closePopup: "✕ Fermer",
     photoLoading: "Chargement de la photo…", morePhotos: "▦ Plus de photos",
     backToGuide: "← Retour au guide",
@@ -54,6 +56,7 @@ const UI_EXTRA = {
     emptyAudio: "Je n'ai rien entendu. Vérifiez le micro et réessayez.",
   },
   it: {
+    welcomeHello: "Benvenuti!", welcomeGo: "Iniziamo",
     closePopup: "✕ Chiudi",
     photoLoading: "Caricamento foto…", morePhotos: "▦ Altre foto",
     backToGuide: "← Torna alla guida",
@@ -79,6 +82,7 @@ const UI_EXTRA = {
     emptyAudio: "Non ho sentito nulla. Controlla il microfono e riprova.",
   },
   nl: {
+    welcomeHello: "Welkom!", welcomeGo: "Aan de slag",
     closePopup: "✕ Sluiten",
     photoLoading: "Foto laden…", morePhotos: "▦ Meer foto's",
     backToGuide: "← Terug naar de gids",
@@ -104,6 +108,7 @@ const UI_EXTRA = {
     emptyAudio: "Ik hoorde niets. Controleer de microfoon en probeer opnieuw.",
   },
   pl: {
+    welcomeHello: "Witamy!", welcomeGo: "Zaczynajmy",
     closePopup: "✕ Zamknij",
     photoLoading: "Ładowanie zdjęcia…", morePhotos: "▦ Więcej zdjęć",
     backToGuide: "← Powrót do przewodnika",
@@ -129,6 +134,7 @@ const UI_EXTRA = {
     emptyAudio: "Nic nie usłyszałem. Sprawdź mikrofon i spróbuj ponownie.",
   },
   ro: {
+    welcomeHello: "Bun venit!", welcomeGo: "Să începem",
     closePopup: "✕ Închide",
     photoLoading: "Se încarcă fotografia…", morePhotos: "▦ Mai multe fotografii",
     backToGuide: "← Înapoi la ghid",
@@ -154,6 +160,7 @@ const UI_EXTRA = {
     emptyAudio: "Nu am auzit nimic. Verificați microfonul și încercați din nou.",
   },
   bg: {
+    welcomeHello: "Добре дошли!", welcomeGo: "Да започваме",
     closePopup: "✕ Затвори",
     photoLoading: "Зареждане на снимката…", morePhotos: "▦ Още снимки",
     backToGuide: "← Обратно към гида",
@@ -179,6 +186,7 @@ const UI_EXTRA = {
     emptyAudio: "Не чух нищо. Проверете микрофона и опитайте отново.",
   },
   sr: {
+    welcomeHello: "Dobro došli!", welcomeGo: "Hajde da počnemo",
     closePopup: "✕ Zatvori",
     photoLoading: "Učitavanje fotografije…", morePhotos: "▦ Još fotografija",
     backToGuide: "← Nazad na vodič",

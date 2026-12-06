@@ -27,7 +27,7 @@ def test_password_hash_roundtrip():
 
 def test_default_is_latest_answer_only(app_client):
     client, _ = app_client
-    assert client.get("/api/config").json()["ui"] == {"show_all_answers": False, "idle_reset_minutes": 5}
+    assert client.get("/api/config").json()["ui"] == {"show_all_answers": False, "idle_reset_minutes": 3}
 
 
 def test_login_needs_a_password_to_be_set(app_client):

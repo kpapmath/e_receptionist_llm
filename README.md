@@ -31,6 +31,7 @@ Qwen3 4B runs locally through llama.cpp and extracts structured request fields. 
 - [Visitor policy and model prompt](docs/platania_local_ai_guide_prompt.md) for the application and model responsibilities.
 - [Release checklist](docs/release-checklist.md) and [implementation roadmap](docs/platania_local_ai_implementation_plan.md) for remaining verification and future work.
 - [Email results plan](docs/email-results-plan.md) for the proposed "email me this" feature (not built yet).
+- [Prompts to recreate the project](docs/prompts/README.md): staged prompts for rebuilding the guide with an AI coding assistant.
 
 ## Project layout
 

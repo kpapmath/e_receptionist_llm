@@ -47,6 +47,7 @@ function updateKeyboardLanguage(language) {
     { key: "backspace", text: "⌫", label: backspace },
   ];
   const keys = rows.map((row) => Array.from(row, (char) => ({ key: char, text: char })));
+  keyboard.style.setProperty("--kb-rows", String(rows.length + 1)); // key text sized to fit the row height
   keyboard.replaceChildren(...[...keys, controls].map((row) => {
     const element = document.createElement("div");
     element.className = "keyboard-row";

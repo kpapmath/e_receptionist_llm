@@ -103,3 +103,29 @@ def test_snapshot_includes_review_site_ratings_by_default(tmp_path):
                   allow_unverified=True)
     with sqlite3.connect(path) as db:
         assert db.execute("SELECT COUNT(*) FROM place_ratings").fetchone()[0] > 0
+
+
+def test_bar_searches(tmp_path, router):
+    path = tmp_path / "bars.sqlite"
+    write_snapshot(load_catalog_file(SEED), path)
+    catalog = SqliteCatalog(path)
+    extractor = RuleBasedExtractor(lambda msg: [(m.alias, m.place.id) for m in catalog.find_by_name(msg)])
+    guide = Guide(get_settings(), catalog, extractor, router, today=lambda: TODAY)
+    for message, language in (("beach bar", "en"), ("μπιτς μπαρ", "el")):  # a bar type, not a beach search
+        reply = guide.chat(ChatRequest(message=message, language=language))
+        assert reply.places and all(p["category"] == "bar" for p in reply.places), message
+    drink = guide.chat(ChatRequest(message="Where can I have a drink?"))
+    assert drink.kind == "answer" and drink.places and all(p["category"] == "bar" for p in drink.places)
+    club = guide.chat(ChatRequest(message="nightclub"))  # none documented: all bars, with a note
+    assert club.kind == "answer" and club.places and "No nightclub is listed yet" in club.text
+
+
+def test_beach_rating_is_shown(tmp_path, router):
+    path = tmp_path / "rated.sqlite"
+    write_snapshot(load_catalog_file(SEED), path)
+    catalog = SqliteCatalog(path)
+    extractor = RuleBasedExtractor(lambda msg: [(m.alias, m.place.id) for m in catalog.find_by_name(msg)])
+    guide = Guide(get_settings(), catalog, extractor, router, today=lambda: TODAY)
+    reply = guide.chat(ChatRequest(message="Tell me about Fakistra beach"))
+    assert "★ 4.8 on Google (via Wanderlog)" in reply.text
+    assert "no rating yet" not in guide.chat(ChatRequest(message="Tell me about Lafkos")).text  # unrated villages stay quiet

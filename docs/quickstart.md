@@ -18,7 +18,7 @@ The YAML seed and its SQLite build are for development. Use the reviewed-catalog
 ## Add model, routes, and voice
 
 1. Install the local runtimes and download their data using the [Ubuntu guide](setup-ubuntu.md) or [macOS guide](setup-macos.md). Install and start Docker if you use the bundled Valhalla workflow.
-2. Run `scripts/valhalla.sh build` once while online to build routing tiles. Retain the local image and tiles for offline starts.
+2. Run `scripts/valhalla.sh build` once while online to build routing tiles, and `scripts/valhalla.sh elevation` for the terrain data used for cycling climbs and boat routes. Retain the local image and tiles for offline starts. Then run `.venv/bin/python scripts/compute_routes.py` and rebuild the catalog to store journeys from the camp.
 3. Start the model and router, then the guide. If the guide was started earlier, restart it after updating its catalog or settings.
 
 ```bash
@@ -53,7 +53,7 @@ Run one desktop command at a time. The desktop launcher starts its own app serve
 - **Voice.** Click the microphone to start and click again to stop. Review or edit the transcript before sending. To enable **Listen**, set `speech.tts.backend: auto` and install the relevant system voice. Replies appear in text.
 - **Directions.** Camping Louisa is the default origin. For regular directions you can choose a different start. The search area stays centred on Platania. Google Maps and additional photo searches need internet access when opened.
 - **Plan your day.** Choose interests, day, 2–10 hours, and one to four stops. The itinerary starts and finishes at Camping Louisa. Driving plans offer limits of up to 5, 10, 15, 20, 30, 40, 50, or 60 km from camp to a stop, bands of 5–15, 15–30, or 30–60 km, or any distance within the guide area. Walking skips that question. Set a separate first-leg maximum of 1, 2, 5, 10, 15, 20, 30, or 45 km, or use the trip limit. The answer lists each route leg and return, and **Try another plan** varies suitable stops. Check boat connections separately for island ideas.
-- **Follow-ups.** Use the buttons to adjust choices, expand the search or a place description, or page through results. Distance buttons offer "up to" limits (1–30 km) and from–to bands (1–5, 5–15, 15–30 km, over 30 km). For beaches, "What kind of beach?" separates beaches with establishments, organised beaches (umbrellas, sunbeds, beach bar or canteen) and quiet ones. Short replies such as “by car” or “for 4 people” can refer to a recently resolved place. Use **New start** to clear the session.
+- **Follow-ups.** Use the buttons to adjust choices, expand the search or a place description, or page through results. Distance buttons offer "up to" limits (1–30 km) and from–to bands (1–5, 5–15, 15–30 km, over 30 km). For beaches, "What kind of beach do you prefer?" offers organised (sunbeds, umbrellas or a beach bar), natural with a taverna nearby, or quiet and natural with no facilities; each beach is exactly one of these. **Getting there?** offers car, motorbike, bicycle, on foot and boat. Bicycle answers show the total climb and the steepest stretch; on foot uses walking paths with round-trip choices capped at 30 km and advice on water, clothing and footwear; boat lists beaches reachable by sea taxi from the Platania jetty. Short replies such as “by car” or “for 4 people” can refer to a recently resolved place. Use **New start** to clear the session.
 
 ## Common tasks
 
