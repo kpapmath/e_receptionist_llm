@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 Lang = Literal["el", "en", "de", "fr", "it", "nl", "pl", "ro", "bg", "sr"]
 Intent = Literal["recommend", "directions", "visit_details", "visit_cost", "outing", "greeting", "unrelated", "unclear"]
 CategoryField = Literal["beach", "attraction", "village", "trail", "restaurant", "cafe", "bar", "medical", "atm",
-                       "island", "rental", "activity", "event", "airport"]
+                       "island", "rental", "activity", "event", "airport", "dessert"]
 CostItem = Literal["food", "drink", "admission", "parking", "beach_equipment", "transport"]
 ModeField = Literal["driving", "walking", "public_transport"]
 

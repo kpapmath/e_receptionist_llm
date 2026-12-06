@@ -368,6 +368,51 @@ sources:
     title: Agriolefkes mountain race, 22 November 2026
     kind: other
     checked_on: 2026-12-06
+  - id: drositis-bakery-guide
+    url: https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/
+    title: Greek Gastronomy Guide – Drositis bakery and contact
+    kind: other
+    checked_on: 2026-12-07
+  - id: drositis-bakery-map
+    url: https://mapcarta.com/N5621899708
+    title: OpenStreetMap bakery location via Mapcarta
+    kind: map
+    checked_on: 2026-12-07
+  - id: triliza-business-listing
+    url: https://www.tripadvisor.com/Restaurant_Review-g1188095-d7999252-Reviews-Triliza-Milina_Magnesia_Region_Thessaly.html
+    title: Triliza’s claimed listing and products
+    kind: business
+    checked_on: 2026-12-07
+  - id: chillbox-store-list
+    url: https://chillbox.gr/contact/
+    title: Chillbox official store list
+    kind: business
+    checked_on: 2026-12-07
+  - id: chillbox-map
+    url: https://restaurantguru.com/Chillbox-Milina-Milina
+    title: Chillbox Milina map link and address
+    kind: map
+    checked_on: 2026-12-07
+  - id: mazani-listing
+    url: https://directory-bg.cybo.com/GR/argalast%C3%AD/%D1%85%D1%80%D0%B0%D0%BD%D0%B0
+    title: Cybo – Mazani bakery in Argalasti
+    kind: other
+    checked_on: 2026-12-07
+  - id: mazani-bakery-map
+    url: https://mapcarta.com/N1865390013
+    title: OpenStreetMap Mazani bakery location via Mapcarta
+    kind: map
+    checked_on: 2026-12-07
+  - id: koutsovaggelis-bakery
+    url: https://www.facegreek.gr/en/business/koutsovaggelis-andreas
+    title: Koutsovaggelis bakery business profile and contacts
+    kind: business
+    checked_on: 2026-12-07
+  - id: markiz-local-guide
+    url: https://afissos-panorama.gr/en/tourist-guide/itemlist/category/88-tourist-guide
+    title: Afissos Panorama – Markiz pastry shop and products
+    kind: other
+    checked_on: 2026-12-07
   - id: en-plo-boat-rental
     url: https://pelionboatsrental.com/en/boat-rental/rent-motorboats
     title: En Plo Watersports
@@ -4246,14 +4291,163 @@ places:
     checked_on: 2026-12-06
     source_id: osm-bars-cafes
 
+  # --- Bakeries, patisseries and ice cream shops ------------------------------
+
+  - id: drositis-bakery-lafkos
+    category: cafe
+    name_el: "Παραδοσιακό Αρτοποιείο Δροσίτη"
+    name_en: "Drositis Traditional Bakery"
+    aliases: ["Drositis Traditional Bakery", "Παραδοσιακό Αρτοποιείο Δροσίτη"]
+    description_en: "Wood-fired bakery at 41 Argalasti–Platanias road in Lafkos, with breads, pies and baklava."
+    description_el: "Ξυλόφουρνος στην οδό Αργαλαστής–Πλατανιά 41 στον Λαύκο, με ψωμιά, πίτες και μπακλαβά."
+    lat: 39.17654
+    lon: 23.24666
+    access_kind: entrance
+    phone: "+30 24230 65046"
+    phone_source_id: drositis-bakery-guide
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: drositis-bakery-guide
+    ratings: [{"source": "Tripadvisor", "value": 4.7, "count": 20, "url": "https://www.tripadvisor.com/Restaurant_Review-g3526427-d11806040-Reviews-Lafkos_Traditional_Bakery_Yiannis_Drositis-Lafkos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
+    menu:
+      - {"section": "other", "name_en": "Olive bread", "name_el": "Ελιόψωμο", "source_url": "https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Cheese bread", "name_el": "Τυρόψωμο", "source_url": "https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Baklava", "name_el": "Μπακλαβάς", "source_url": "https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Lafkos"
+      municipality: South Pelion
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "drositis-bakery-guide", "checked_on": "2026-12-07", "confidence": 0.9}
+      external_ids:
+      - {"provider": "openstreetmap", "external_id": "node/5621899708", "source_id": "drositis-bakery-map", "url": "https://www.openstreetmap.org/node/5621899708", "confidence": 0.9, "checked_on": "2026-12-07"}
+
+  - id: triliza-milina
+    category: cafe
+    name_el: "Τρίλιζα"
+    name_en: "Triliza Gelateria"
+    aliases: ["Triliza Gelateria", "Τρίλιζα"]
+    description_en: "Gelateria and crêperie on Olizonos, the Milina waterfront, with homemade gelato and loukoumades. The map shows central Milina."
+    description_el: "Τζελατερία και κρεπερί στην παραλιακή Ολιζώνος στη Μηλίνα, με χειροποίητο παγωτό και λουκουμάδες. Ο χάρτης δείχνει το κέντρο της Μηλίνας."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    phone: "+30 693 437 6073"
+    phone_source_id: triliza-business-listing
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: triliza-business-listing
+    ratings: [{"source": "Tripadvisor", "value": 4.5, "count": 67, "url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d7999252-Reviews-Triliza-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
+    menu:
+      - {"section": "dessert", "name_en": "Homemade gelato", "name_el": "Χειροποίητο παγωτό", "source_url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d7999252-Reviews-Triliza-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Loukoumades", "name_el": "Λουκουμάδες", "source_url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d7999252-Reviews-Triliza-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Crêpes", "name_el": "Κρέπες", "source_url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d7999252-Reviews-Triliza-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Milina"
+      municipality: South Pelion
+      facts:
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "triliza-business-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:gelateria", "value": true, "source_id": "triliza-business-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:creperie", "value": true, "source_id": "triliza-business-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:coffee_shop", "value": true, "source_id": "triliza-business-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: chillbox-milina
+    category: cafe
+    name_el: "Chillbox Μηλίνας"
+    name_en: "Chillbox Milina"
+    aliases: ["Chillbox Milina", "Chillbox Μηλίνας"]
+    description_en: "Frozen yogurt, ice cream and waffles on the Milina waterfront."
+    description_el: "Παγωμένο γιαούρτι, παγωτό και βάφλες στην παραλία της Μηλίνας."
+    lat: 39.174484
+    lon: 23.221937
+    access_kind: entrance
+    phone: "+30 24230 66000"
+    phone_source_id: chillbox-store-list
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: chillbox-store-list
+    ratings: [{"source": "Tripadvisor", "value": 3.3, "count": 4, "url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d14998162-Reviews-Chillbox-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
+    menu:
+      - {"section": "dessert", "name_en": "Frozen yogurt", "name_el": "Παγωμένο γιαούρτι", "source_url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d14998162-Reviews-Chillbox-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Ice cream", "name_el": "Παγωτό", "source_url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d14998162-Reviews-Chillbox-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Waffles", "name_el": "Βάφλες", "source_url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d14998162-Reviews-Chillbox-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Milina"
+      municipality: South Pelion
+      facts:
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "chillbox-store-list", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: mazani-bakery-argalasti
+    category: cafe
+    name_el: "Φούρνος Μαζάνη"
+    name_en: "Mazani Bakery"
+    aliases: ["Mazani Bakery", "Φούρνος Μαζάνη"]
+    description_en: "Bakery near Pazarouli square in Argalasti. Call to check opening hours."
+    description_el: "Φούρνος κοντά στο Παζαρούλι στην Αργαλαστή. Καλέστε για το ωράριο."
+    lat: 39.22768
+    lon: 23.21794
+    access_kind: entrance
+    phone: "+30 24230 54285"
+    phone_source_id: mazani-listing
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: mazani-listing
+    ratings: [{"source": "Cybo", "value": 4.8, "count": 12, "url": "https://directory-bg.cybo.com/GR/argalast%C3%AD/%D1%85%D1%80%D0%B0%D0%BD%D0%B0", "checked_on": "2026-12-07"}]
+    establishment:
+      village: "Argalasti"
+      municipality: South Pelion
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "mazani-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      external_ids:
+      - {"provider": "openstreetmap", "external_id": "node/1865390013", "source_id": "mazani-bakery-map", "url": "https://www.openstreetmap.org/node/1865390013", "confidence": 0.9, "checked_on": "2026-12-07"}
+
+  - id: koutsovaggelis-bakery-milina
+    category: cafe
+    name_el: "Αρτοποιείο–Ζαχαροπλαστείο Κουτσοβαγγέλης"
+    name_en: "Koutsovaggelis Bakery & Patisserie"
+    aliases: ["Koutsovaggelis Bakery & Patisserie", "Αρτοποιείο–Ζαχαροπλαστείο Κουτσοβαγγέλης"]
+    description_en: "Bakery and patisserie in central Milina with bread, pastries and cookies made on site. Call for the exact shop location and hours."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στο κέντρο της Μηλίνας, με ψωμί, γλυκά και μπισκότα δικής του παραγωγής. Καλέστε για το ακριβές σημείο και το ωράριο."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    phone: "+30 24230 65005, +30 693 732 8929"
+    phone_source_id: koutsovaggelis-bakery
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: koutsovaggelis-bakery
+    menu:
+      - {"section": "other", "name_en": "Bread", "name_el": "Ψωμί", "source_url": "https://www.facegreek.gr/en/business/koutsovaggelis-andreas", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Pastries", "name_el": "Γλυκά", "source_url": "https://www.facegreek.gr/en/business/koutsovaggelis-andreas", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Cookies", "name_el": "Μπισκότα", "source_url": "https://www.facegreek.gr/en/business/koutsovaggelis-andreas", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Milina"
+      municipality: South Pelion
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "koutsovaggelis-bakery", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "koutsovaggelis-bakery", "checked_on": "2026-12-07", "confidence": 0.9}
+
   - id: markiz-afissos
     category: cafe
+    ratings: [{"source": "Tripadvisor", "value": 4.8, "count": 5, "url": "https://www.tripadvisor.com/Restaurant_Review-g2174479-d26840266-Reviews-Markiz-Afissos_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
+    menu:
+      - {"section": "dessert", "name_en": "Loukoumades", "name_el": "Λουκουμάδες", "source_url": "https://afissos-panorama.gr/en/tourist-guide/itemlist/category/88-tourist-guide", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Ice cream", "name_el": "Παγωτό", "source_url": "https://afissos-panorama.gr/en/tourist-guide/itemlist/category/88-tourist-guide", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Chocolate pastry", "name_el": "Σοκολατένιο γλυκό", "source_url": "https://afissos-panorama.gr/en/tourist-guide/itemlist/category/88-tourist-guide", "checked_on": "2026-12-07"}
     # OpenStreetMap node/9929135818
     phone: "+30 24230 33212"
     phone_source_id: osm-bars-cafes
     phone_checked_on: 2026-12-06
     establishment:
+      village: Afissos
+      municipality: South Pelion
       facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "markiz-local-guide", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "markiz-local-guide", "checked_on": "2026-12-07", "confidence": 0.9}
       - attribute: category:coffee_shop
         value: true
         source_id: osm-bars-cafes
@@ -4269,8 +4463,8 @@ places:
     name_el: "Μαρκιζ Καφέ Ζαχαροπλαστείο"
     name_en: "Markiz coffee and traditional pastry shop"
     aliases: ["Markiz coffee and traditional pastry shop", "Μαρκιζ Καφέ Ζαχαροπλαστείο"]
-    description_en: "Café and traditional pastry shop in Afissos."
-    description_el: "Καφέ και παραδοσιακό ζαχαροπλαστείο στην Άφησσο."
+    description_en: "Traditional pastry shop by Afissos harbour serving loukoumades and ice cream."
+    description_el: "Παραδοσιακό ζαχαροπλαστείο δίπλα στο λιμανάκι της Αφήσσου, με λουκουμάδες και παγωτό."
     lat: 39.27338
     lon: 23.16352
     access_kind: entrance

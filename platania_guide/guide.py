@@ -52,7 +52,7 @@ ROAD_RETRY_S = 60       # after a routing failure, use straight-line distances f
 STOP_RADIUS_M = 3000
 AREA_RADIUS_M = 2000   # "restaurants in Platania": places within this distance of the named village/beach
 AREA_CATEGORIES = ("village", "island", "beach")  # a guest within this distance of a line's end place can use that line
-RATED = ("restaurant", "cafe", "bar")  # listed by Google rating, best first; unrated ones follow by distance
+RATED = ("restaurant", "cafe", "bar", "dessert")  # listed by Google rating, best first; unrated ones follow by distance
 OUTING_VISIT_MINUTES = {"beach": 60, "attraction": 45, "restaurant": 60, "cafe": 30, "bar": 60,
                         "trail": 90, "village": 45, "activity": 90}
 OUTING_CANDIDATES = 6
@@ -439,8 +439,9 @@ class Guide:
                     ex.category = "beach"
                     prefs.setdefault("beach_facility", beach_terms)
                 elif venue_terms or dietary_terms:
-                    if ex.category not in RATED or (venue_terms and ex.category == "restaurant"):
-                        ex.category = personalize.venue_topic(venue_terms) or "restaurant"
+                    topic = personalize.venue_topic(venue_terms)
+                    if ex.category not in RATED or (venue_terms and ex.category == "restaurant") or topic == "dessert":
+                        ex.category = topic or "restaurant"
                     if venue_terms:
                         prefs.setdefault("venue_features", venue_terms)
                     if dietary_terms:
@@ -643,7 +644,7 @@ class Guide:
     def ranked(self, category: str, origin: Origin, day: date) -> list[Place]:
         """Eligible places nearest first: by stored road distance from the camp where there is one (so the
         order matches the distances shown), otherwise straight-line."""
-        candidates = [p for p in self.catalog.by_category(category)
+        candidates = [p for p in self.category_places(category, day)
                       if self.eligible(p) and not self.closures(p, day) and self.establishment_available(p, day)]
 
         def key(p: Place) -> tuple[bool, float]:
@@ -832,14 +833,17 @@ class Guide:
         venue_features = prefs.get("venue_features", []) if category in RATED else []
         diets = prefs.get("dietary", []) if category in RATED else []
         cuisines = prefs.get("cuisine", []) if category == "restaurant" else []
-        if venue_features:
+        if venue_features and category != "dessert":
             ranked = sorted((p for p in self.catalog.all_places() if p.establishment and self.eligible(p)
                              and not self.closures(p, day) and self.establishment_available(p, day)),
                             key=lambda p: geodesic_distance_m(origin.lat, origin.lon, p.lat, p.lon))
         venue_note: list[str] = []
         if venue_features or diets or cuisines:
-            matching = [p for p in ranked if self.matches_establishment(p, venue_features, diets, cuisines, day)]
-            if not matching and venue_features and not diets and not cuisines:
+            matching = [
+                p for p in ranked
+                if self.matches_establishment(p, venue_features, diets, cuisines, day, any_type=category == "dessert")
+            ]
+            if not matching and venue_features and not diets and not cuisines and category != "dessert":
                 # e.g. "nightclub": none documented, so list the topic's places and say so
                 venue_note = [t(lang, "venue_none", kinds=", ".join(
                     t(lang, f"establishment_{v}") for v in venue_features).lower(),
@@ -862,7 +866,7 @@ class Guide:
             radius = AREA_RADIUS_M * 1.5 if category == "beach" else AREA_RADIUS_M  # coves lie a little out of the village
             inside = [p for p in ranked
                       if geodesic_distance_m(area.lat, area.lon, p.lat, p.lon) <= radius]
-            if inside or features or venue_features or diets or cuisines:
+            if inside or features or venue_features or diets or cuisines or category == "dessert":
                 ranked = inside
             else:
                 lead = [t(lang, "recommend_none_area", category=category_label.lower(),
@@ -989,24 +993,32 @@ class Guide:
             return False
         return hours_on(place.hours, day, self.today(), self.s.catalog.stale_after_days["hours"]).state != "closed"
 
+    def category_places(self, category: str, day: date) -> list[Place]:
+        if category != "dessert":
+            return self.catalog.by_category(category)
+        return [p for p in self.catalog.all_places()
+                if self.matches_establishment(p, list(personalize.DESSERT_TYPES), [], [], day, any_type=True)]
+
     def venue_types(self, category: str, day: date) -> set[str]:
         """Establishment types (cocktail bar, beach bar, traditional tavern…) that eligible places of this
         category have, so the follow-up offers only choices that can find something."""
         found: set[str] = set()
         typed = 0
-        for p in self.catalog.by_category(category):
+        for p in self.category_places(category, day):
             if p.establishment and self.eligible(p):
                 typed += 1
                 found.update(classifications(effective_facts(p.establishment, day, self.today())))
         return found if typed >= 2 else set()  # one documented place: the choice cannot narrow anything
 
     def matches_establishment(self, place: Place, features: list[str], diets: list[str],
-                              cuisines: list[str], day: date) -> bool:
+                              cuisines: list[str], day: date, *, any_type: bool = False) -> bool:
         if not place.establishment:
             return False
         facts = effective_facts(place.establishment, day, self.today())
         confirmed = {key for key, fact in facts.items() if fact.value is True}
-        return (set(features) <= set(classifications(facts))
+        kinds = set(classifications(facts))
+        types_match = bool(kinds.intersection(features)) if any_type and features else set(features) <= kinds
+        return (types_match
                 and all(f"diet:{diet}" in confirmed for diet in diets)
                 and (not cuisines or any(f"cuisine:{cuisine}" in confirmed for cuisine in cuisines)))
 

@@ -38,9 +38,12 @@ ORGANISED_FOOD = frozenset({"canteen", "beach_bar"})
 
 # "What type of establishment?": the venue types that suit each topic (catalog establishment classes).
 # Only types at least one catalog place of that topic has are offered (see followups).
+DESSERT_TYPES = ("pastry_shop", "bakery", "ice_cream")
+
 VENUE_TYPES: dict[str, tuple[str, ...]] = {
     "restaurant": ("traditional_tavern", "seafood_restaurant", "meze_restaurant", "beachfront_restaurant",
                    "pizzeria", "hotel_restaurant", "winery"),
+    "dessert": DESSERT_TYPES,
     "cafe": ("beach_cafe", "coffee_shop", "bakery"),
     "bar": ("beach_bar", "cocktail_bar", "beach_club", "wine_bar", "nightclub", "live_music_venue"),
 }
@@ -83,6 +86,7 @@ GROUPS: dict[str, tuple[bool, tuple[str, ...]]] = {
 FOR_TOPIC: dict[str, tuple[str, ...]] = {
     "restaurant": ("food", "distance", "order", "cuisine", "venue_features"),
     "cafe": ("distance", "order", "venue_features"),
+    "dessert": ("venue_features", "distance", "order"),
     "bar": ("distance", "order", "venue_features"),
     "beach": ("beach_vibe", "beach_access", "distance", "beach_facility"),
     "trail": ("trail_length", "trail_start"),  # "how far" makes no sense for paths: "start from here" covers it
@@ -261,7 +265,9 @@ _VENUE_TERMS = {
     "wine_bar": "wine bar|weinbar|bar a vin|μπαρ κρασιου|vinoteca|винен бар",
     "nightclub": "nightclub|night club|νυχτερινο κλαμπ|discotheque|discoteca|nachtclub|klub nocny|нощен клуб|nocni klub",
     "live_music_venue": "live music venue|ζωντανη μουσικη|livemusik|musique live|musica dal vivo|muzica live",
-    "bakery": "bakery|bakeries|αρτοποιειο|φουρνος|backerei|boulangerie|panetteria|bakkerij|piekarnia|brutarie|пекарна|pekara",
+    "bakery": "bakery|bakeries|αρτοποι|φουρν|backerei|boulangerie|panetteri|bakkerij|piekarni|brutari|пекарн|pekar",
+    "pastry_shop": "patisserie|pastry shop|ζαχαροπλαστ|konditorei|pasticceri|banketbakker|cukierni|cofetari|сладкарниц|poslasticarn",
+    "ice_cream": "ice cream|ice-cream|gelat|παγωτο|eisdiele|glacier|ijssalon|lodziarni|inghetat|сладолед|sladoled",
     "winery": "winery|wineries|οινοποιειο|weingut|domaine viticole|cantina vinicola|wijnmakerij|winnica|crama|винарна|vinarija",
 }
 _DIET_TERMS = {
@@ -424,7 +430,7 @@ def active(topic: str, prefs: dict[str, list[str]]) -> bool:
 # Topic tiles: icon, the question sent when the guest finishes, and the questions asked first.
 # A "dest" question's options carry their own message (where to go), replacing the topic's.
 START_TOPICS: tuple[tuple[str, str], ...] = (
-    ("beach", "🏖"), ("restaurant", "🍽"), ("cafe", "☕"), ("bar", "🍸"), ("village", "🏘"), ("trail", "🥾"),
+    ("beach", "🏖"), ("restaurant", "🍽"), ("cafe", "☕"), ("dessert", "🍦"), ("bar", "🍸"), ("village", "🏘"), ("trail", "🥾"),
     ("island", "⛴"), ("activity", "🚣"), ("rental", "🚗"), ("event", "🎉"), ("transit", "🚌"), ("airport", "✈"),
     ("outing", "🗺"), ("medical", "⚕"), ("atm", "🏧"),
 )
