@@ -1,6 +1,6 @@
 Refresh the Platania tourist guide catalog using live web searches. The first line is today's local date.
 Work only in this working directory. Edit places.yaml and create the completion marker described below. Find concrete, current changes near
-Platania in South Pelion. Prioritize boat rentals and sailing charters, then dated closures, public
+Platania in South Pelion. Prioritize boat rentals, sailing charters, bakeries, patisseries and ice cream shops, then dated closures, public
 transport timetables, upcoming events, and operator contact details, hours or prices. Look for changes
 since the last check and useful new records within the guide's configured area. Use a focused batch
 each month. Search in Greek and English where useful.

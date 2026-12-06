@@ -269,7 +269,7 @@ def test_every_answer_has_followups(guide):
 def test_start_topics_include_full_day_planner():
     from platania_guide.personalize import start_topics
     topics = {t["id"]: t for t in start_topics("en")}
-    assert len(topics) == 15 and all(len(t["questions"]) <= 3 for k, t in topics.items() if k != "outing")
+    assert len(topics) == 16 and all(len(t["questions"]) <= 3 for k, t in topics.items() if k != "outing")
     assert [q["id"] for q in topics["outing"]["questions"]] == [
         "interests", "outing_hours", "outing_mode", "outing_distance", "outing_first_stop", "outing_stops", "when"]
     mode, distance, first_stop = topics["outing"]["questions"][2:5]
@@ -280,6 +280,8 @@ def test_start_topics_include_full_day_planner():
         "Any driving distance in the guide area"]
     assert [o["id"] for o in first_stop["options"]] == ["any", "1", "2", "5", "10", "15", "20", "30", "45"]
     assert [q["id"] for q in topics["restaurant"]["questions"]] == ["food", "distance", "order"]
+    dessert = topics["dessert"]
+    assert [o["id"] for o in dessert["questions"][0]["options"]] == ["pastry_shop", "bakery", "ice_cream"]
     dest = topics["transit"]["questions"][0]
     assert dest["id"] == "transit_dest" and dest["options"][1]["message"] == "Bus and boat connections to Skiathos"
     assert [o["id"] for o in topics["airport"]["questions"][1]["options"]] == ["driving", "public_transport"]

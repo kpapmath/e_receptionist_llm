@@ -16,6 +16,7 @@ class HoursStatus:
     closes: str | None = None
     checked_on: date | None = None
     source_id: str | None = None
+    additional_periods: tuple[tuple[str, str], ...] = ()
 
 
 def _in_season(day: date, start: str, end: str) -> bool:
@@ -39,7 +40,13 @@ def hours_on(hours: list[OpeningHours], day: date, today: date, max_age_days: in
     h = fresh[0]
     if h.closed:
         return HoursStatus("closed", checked_on=h.checked_on, source_id=h.source_id)
-    return HoursStatus("open", h.opens, h.closes, h.checked_on, h.source_id)
+    additional = tuple(sorted({
+        (period.opens, period.closes) for period in fresh[1:]
+        if period.opens and period.closes and period.opens != h.opens
+        and (period.season_start, period.season_end, period.weekdays, period.source_id, period.checked_on)
+        == (h.season_start, h.season_end, h.weekdays, h.source_id, h.checked_on)
+    }))
+    return HoursStatus("open", h.opens, h.closes, h.checked_on, h.source_id, additional)
 
 
 def _season_len(h: OpeningHours) -> int:

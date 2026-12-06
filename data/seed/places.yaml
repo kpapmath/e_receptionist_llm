@@ -368,6 +368,241 @@ sources:
     title: Agriolefkes mountain race, 22 November 2026
     kind: other
     checked_on: 2026-12-06
+  - id: ellinikon-patisserie-almyros-directory
+    url: https://www.xo.gr/profile/profile-909061279/el/
+    title: Ellinikon Patisserie – location and contact
+    kind: other
+    checked_on: 2026-12-07
+  - id: mintzela-bakery-amaliapoli-directory
+    url: https://www.xo.gr/profile/profile-911223581/el/
+    title: Fournos tis Mintzelas – location and contact
+    kind: other
+    checked_on: 2026-12-07
+  - id: salatas-bakery-pteleos-directory
+    url: https://www.vrisko.gr/dir/artopoieia-foyrnoi/soyrpi/
+    title: Salatas Bakery – location and contact
+    kind: other
+    checked_on: 2026-12-07
+  - id: gourgiotis-bakery-pteleos-directory
+    url: https://www.vrisko.gr/dir/artopoieia-foyrnoi/soyrpi/
+    title: Gourgiotis Bakery – location and contact
+    kind: other
+    checked_on: 2026-12-07
+  - id: pilatos-volos-contact
+    url: https://gbd.gr/item/zaxaroplastio-volos-sweets-treats/
+    title: Sweets & Treats by Pilatos – Volos phone and address
+    kind: other
+    checked_on: 2026-12-07
+  - id: ostria-milina-contact
+    url: https://restaurantguru.com/Ostria-Milina
+    title: Ostria Cafe Bar Milina – listing and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: ostria-milina-menu
+    url: https://ostria-coffeebar.gr/?page_id=7101
+    title: Ostria Milina official food and dessert menu
+    kind: business
+    checked_on: 2026-12-07
+  - id: sortsistories-milina-listing
+    url: https://restaurantguru.com/sortsistories-Milina
+    title: Sortsistories café – Milina address, phone and dessert selection
+    kind: other
+    checked_on: 2026-12-07
+  - id: family-zotkaj-argalasti-listing
+    url: https://www.elepod.gr/business/46912-phoyrnos-phresko-psomi-artopoiimata-argalaste
+    title: Family Zotkaj bakery – Argalasti business profile and products
+    kind: other
+    checked_on: 2026-12-07
+  - id: family-zotkaj-argalasti-contact
+    url: https://www.vrisko.gr/dir/artopoieia-foyrnoi/argalasti/
+    title: Family Zotkaj bakery – Argalasti directory and contact
+    kind: other
+    checked_on: 2026-12-07
+  - id: pelioreitiko-chorto-listing
+    url: https://vresonline.gr/listing.php?action=pdf&id=6495
+    title: To Pelioreitiko – Chorto bread shop
+    kind: other
+    checked_on: 2026-12-07
+  - id: korbas-bakery-milies-business
+    url: https://kormpas.4ty.gr/en/TRADITIONAL%20BAKERY%20MILIES%20PELION%20-%20TRADITIONAL%20PIES%20-%20TRACHANAS%20-%20HANDMADE%20PASTA%20-%20MARMALADES%20-%20BISCUITS
+    title: Korbas Bakery – proprietor's Milies listing and products
+    kind: business
+    checked_on: 2026-12-07
+  - id: stathmos-mouresi-business
+    url: https://greece.worldplaces.me/review/147672668-kaf-zacharoplasteo-o-stathms.html
+    title: O Stathmos café-patisserie – Mouresi pin and contact
+    kind: other
+    checked_on: 2026-12-07
+  - id: artemis-bakery-zagora-map
+    url: https://mapcarta.com/N5855865280
+    title: Artemis Bakery Shop – OpenStreetMap pin, address and phone
+    kind: map
+    checked_on: 2026-12-07
+  - id: syrais-agios-ioannis-directory
+    url: https://www.xo.gr/profile/profile-909058702/el/
+    title: Syrais bakery – Agios Ioannis and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: aeriko-official-desserts
+    url: https://www.aeriko-pelion.gr/article.php?c=article&id=6&l=el
+    title: Aeriko official dessert menu
+    kind: business
+    checked_on: 2026-12-07
+  - id: aeriko-official-contact
+    url: https://www.aeriko-pelion.gr/contact.php?l=el
+    title: Aeriko official contact and address
+    kind: business
+    checked_on: 2026-12-07
+  - id: alfa-agria-contact
+    url: https://www.xo.gr/profile/profile-911665520/en/
+    title: ALFA Agria – address and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: alfa-agria-ice-cream
+    url: https://www.vrisko.gr/en/dir/ice-cream/pelion/
+    title: ALFA Agria ice cream listing and address
+    kind: other
+    checked_on: 2026-12-07
+  - id: ton-arton-imon-agria-products
+    url: https://www.greekonline.gr/artopoieio-agria-volou-ton-arton-imon-skyrianou/
+    title: Ton Arton Imon Agria – bakery profile and products
+    kind: other
+    checked_on: 2026-12-07
+  - id: ton-arton-imon-agria-contact
+    url: https://www.xo.gr/dir-az/A/Artopoieia-Fournoi/agria-magnisias/
+    title: Ton Arton Imon – Agria address and telephone
+    kind: other
+    checked_on: 2026-12-07
+  - id: kypseli-volos-business
+    url: https://kypseli1960.gr/en/
+    title: Kypseli official patisserie and product information
+    kind: business
+    checked_on: 2026-12-07
+  - id: kypseli-volos-contact
+    url: https://kypseli1960.gr/en/epikoinonia
+    title: Kypseli official contact
+    kind: business
+    checked_on: 2026-12-07
+  - id: topouzoglou-volos-bakery
+    url: https://topouzoglou.gr/
+    title: Topouzoglou official bakery, patisserie and gelato products
+    kind: business
+    checked_on: 2026-12-07
+  - id: topouzoglou-volos-stores
+    url: https://www.topouzoglou.gr/Bakeries
+    title: Topouzoglou official branches and contact
+    kind: business
+    checked_on: 2026-12-07
+  - id: pilatos-volos-desserts
+    url: https://www.thenewspaper.gr/2024/09/30/sweets-treats-to-parizianiko-zacharoplasteio-tou-volou-by-pilatos-family/
+    title: Pilatos Sweets & Treats – Volos pastries and gelato
+    kind: other
+    checked_on: 2026-12-07
+  - id: mamma-mia-skiathos-products
+    url: https://mammamiapastries.com/
+    title: Mamma Mia official bakery and patisserie
+    kind: business
+    checked_on: 2026-12-07
+  - id: mamma-mia-skiathos-contact
+    url: https://mammamiapastries.com/contact/
+    title: Mamma Mia official stores and contact
+    kind: business
+    checked_on: 2026-12-07
+  - id: ortoulidis-skiathos-news
+    url: https://skiathoschannel.gr/o-fournos-tou-pappou-ortoulidis-pastry-bakery-skiathos-edo-zymonetai-edo-psinetai-apo-to-1978
+    title: Skiathos Channel – Ortoulidis bakery branches and products
+    kind: other
+    checked_on: 2026-12-07
+  - id: gkika-patisserie-skopelos-guide
+    url: https://skopelos.com/bakeries/skopelos-gkika-cafe-patisserie/
+    title: Skopelos destination guide – Gkika Café Patisserie
+    kind: other
+    checked_on: 2026-12-07
+  - id: skopelitissa-skopelos-guide
+    url: https://skopelos.com/local-gastronomy/skopelos-skopelitissa-traditional-sweets/
+    title: Skopelos destination guide – Skopelitissa traditional sweets
+    kind: other
+    checked_on: 2026-12-07
+  - id: artissimo-skopelos-municipal
+    url: https://skopelos.gr/alles-upiresies/artissimo/
+    title: Municipality of Skopelos – Artissimo bakery and phone
+    kind: municipality
+    checked_on: 2026-12-07
+  - id: artissimo-skopelos-products
+    url: https://skopelos.com/bakeries/artissimo-skopelos/
+    title: Skopelos destination guide – Artissimo bakery specialties
+    kind: other
+    checked_on: 2026-12-07
+  - id: nisiotissa-glossa-guide
+    url: https://skopelos.com/bakeries/nisiotissa/
+    title: Skopelos destination guide – Nisiotissa in Glossa
+    kind: other
+    checked_on: 2026-12-07
+  - id: hayiati-alonissos-menu
+    url: https://hayiati.com/pastry-en.html
+    title: Hayiati official pastry selection and phone
+    kind: business
+    checked_on: 2026-12-07
+  - id: elenis-bakery-patitiri-listing
+    url: https://www.vrisko.gr/dir/artopoieia-foyrnoi/alonnisos/
+    title: Eleni's Bakery in Patitiri – business directory and telephone
+    kind: other
+    checked_on: 2026-12-07
+  - id: agapi-milina-bakery-listing
+    url: https://www.xo.gr/profile/profile-906694968/en/
+    title: Agapi Bakery in Milina – listing and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: agapi-milina-patisserie-listing
+    url: https://www.xo.gr/profile/profile-906694969/en/
+    title: Agapi Patisserie in Milina – listing and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: agapi-milina-address
+    url: https://restaurantguru.com/Bakery-Milina
+    title: Agapi Bakery – Milina–Trikeri road address
+    kind: other
+    checked_on: 2026-12-07
+  - id: to-glyko-lechonia-listing
+    url: https://www.xo.gr/profile/profile-906843107/el/
+    title: To Glyko patisserie – address, map and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: zachou-bakery-listing
+    url: https://www.panelinios.gr/company/59546/artopoieio_sto_pilio_bakery_zachou
+    title: Zachou Bakery – address, menu, phone and published hours
+    kind: other
+    checked_on: 2026-12-07
+  - id: aggelakis-koropi-listing
+    url: https://www.xo.gr/profile/profile-911143726/el/
+    title: Aggelakis Bakery – products, phone and published hours
+    kind: other
+    checked_on: 2026-12-07
+  - id: papadimitriou-zagora-listing
+    url: https://www.vrisko.gr/details/bjcf611b__3g33db6iah1i1ad5227751
+    title: Papadimitriou patisserie – Zagora and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: anna-na-ena-milo-patisserie
+    url: https://www.businessclub.gr/business/anna-na-ena-milo
+    title: Anna Na Ena Milo café-patisserie and specialties
+    kind: other
+    checked_on: 2026-12-07
+  - id: anna-na-ena-milo-contact
+    url: https://www.travel.gr/en/food-and-drink-en/top-traditional-cafes-on-the-mountain-of-pelion/
+    title: Travel.gr – Anna Na Ena Milo phone and address
+    kind: other
+    checked_on: 2026-12-07
+  - id: drositis-bakery-hours
+    url: https://www.tripadvisor.com/Restaurant_Review-g3526427-d11806040-Reviews-Lafkos_Traditional_Bakery_Yiannis_Drositis-Lafkos_Magnesia_Region_Thessaly.html
+    title: Drositis bakery published hours (Tripadvisor)
+    kind: other
+    checked_on: 2026-12-07
+  - id: victoria-cafe-damouchari-guide
+    url: https://restaurantguru.com/Victoria-Cafe-and-Boutique-Ntamouchari
+    title: Victoria Cafe & Boutique location, menu and published hours
+    kind: other
+    checked_on: 2026-12-07
   - id: drositis-bakery-guide
     url: https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/
     title: Greek Gastronomy Guide – Drositis bakery and contact
@@ -4210,10 +4445,18 @@ places:
 
   - id: ostria-milina
     category: cafe
+    phone: "+30 24230 66005"
+    phone_source_id: ostria-milina-contact
+    phone_checked_on: 2026-12-07
     # OpenStreetMap node/5629439052
     ratings: [{"source": "Google (via Wanderlog)", "value": 4.2, "count": 198, "url": "https://wanderlog.com/place/details/7799335/ostria-cafe-bar", "checked_on": "2026-12-06"}]
+    menu:
+      - {"section": "dessert", "name_en": "Chocolate soufflé with ice cream", "name_el": "Σουφλέ σοκολάτας με παγωτό", "source_url": "https://ostria-coffeebar.gr/?page_id=7101", "checked_on": "2026-12-07"}
     establishment:
+      village: "Milina"
+      municipality: "South Pelion"
       facts:
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "ostria-milina-menu", "checked_on": "2026-12-07", "confidence": 0.9}
       - attribute: category:coffee_shop
         value: true
         source_id: osm-bars-cafes
@@ -4229,8 +4472,8 @@ places:
     name_el: "ΟΣΤΡΙΑ Coffee snack bar"
     name_en: "Ostria Coffee Snack Bar"
     aliases: ["Ostria Coffee Snack Bar", "ΟΣΤΡΙΑ Coffee snack bar"]
-    description_en: "Coffee shop in Milina."
-    description_el: "Καφετέρια στη Μηλίνα."
+    description_en: "Waterfront café in Milina with a dessert menu, including chocolate soufflé with ice cream."
+    description_el: "Παραλιακή καφετέρια στη Μηλίνα με κατάλογο γλυκών, όπως σουφλέ σοκολάτας με παγωτό."
     lat: 39.17006
     lon: 23.21993
     access_kind: entrance
@@ -4293,11 +4536,598 @@ places:
 
   # --- Bakeries, patisseries and ice cream shops ------------------------------
 
+  - id: ellinikon-patisserie-almyros
+    category: cafe
+    name_el: "Ζαχαροπλαστείο Ελληνικόν"
+    name_en: "Ellinikon Patisserie"
+    aliases: ["Ellinikon Patisserie", "Ζαχαροπλαστείο Ελληνικόν"]
+    description_en: "Patisserie at 140 Vasileos Konstantinou in Almyros, with syrup pastries and seasonal ice cream."
+    description_el: "Ζαχαροπλαστείο στη Βασιλέως Κωνσταντίνου 140 στον Αλμυρό, με σιροπιαστά και εποχικό παγωτό."
+    lat: 39.180558
+    lon: 22.749077
+    access_kind: entrance
+    phone: "+30 24220 25014"
+    phone_source_id: ellinikon-patisserie-almyros-directory
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: ellinikon-patisserie-almyros-directory
+    establishment:
+      village: "Almyros"
+      municipality: Almyros
+      facts:
+      - {attribute: "category:pastry_shop", value: true, source_id: ellinikon-patisserie-almyros-directory, checked_on: 2026-12-07, confidence: 0.9}
+      - {attribute: "category:ice_cream", value: true, source_id: ellinikon-patisserie-almyros-directory, checked_on: 2026-12-07, confidence: 0.9}
+
+  - id: mintzela-bakery-amaliapoli
+    category: cafe
+    name_el: "Ο Φούρνος της Μιτζέλας"
+    name_en: "Fournos tis Mintzelas"
+    aliases: ["Fournos tis Mintzelas", "Ο Φούρνος της Μιτζέλας"]
+    description_en: "Bakery in Amaliapoli on the western Pagasetic Gulf. The map pin shows the village centre."
+    description_el: "Αρτοποιείο στην Αμαλιάπολη στη δυτική πλευρά του Παγασητικού. Η καρφίτσα δείχνει το κέντρο του χωριού."
+    lat: 39.1675
+    lon: 22.8881
+    access_kind: centre
+    phone: "+30 24220 91426"
+    phone_source_id: mintzela-bakery-amaliapoli-directory
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: mintzela-bakery-amaliapoli-directory
+    establishment:
+      village: "Amaliapoli"
+      municipality: Almyros
+      facts:
+      - {attribute: "category:bakery", value: true, source_id: mintzela-bakery-amaliapoli-directory, checked_on: 2026-12-07, confidence: 0.9}
+
+  - id: salatas-bakery-pteleos
+    category: cafe
+    name_el: "Αρτοποιείο Χρήστου Σαλάτα"
+    name_en: "Salatas Bakery"
+    aliases: ["Salatas Bakery", "Αρτοποιείο Χρήστου Σαλάτα"]
+    description_en: "Bakery listed in Pteleos. The pin shows the village centre. Call for directions and hours."
+    description_el: "Αρτοποιείο στον Πτελεό. Η καρφίτσα δείχνει το κέντρο του χωριού. Καλέστε για οδηγίες και ωράριο."
+    lat: 39.0516
+    lon: 22.957
+    access_kind: centre
+    phone: "+30 24220 41271"
+    phone_source_id: salatas-bakery-pteleos-directory
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: salatas-bakery-pteleos-directory
+    establishment:
+      village: "Pteleos"
+      municipality: Almyros
+      facts:
+      - {attribute: "category:bakery", value: true, source_id: salatas-bakery-pteleos-directory, checked_on: 2026-12-07, confidence: 0.9}
+
+  - id: gourgiotis-bakery-pteleos
+    category: cafe
+    name_el: "Αρτοποιείο Δημητρίου Γουργιώτη"
+    name_en: "Gourgiotis Bakery"
+    aliases: ["Gourgiotis Bakery", "Αρτοποιείο Δημητρίου Γουργιώτη"]
+    description_en: "Bakery listed in Pteleos. The pin shows the village centre. Call for directions and hours."
+    description_el: "Αρτοποιείο στον Πτελεό. Η καρφίτσα δείχνει το κέντρο του χωριού. Καλέστε για οδηγίες και ωράριο."
+    lat: 39.0516
+    lon: 22.957
+    access_kind: centre
+    phone: "+30 24220 41022"
+    phone_source_id: gourgiotis-bakery-pteleos-directory
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: gourgiotis-bakery-pteleos-directory
+    establishment:
+      village: "Pteleos"
+      municipality: Almyros
+      facts:
+      - {attribute: "category:bakery", value: true, source_id: gourgiotis-bakery-pteleos-directory, checked_on: 2026-12-07, confidence: 0.9}
+
+  - id: sortsistories-milina
+    category: cafe
+    name_el: "Σορτς Ιστορίες"
+    name_en: "Sortsistories"
+    aliases: ["Sortsistories", "Σορτς Ιστορίες"]
+    description_en: "Café on the Milina–Trikeri road known for crêpes, waffles and ice cream. The pin shows the locality centre."
+    description_el: "Καφέ στον δρόμο Μηλίνας–Τρικερίου με κρέπες, βάφλες και παγωτό. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.173
+    lon: 23.22129
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: sortsistories-milina-listing
+    phone: "+30 24230 66161"
+    phone_source_id: sortsistories-milina-listing
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: "Milina"
+      municipality: "South Pelion"
+      facts:
+      - {"attribute": "category:creperie", "value": true, "source_id": "sortsistories-milina-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "sortsistories-milina-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:coffee_shop", "value": true, "source_id": "sortsistories-milina-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: family-zotkaj-argalasti
+    category: cafe
+    name_el: "Αρτοποιείο Family Zotkaj"
+    name_en: "Family Zotkaj Bakery"
+    aliases: ["Family Zotkaj Bakery", "Αρτοποιείο Family Zotkaj"]
+    description_en: "Bakery in Argalasti offering loaves, savoury pies, cakes and biscuits. The pin shows the locality centre."
+    description_el: "Αρτοποιείο στην Αργαλαστή με ψωμί, αλμυρές πίτες, κέικ και βουτήματα. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.2262
+    lon: 23.2183
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: family-zotkaj-argalasti-listing
+    phone: "+30 699 584 9121"
+    phone_source_id: family-zotkaj-argalasti-contact
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "other", "name_en": "Spinach pie", "name_el": "Σπανακόπιτα", "source_url": "https://www.elepod.gr/business/46912-phoyrnos-phresko-psomi-artopoiimata-argalaste", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Country bread", "name_el": "Χωριάτικο ψωμί", "source_url": "https://www.elepod.gr/business/46912-phoyrnos-phresko-psomi-artopoiimata-argalaste", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Cake", "name_el": "Κέικ", "source_url": "https://www.elepod.gr/business/46912-phoyrnos-phresko-psomi-artopoiimata-argalaste", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Argalasti"
+      municipality: "South Pelion"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "family-zotkaj-argalasti-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: to-pelioreitiko-chorto
+    category: cafe
+    name_el: "Πρατήριο Άρτου Το Πηλιορείτικο"
+    name_en: "To Pelioreitiko Bread Shop"
+    aliases: ["To Pelioreitiko Bread Shop", "Πρατήριο Άρτου Το Πηλιορείτικο"]
+    description_en: "Bread outlet and minimarket in Chorto. The pin shows the locality centre."
+    description_el: "Πρατήριο άρτου και μίνι μάρκετ στο Χόρτο. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.19076
+    lon: 23.21792
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: pelioreitiko-chorto-listing
+    phone: "+30 24230 65361"
+    phone_source_id: pelioreitiko-chorto-listing
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: "Chorto"
+      municipality: "South Pelion"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "pelioreitiko-chorto-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: korbas-bakery-milies
+    category: cafe
+    name_el: "Παραδοσιακός Φούρνος Κόρμπας"
+    name_en: "Korbas Traditional Bakery"
+    aliases: ["Korbas Traditional Bakery", "Παραδοσιακός Φούρνος Κόρμπας"]
+    description_en: "Traditional bakery in Milies, on the road towards the old railway station. Call for directions to this branch. The pin shows the locality centre."
+    description_el: "Παραδοσιακός φούρνος στις Μηλιές, στον δρόμο προς τον παλιό σιδηροδρομικό σταθμό. Καλέστε για οδηγίες προς το κατάστημα. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.32831
+    lon: 23.14956
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: korbas-bakery-milies-business
+    phone: "+30 24230 86219"
+    phone_source_id: korbas-bakery-milies-business
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "other", "name_en": "Traditional pies", "name_el": "Παραδοσιακές πίτες", "source_url": "https://kormpas.4ty.gr/en/TRADITIONAL%20BAKERY%20MILIES%20PELION%20-%20TRADITIONAL%20PIES%20-%20TRACHANAS%20-%20HANDMADE%20PASTA%20-%20MARMALADES%20-%20BISCUITS", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Bread", "name_el": "Ψωμί", "source_url": "https://kormpas.4ty.gr/en/TRADITIONAL%20BAKERY%20MILIES%20PELION%20-%20TRADITIONAL%20PIES%20-%20TRACHANAS%20-%20HANDMADE%20PASTA%20-%20MARMALADES%20-%20BISCUITS", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Traditional biscuits", "name_el": "Παραδοσιακά κουλουράκια", "source_url": "https://kormpas.4ty.gr/en/TRADITIONAL%20BAKERY%20MILIES%20PELION%20-%20TRADITIONAL%20PIES%20-%20TRACHANAS%20-%20HANDMADE%20PASTA%20-%20MARMALADES%20-%20BISCUITS", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Milies"
+      municipality: "South Pelion"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "korbas-bakery-milies-business", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: o-stathmos-patisserie-mouresi
+    category: cafe
+    name_el: "Καφέ-Ζαχαροπλαστείο Ο Σταθμός"
+    name_en: "O Stathmos Café-Patisserie"
+    aliases: ["O Stathmos Café-Patisserie", "Καφέ-Ζαχαροπλαστείο Ο Σταθμός"]
+    description_en: "Café and patisserie in Mouresi, near the village square."
+    description_el: "Καφέ και ζαχαροπλαστείο στο Μούρεσι, κοντά στην πλατεία."
+    lat: 39.39882
+    lon: 23.15904
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: stathmos-mouresi-business
+    phone: "+30 24260 49789"
+    phone_source_id: stathmos-mouresi-business
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: "Mouresi"
+      municipality: "Zagora–Mouresi"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "stathmos-mouresi-business", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:coffee_shop", "value": true, "source_id": "stathmos-mouresi-business", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: artemis-bakery-zagora
+    category: cafe
+    name_el: "Αρτοποιείο Artemis"
+    name_en: "Artemis Bakery"
+    aliases: ["Artemis Bakery", "Αρτοποιείο Artemis"]
+    description_en: "Bakery by Agios Georgios square and the historic library in Zagora."
+    description_el: "Φούρνος δίπλα στην πλατεία Αγίου Γεωργίου και την ιστορική βιβλιοθήκη στη Ζαγορά."
+    lat: 39.44449
+    lon: 23.10282
+    access_kind: entrance
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: artemis-bakery-zagora-map
+    phone: "+30 24260 22800"
+    phone_source_id: artemis-bakery-zagora-map
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: "Zagora"
+      municipality: "Zagora–Mouresi"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "artemis-bakery-zagora-map", "checked_on": "2026-12-07", "confidence": 0.9}
+      external_ids:
+      - {"provider": "openstreetmap", "external_id": "node/5855865280", "source_id": "artemis-bakery-zagora-map", "url": "https://www.openstreetmap.org/node/5855865280", "confidence": 0.9, "checked_on": "2026-12-07"}
+
+  - id: syrais-bakery-agios-ioannis
+    category: cafe
+    name_el: "Αρτοποιείο Σταύρος Συραής"
+    name_en: "Syrais Bakery"
+    aliases: ["Syrais Bakery", "Αρτοποιείο Σταύρος Συραής"]
+    description_en: "Bakery listed in Agios Ioannis, Pelion. Call for the precise shop location and hours. The pin shows the locality centre."
+    description_el: "Αρτοποιείο στον Άγιο Ιωάννη Πηλίου. Καλέστε για το ακριβές σημείο και το ωράριο. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.415
+    lon: 23.162
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: syrais-agios-ioannis-directory
+    phone: "+30 24260 31229"
+    phone_source_id: syrais-agios-ioannis-directory
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: "Agios Ioannis"
+      municipality: "Zagora–Mouresi"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "syrais-agios-ioannis-directory", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: alfa-ice-cream-agria
+    category: cafe
+    name_el: "ALFA Παγωτό και Καφές"
+    name_en: "ALFA Ice Cream & Coffee"
+    aliases: ["ALFA Ice Cream & Coffee", "ALFA Παγωτό και Καφές"]
+    description_en: "Ice cream and coffee at 161 Dimokratias in Agria. The pin shows the locality centre."
+    description_el: "Παγωτό και καφές στη Δημοκρατίας 161 στην Αγριά. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.3408
+    lon: 23.0126
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: alfa-agria-ice-cream
+    phone: "+30 24280 91017"
+    phone_source_id: alfa-agria-contact
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: "Agria"
+      municipality: "Volos"
+      facts:
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "alfa-agria-ice-cream", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:coffee_shop", "value": true, "source_id": "alfa-agria-ice-cream", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: ton-arton-imon-agria
+    category: cafe
+    name_el: "Τον Άρτον Ημών"
+    name_en: "Ton Arton Imon Bakery"
+    aliases: ["Ton Arton Imon Bakery", "Τον Άρτον Ημών"]
+    description_en: "Bakery and pastry shop at 41 28is Oktovriou in Agria, with pies, bread and syrup pastries. The pin shows the locality centre."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στην 28ης Οκτωβρίου 41 στην Αγριά, με πίτες, ψωμί και σιροπιαστά. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.3408
+    lon: 23.0126
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: ton-arton-imon-agria-products
+    phone: "+30 24284 00468"
+    phone_source_id: ton-arton-imon-agria-contact
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Baklava", "name_el": "Μπακλαβάς", "source_url": "https://www.greekonline.gr/artopoieio-agria-volou-ton-arton-imon-skyrianou/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Orange pie", "name_el": "Πορτοκαλόπιτα", "source_url": "https://www.greekonline.gr/artopoieio-agria-volou-ton-arton-imon-skyrianou/", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Cheese pies", "name_el": "Τυρόπιτες", "source_url": "https://www.greekonline.gr/artopoieio-agria-volou-ton-arton-imon-skyrianou/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Agria"
+      municipality: "Volos"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "ton-arton-imon-agria-products", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "ton-arton-imon-agria-products", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: kypseli-patisserie-volos
+    category: cafe
+    name_el: "Γαλακτοζαχαροπλαστείο Κυψέλη"
+    name_en: "Kypseli Dairy Patisserie"
+    aliases: ["Kypseli Dairy Patisserie", "Γαλακτοζαχαροπλαστείο Κυψέλη"]
+    description_en: "Dairy patisserie at 96G 2as Noemvriou, Volos, known for galaktoboureko and sheep's-milk ice cream. The pin shows the locality centre."
+    description_el: "Γαλακτοζαχαροπλαστείο στην 2ας Νοεμβρίου 96Γ στον Βόλο, με γαλακτομπούρεκο και παγωτό από πρόβειο γάλα. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.362
+    lon: 22.942
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: kypseli-volos-business
+    phone: "+30 24210 24677"
+    phone_source_id: kypseli-volos-contact
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Galaktoboureko", "name_el": "Γαλακτομπούρεκο", "source_url": "https://kypseli1960.gr/en/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Sheep's-milk ice cream", "name_el": "Παγωτό από πρόβειο γάλα", "source_url": "https://kypseli1960.gr/en/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Volos"
+      municipality: "Volos"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "kypseli-volos-business", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "kypseli-volos-business", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: topouzoglou-volos-kassaveti
+    category: cafe
+    name_el: "Γλυκό & Ψωμί Τοπούζογλου"
+    name_en: "Topouzoglou Bakery & Patisserie"
+    aliases: ["Topouzoglou Bakery & Patisserie", "Γλυκό & Ψωμί Τοπούζογλου"]
+    description_en: "The main branch at 25 Kassaveti in Volos sells bread, pastries and gelato. The pin shows the locality centre."
+    description_el: "Το κεντρικό κατάστημα στην Κασσαβέτη 25 στον Βόλο διαθέτει ψωμί, γλυκά και παγωτό. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.362
+    lon: 22.942
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: topouzoglou-volos-bakery
+    phone: "+30 24210 28559, +30 24210 31821"
+    phone_source_id: topouzoglou-volos-stores
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "other", "name_en": "Wood-fired bread", "name_el": "Ψωμί ξυλόφουρνου", "source_url": "https://topouzoglou.gr/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Gelato", "name_el": "Παγωτό gelato", "source_url": "https://topouzoglou.gr/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Oil biscuits", "name_el": "Κουλουράκια λαδιού", "source_url": "https://topouzoglou.gr/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Volos"
+      municipality: "Volos"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "topouzoglou-volos-bakery", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "topouzoglou-volos-bakery", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "topouzoglou-volos-bakery", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: pilatos-sweets-treats-volos
+    category: cafe
+    name_el: "Sweets & Treats Πιλάτος"
+    name_en: "Sweets & Treats by Pilatos"
+    aliases: ["Sweets & Treats by Pilatos", "Sweets & Treats Πιλάτος"]
+    description_en: "Patisserie at 186 Dimitriados in Volos, with locally made pastries and gelato. The pin shows the locality centre."
+    description_el: "Ζαχαροπλαστείο στη Δημητριάδος 186 στον Βόλο, με γλυκά και gelato δικής του παραγωγής. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.362
+    lon: 22.942
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: pilatos-volos-desserts
+    phone: "+30 24211 81599"
+    phone_source_id: pilatos-volos-contact
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "House-made gelato", "name_el": "Gelato δικής τους παραγωγής", "source_url": "https://www.thenewspaper.gr/2024/09/30/sweets-treats-to-parizianiko-zacharoplasteio-tou-volou-by-pilatos-family/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Volos"
+      municipality: "Volos"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "pilatos-volos-desserts", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "pilatos-volos-desserts", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: mamma-mia-bakery-skiathos
+    category: cafe
+    name_el: "Mamma Mia Αρτοποιείο–Ζαχαροπλαστείο"
+    name_en: "Mamma Mia Pastry & Bakery"
+    aliases: ["Mamma Mia Pastry & Bakery", "Mamma Mia Αρτοποιείο–Ζαχαροπλαστείο"]
+    description_en: "Skiathos bakery and patisserie offering bread, cakes and pastries. Ask which branch is closest. The pin shows the locality centre."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στη Σκιάθο με ψωμί, τούρτες και γλυκά. Ρωτήστε ποιο κατάστημα είναι πιο κοντά. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.1625
+    lon: 23.4906
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: mamma-mia-skiathos-products
+    phone: "+30 24270 24548"
+    phone_source_id: mamma-mia-skiathos-contact
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Cakes", "name_el": "Τούρτες", "source_url": "https://mammamiapastries.com/", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Bread", "name_el": "Ψωμί", "source_url": "https://mammamiapastries.com/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Skiathos Town"
+      municipality: "Skiathos"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "mamma-mia-skiathos-products", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "mamma-mia-skiathos-products", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: ortoulidis-bakery-skiathos
+    category: cafe
+    name_el: "Ο Φούρνος του Παππού – Ορτουλίδης"
+    name_en: "Ortoulidis – Fournos tou Pappou"
+    aliases: ["Ortoulidis – Fournos tou Pappou", "Ο Φούρνος του Παππού – Ορτουλίδης"]
+    description_en: "Bakery and patisserie at 31 Evangelistrias in Skiathos Town, with bread, sweet and savoury pastries, and ice cream. The pin shows the locality centre."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στην Ευαγγελιστρίας 31 στη Σκιάθο, με ψωμί, γλυκά, αλμυρά αρτοσκευάσματα και παγωτό. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.1625
+    lon: 23.4906
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: ortoulidis-skiathos-news
+    phone: "+30 24270 21064"
+    phone_source_id: ortoulidis-skiathos-news
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Ice cream", "name_el": "Παγωτό", "source_url": "https://skiathoschannel.gr/o-fournos-tou-pappou-ortoulidis-pastry-bakery-skiathos-edo-zymonetai-edo-psinetai-apo-to-1978", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Bakery pastries", "name_el": "Αρτοσκευάσματα", "source_url": "https://skiathoschannel.gr/o-fournos-tou-pappou-ortoulidis-pastry-bakery-skiathos-edo-zymonetai-edo-psinetai-apo-to-1978", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Skiathos Town"
+      municipality: "Skiathos"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "ortoulidis-skiathos-news", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "ortoulidis-skiathos-news", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "ortoulidis-skiathos-news", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: gkika-patisserie-skopelos
+    category: cafe
+    name_el: "Καφέ Ζαχαροπλαστείο Γκίκα"
+    name_en: "Gkika Café Patisserie"
+    aliases: ["Gkika Café Patisserie", "Καφέ Ζαχαροπλαστείο Γκίκα"]
+    description_en: "Waterfront café and pastry shop in Skopelos Town, serving galaktoboureko and ekmek. The pin shows the locality centre."
+    description_el: "Παραλιακό καφέ και ζαχαροπλαστείο στη Χώρα της Σκοπέλου, με γαλακτομπούρεκο και εκμέκ. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.1222
+    lon: 23.7267
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: gkika-patisserie-skopelos-guide
+    phone: "+30 24240 22926"
+    phone_source_id: gkika-patisserie-skopelos-guide
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Galaktoboureko", "name_el": "Γαλακτομπούρεκο", "source_url": "https://skopelos.com/bakeries/skopelos-gkika-cafe-patisserie/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Ekmek", "name_el": "Εκμέκ", "source_url": "https://skopelos.com/bakeries/skopelos-gkika-cafe-patisserie/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Skopelos Town"
+      municipality: "Skopelos"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "gkika-patisserie-skopelos-guide", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:coffee_shop", "value": true, "source_id": "gkika-patisserie-skopelos-guide", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: skopelitissa-sweets-skopelos
+    category: cafe
+    name_el: "Σκοπελίτισσα Παραδοσιακά Γλυκά"
+    name_en: "Skopelitissa Traditional Sweets"
+    aliases: ["Skopelitissa Traditional Sweets", "Σκοπελίτισσα Παραδοσιακά Γλυκά"]
+    description_en: "Traditional island sweet shop in Skopelos Town, including local almond sweets. The pin shows the locality centre."
+    description_el: "Κατάστημα παραδοσιακών γλυκών στη Χώρα της Σκοπέλου, με ντόπια αμυγδαλωτά. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.1222
+    lon: 23.7267
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: skopelitissa-skopelos-guide
+    phone: "+30 24240 23448"
+    phone_source_id: skopelitissa-skopelos-guide
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Skopelos almond sweets", "name_el": "Σκοπελίτικα αμυγδαλωτά", "source_url": "https://skopelos.com/local-gastronomy/skopelos-skopelitissa-traditional-sweets/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Skopelos Town"
+      municipality: "Skopelos"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "skopelitissa-skopelos-guide", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: artissimo-bakery-skopelos
+    category: cafe
+    name_el: "Αρτοποιείο Αρτίσσιμο"
+    name_en: "Artissimo Bakery"
+    aliases: ["Artissimo Bakery", "Αρτοποιείο Αρτίσσιμο"]
+    description_en: "Bakery in Skopelos Town offering local pies, baked goods and sweets. The pin shows the locality centre."
+    description_el: "Αρτοποιείο στη Χώρα της Σκοπέλου με τοπικές πίτες, αρτοσκευάσματα και γλυκά. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.1222
+    lon: 23.7267
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: artissimo-skopelos-municipal
+    phone: "+30 24243 00680"
+    phone_source_id: artissimo-skopelos-municipal
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "other", "name_en": "Skopelos cheese pie", "name_el": "Σκοπελίτικη τυρόπιτα", "source_url": "https://skopelos.com/bakeries/artissimo-skopelos/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Skopelos Town"
+      municipality: "Skopelos"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "artissimo-skopelos-municipal", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: nisiotissa-bakery-glossa
+    category: cafe
+    name_el: "Νησιώτισσα Αρτοποιείο και Γλυκά"
+    name_en: "Nisiotissa Bakery & Sweets"
+    aliases: ["Nisiotissa Bakery & Sweets", "Νησιώτισσα Αρτοποιείο και Γλυκά"]
+    description_en: "Family shop in the Louki area of Glossa, with local almond sweets, tsoureki and Skopelos cheese pie. The pin shows the locality centre."
+    description_el: "Οικογενειακό κατάστημα στο Λούκι της Γλώσσας, με αμυγδαλωτά, τσουρέκι και σκοπελίτικη τυρόπιτα. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.177
+    lon: 23.615
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: nisiotissa-glossa-guide
+    phone: "+30 24240 34350"
+    phone_source_id: nisiotissa-glossa-guide
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Almond sweets", "name_el": "Αμυγδαλωτά", "source_url": "https://skopelos.com/bakeries/nisiotissa/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Tsoureki", "name_el": "Τσουρέκι", "source_url": "https://skopelos.com/bakeries/nisiotissa/", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Skopelos cheese pie", "name_el": "Σκοπελίτικη τυρόπιτα", "source_url": "https://skopelos.com/bakeries/nisiotissa/", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Glossa"
+      municipality: "Skopelos"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "nisiotissa-glossa-guide", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "nisiotissa-glossa-guide", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: hayiati-patisserie-alonissos
+    category: cafe
+    name_el: "Χαγιάτι Γλυκοπωλείο"
+    name_en: "Hayiati Pastry Shop"
+    aliases: ["Hayiati Pastry Shop", "Χαγιάτι Γλυκοπωλείο"]
+    description_en: "Pastry shop and piano bar in the Old Village of Alonissos, offering traditional milk pie and other sweets. The pin shows the locality centre."
+    description_el: "Γλυκοπωλείο και πιάνο μπαρ στην Παλιά Αλόννησο, με παραδοσιακή γαλατόπιτα και άλλα γλυκά. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.15
+    lon: 23.85
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: hayiati-alonissos-menu
+    phone: "+30 24240 66244"
+    phone_source_id: hayiati-alonissos-menu
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Alonissos milk pie", "name_el": "Γαλατόπιτα Αλοννήσου", "source_url": "https://hayiati.com/pastry-en.html", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Kazan dipi", "name_el": "Καζάν ντιπί", "source_url": "https://hayiati.com/pastry-en.html", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Baklava", "name_el": "Μπακλαβάς", "source_url": "https://hayiati.com/pastry-en.html", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Old Alonissos"
+      municipality: "Alonissos"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "hayiati-alonissos-menu", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: elenis-bakery-patitiri
+    category: cafe
+    name_el: "Αρτοποιείο Ελένης"
+    name_en: "Eleni's Bakery"
+    aliases: ["Eleni's Bakery", "Αρτοποιείο Ελένης"]
+    description_en: "Bakery listed in Patitiri, Alonissos. Call for the precise shop location and hours. The pin shows the locality centre."
+    description_el: "Αρτοποιείο στο Πατητήρι Αλοννήσου. Καλέστε για το ακριβές σημείο και το ωράριο. Η καρφίτσα δείχνει το κέντρο του οικισμού."
+    lat: 39.1449
+    lon: 23.8666
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: elenis-bakery-patitiri-listing
+    phone: "+30 24240 65588"
+    phone_source_id: elenis-bakery-patitiri-listing
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: "Patitiri"
+      municipality: "Alonissos"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "elenis-bakery-patitiri-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
   - id: drositis-bakery-lafkos
     category: cafe
     name_el: "Παραδοσιακό Αρτοποιείο Δροσίτη"
     name_en: "Drositis Traditional Bakery"
-    aliases: ["Drositis Traditional Bakery", "Παραδοσιακό Αρτοποιείο Δροσίτη"]
+    aliases: ["Drositis Traditional Bakery", "Drositis bakery", "Φούρνος Δροσίτη", "Παραδοσιακό Αρτοποιείο Δροσίτη"]
     description_en: "Wood-fired bakery at 41 Argalasti–Platanias road in Lafkos, with breads, pies and baklava."
     description_el: "Ξυλόφουρνος στην οδό Αργαλαστής–Πλατανιά 41 στον Λαύκο, με ψωμιά, πίτες και μπακλαβά."
     lat: 39.17654
@@ -4314,6 +5144,9 @@ places:
       - {"section": "other", "name_en": "Olive bread", "name_el": "Ελιόψωμο", "source_url": "https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/", "checked_on": "2026-12-07"}
       - {"section": "other", "name_en": "Cheese bread", "name_el": "Τυρόψωμο", "source_url": "https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/", "checked_on": "2026-12-07"}
       - {"section": "dessert", "name_en": "Baklava", "name_el": "Μπακλαβάς", "source_url": "https://www.greekgastronomyguide.gr/en/item/paradosiako-artopoieio-drositi-lafko-pilio/", "checked_on": "2026-12-07"}
+    hours:
+      - {weekdays: "01234", opens: "06:00", closes: "14:00", source_id: drositis-bakery-hours, checked_on: 2026-12-07}
+      - {weekdays: "01234", opens: "18:00", closes: "21:00", source_id: drositis-bakery-hours, checked_on: 2026-12-07}
     establishment:
       village: "Lafkos"
       municipality: South Pelion
@@ -4326,7 +5159,7 @@ places:
     category: cafe
     name_el: "Τρίλιζα"
     name_en: "Triliza Gelateria"
-    aliases: ["Triliza Gelateria", "Τρίλιζα"]
+    aliases: ["Triliza Gelateria", "Triliza", "Τρίλιζα"]
     description_en: "Gelateria and crêperie on Olizonos, the Milina waterfront, with homemade gelato and loukoumades. The map shows central Milina."
     description_el: "Τζελατερία και κρεπερί στην παραλιακή Ολιζώνος στη Μηλίνα, με χειροποίητο παγωτό και λουκουμάδες. Ο χάρτης δείχνει το κέντρο της Μηλίνας."
     lat: 39.17126
@@ -4352,6 +5185,29 @@ places:
       - {"attribute": "category:creperie", "value": true, "source_id": "triliza-business-listing", "checked_on": "2026-12-07", "confidence": 0.9}
       - {"attribute": "category:coffee_shop", "value": true, "source_id": "triliza-business-listing", "checked_on": "2026-12-07", "confidence": 0.9}
 
+  - id: agapi-bakery-milina
+    category: cafe
+    name_el: "Αρτοποιείο–Ζαχαροπλαστείο Η Αγάπη"
+    name_en: "Agapi Bakery & Patisserie"
+    aliases: ["Agapi Bakery", "Agapi Patisserie", "Φούρνος Αγάπη", "Ζαχαροπλαστείο Αγάπη"]
+    description_en: "Bakery and patisserie on the Milina–Trikeri road in Milina. The pin shows the village centre. Call for the exact location and current hours."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στον δρόμο Μηλίνας–Τρικερίου. Η καρφίτσα δείχνει το κέντρο της Μηλίνας. Καλέστε για το ακριβές σημείο και το ωράριο."
+    lat: 39.17126
+    lon: 23.22044
+    access_kind: centre
+    phone: "+30 24230 66055, +30 690 692 5819"
+    phone_source_id: agapi-milina-bakery-listing
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: agapi-milina-address
+    establishment:
+      village: Milina
+      municipality: South Pelion
+      facts:
+      - {attribute: "category:bakery", value: true, source_id: agapi-milina-bakery-listing, checked_on: 2026-12-07, confidence: 0.9}
+      - {attribute: "category:pastry_shop", value: true, source_id: agapi-milina-patisserie-listing, checked_on: 2026-12-07, confidence: 0.9}
+
   - id: chillbox-milina
     category: cafe
     name_el: "Chillbox Μηλίνας"
@@ -4367,7 +5223,7 @@ places:
     phone_checked_on: 2026-12-07
     review_status: unverified
     checked_on: 2026-12-07
-    source_id: chillbox-store-list
+    source_id: chillbox-map
     ratings: [{"source": "Tripadvisor", "value": 3.3, "count": 4, "url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d14998162-Reviews-Chillbox-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}]
     menu:
       - {"section": "dessert", "name_en": "Frozen yogurt", "name_el": "Παγωμένο γιαούρτι", "source_url": "https://www.tripadvisor.com/Restaurant_Review-g1188095-d14998162-Reviews-Chillbox-Milina_Magnesia_Region_Thessaly.html", "checked_on": "2026-12-07"}
@@ -4383,7 +5239,7 @@ places:
     category: cafe
     name_el: "Φούρνος Μαζάνη"
     name_en: "Mazani Bakery"
-    aliases: ["Mazani Bakery", "Φούρνος Μαζάνη"]
+    aliases: ["Mazani Bakery", "Φούρνος Μαζάνη", "Μαζάνη"]
     description_en: "Bakery near Pazarouli square in Argalasti. Call to check opening hours."
     description_el: "Φούρνος κοντά στο Παζαρούλι στην Αργαλαστή. Καλέστε για το ωράριο."
     lat: 39.22768
@@ -4430,6 +5286,110 @@ places:
       facts:
       - {"attribute": "category:bakery", "value": true, "source_id": "koutsovaggelis-bakery", "checked_on": "2026-12-07", "confidence": 0.9}
       - {"attribute": "category:pastry_shop", "value": true, "source_id": "koutsovaggelis-bakery", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: to-glyko-kato-lechonia
+    category: cafe
+    name_el: "Ζαχαροπλαστείο Το Γλυκό"
+    name_en: "To Glyko Patisserie"
+    aliases: ["To Glyko Patisserie", "Ζαχαροπλαστείο Το Γλυκό"]
+    description_en: "Patisserie at 28is Oktovriou and Vasileos Pavlou streets in Kato Lechonia."
+    description_el: "Ζαχαροπλαστείο στη συμβολή των οδών 28ης Οκτωβρίου και Βασιλέως Παύλου στα Κάτω Λεχώνια."
+    lat: 39.330479
+    lon: 23.038701
+    access_kind: entrance
+    phone: "+30 24280 86863"
+    phone_source_id: to-glyko-lechonia-listing
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: to-glyko-lechonia-listing
+    establishment:
+      village: "Kato Lechonia"
+      municipality: "Volos"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "to-glyko-lechonia-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: zachou-bakery-kato-gatzea
+    category: cafe
+    name_el: "Αρτοποιείο–Ζαχαροπλαστείο Ζάχου"
+    name_en: "Zachou Bakery & Patisserie"
+    aliases: ["Zachou Bakery & Patisserie", "Αρτοποιείο–Ζαχαροπλαστείο Ζάχου"]
+    description_en: "Bakery and patisserie on the Volos–Neochori road in Kato Gatzea, with Pelion-style baklava, fresh bread and ice cream."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στην εθνική οδό Βόλου–Νεοχωρίου στην Κάτω Γατζέα, με πηλιορείτικο μπακλαβά, φρέσκο ψωμί και παγωτό."
+    lat: 39.31061
+    lon: 23.09805
+    access_kind: entrance
+    phone: "+30 24230 22318"
+    phone_source_id: zachou-bakery-listing
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: zachou-bakery-listing
+    menu:
+      - {"section": "dessert", "name_en": "Pelion-style baklava", "name_el": "Πηλιορείτικος μπακλαβάς", "source_url": "https://www.panelinios.gr/company/59546/artopoieio_sto_pilio_bakery_zachou", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Ice cream", "name_el": "Παγωτό", "source_url": "https://www.panelinios.gr/company/59546/artopoieio_sto_pilio_bakery_zachou", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Fresh bread", "name_el": "Φρέσκο ψωμί", "source_url": "https://www.panelinios.gr/company/59546/artopoieio_sto_pilio_bakery_zachou", "checked_on": "2026-12-07"}
+    hours:
+      - {"weekdays": "012345", "opens": "06:00", "closes": "17:00", "source_id": "zachou-bakery-listing", "checked_on": "2026-12-07"}
+      - {"weekdays": "6", "opens": "05:00", "closes": "16:00", "source_id": "zachou-bakery-listing", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Kato Gatzea"
+      municipality: "South Pelion"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "zachou-bakery-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "zachou-bakery-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:ice_cream", "value": true, "source_id": "zachou-bakery-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: aggelakis-bakery-koropi
+    category: cafe
+    name_el: "Αρτοποιείο–Ζαχαροπλαστείο Αγγελάκης"
+    name_en: "Aggelakis Bakery & Patisserie"
+    aliases: ["Aggelakis Bakery & Patisserie", "Αρτοποιείο–Ζαχαροπλαστείο Αγγελάκης"]
+    description_en: "Bakery and patisserie in Koropi (Boufa), with syrup pastries, cakes and fresh bread. The map pin shows the village centre."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στην Κορόπη (Μπούφα), με σιροπιαστά, τούρτες και φρέσκο ψωμί. Η καρφίτσα δείχνει το κέντρο του χωριού."
+    lat: 39.29324
+    lon: 23.1429
+    access_kind: centre
+    phone: "+30 24230 22027"
+    phone_source_id: aggelakis-koropi-listing
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: aggelakis-koropi-listing
+    menu:
+      - {"section": "dessert", "name_en": "Syrup pastries", "name_el": "Σιροπιαστά", "source_url": "https://www.xo.gr/profile/profile-911143726/el/", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Cakes", "name_el": "Τούρτες", "source_url": "https://www.xo.gr/profile/profile-911143726/el/", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Sesame bread rings", "name_el": "Κουλούρια Θεσσαλονίκης", "source_url": "https://www.xo.gr/profile/profile-911143726/el/", "checked_on": "2026-12-07"}
+    hours:
+      - {"weekdays": "0123456", "opens": "06:00", "closes": "23:00", "source_id": "aggelakis-koropi-listing", "checked_on": "2026-12-07"}
+    establishment:
+      village: "Koropi"
+      municipality: "South Pelion"
+      facts:
+      - {"attribute": "category:bakery", "value": true, "source_id": "aggelakis-koropi-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "aggelakis-koropi-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: papadimitriou-patisserie-zagora
+    category: cafe
+    name_el: "Ζαχαροπλαστείο Παπαδημητρίου"
+    name_en: "Papadimitriou Patisserie"
+    aliases: ["Papadimitriou Patisserie", "Ζαχαροπλαστείο Παπαδημητρίου"]
+    description_en: "Patisserie listed in Zagora. Call for directions and hours. The map pin shows the village centre."
+    description_el: "Ζαχαροπλαστείο στη Ζαγορά. Καλέστε για οδηγίες και ωράριο. Η καρφίτσα δείχνει το κέντρο του χωριού."
+    lat: 39.44376
+    lon: 23.10333
+    access_kind: centre
+    phone: "+30 24260 22522"
+    phone_source_id: papadimitriou-zagora-listing
+    phone_checked_on: 2026-12-07
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: papadimitriou-zagora-listing
+    establishment:
+      village: "Zagora"
+      municipality: "Zagora–Mouresi"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "papadimitriou-zagora-listing", "checked_on": "2026-12-07", "confidence": 0.9}
 
   - id: markiz-afissos
     category: cafe
@@ -5156,6 +6116,8 @@ places:
     phone_source_id: osm-food
     phone_checked_on: 2026-12-06
     establishment:
+      village: Afetes
+      municipality: South Pelion
       facts:
       - attribute: category:pastry_shop
         value: true
@@ -6778,9 +7740,18 @@ places:
   - id: anna-na-ena-milo-milies
     ratings: [{"source": "Google (via Wanderlog)", "value": 4.7, "count": 1752, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 348, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
     category: cafe
+    phone: "+30 24230 86889"
+    phone_source_id: anna-na-ena-milo-contact
+    phone_checked_on: 2026-12-07
+    menu:
+      - {"section": "dessert", "name_en": "Homemade sweets", "name_el": "Σπιτικά γλυκά", "source_url": "https://www.businessclub.gr/business/anna-na-ena-milo", "checked_on": "2026-12-07"}
+      - {"section": "other", "name_en": "Homemade pies", "name_el": "Σπιτικές πίτες", "source_url": "https://www.businessclub.gr/business/anna-na-ena-milo", "checked_on": "2026-12-07"}
     # OpenStreetMap node/5541323331
     establishment:
-      facts: []
+      village: Milies
+      municipality: South Pelion
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "anna-na-ena-milo-patisserie", "checked_on": "2026-12-07", "confidence": 0.9}
       external_ids:
       - provider: openstreetmap
         external_id: node/5541323331
@@ -6791,8 +7762,8 @@ places:
     name_el: "Άννα να ένα μήλο"
     name_en: "Anna Na Ena Milo"
     aliases: ["Anna Na Ena Milo", "Άννα να ένα μήλο"]
-    description_en: "Café in Milies."
-    description_el: "Καφέ, Μηλιές."
+    description_en: "Café and patisserie in Milies serving homemade pastries, pies and coffee."
+    description_el: "Καφέ και ζαχαροπλαστείο στις Μηλιές, με σπιτικά γλυκά, πίτες και καφέ."
     lat: 39.328197
     lon: 23.15068
     access_kind: entrance
@@ -6831,7 +7802,14 @@ places:
     phone: "+30 24260 49872"
     phone_source_id: osm-food
     phone_checked_on: 2026-12-06
+    hours:
+      - {opens: "09:00", closes: "20:00", source_id: victoria-cafe-damouchari-guide, checked_on: 2026-12-07}
+    menu:
+      - {section: dessert, name_en: Ice cream, name_el: Παγωτό, source_url: "https://restaurantguru.com/Victoria-Cafe-and-Boutique-Ntamouchari", checked_on: 2026-12-07}
+      - {section: dessert, name_en: Sweet pastries, name_el: Γλυκά αρτοσκευάσματα, source_url: "https://restaurantguru.com/Victoria-Cafe-and-Boutique-Ntamouchari", checked_on: 2026-12-07}
     establishment:
+      village: Damouchari
+      municipality: Zagora–Mouresi
       facts:
       - attribute: category:ice_cream
         value: true
@@ -6868,8 +7846,8 @@ places:
     name_el: "Café Victoria"
     name_en: "Café Victoria"
     aliases: ["Café Victoria"]
-    description_en: "Ice cream in Tsagarada."
-    description_el: "Παγωτό, Τσαγκαράδα."
+    description_en: "Harbourside café in Damouchari serving ice cream and sweet pastries."
+    description_el: "Καφέ στο λιμανάκι της Νταμούχαρης, με παγωτό και γλυκά αρτοσκευάσματα."
     lat: 39.404683
     lon: 23.179783
     access_kind: entrance
@@ -7586,8 +8564,17 @@ places:
     ratings: [{"source": "Google (via Wanderlog)", "value": 4.8, "count": 5720, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}, {"source": "Tripadvisor (via Wanderlog)", "value": 4.6, "count": 1025, "url": "https://wanderlog.com/list/geoCategory/292212/best-coffee-shops-and-best-cafes-in-magnesia-region", "checked_on": "2026-12-06"}]
     category: cafe
     # OpenStreetMap node/6982805086
+    menu:
+      - {"section": "dessert", "name_en": "Homemade desserts", "name_el": "Χειροποίητα γλυκά", "source_url": "https://www.aeriko-pelion.gr/article.php?c=article&id=6&l=el", "checked_on": "2026-12-07"}
+      - {"section": "dessert", "name_en": "Waffles", "name_el": "Βάφλες", "source_url": "https://www.aeriko-pelion.gr/article.php?c=article&id=6&l=el", "checked_on": "2026-12-07"}
+    phone: "+30 24280 99710"
+    phone_source_id: aeriko-official-contact
+    phone_checked_on: 2026-12-07
     establishment:
-      facts: []
+      village: "Portaria"
+      municipality: "Volos"
+      facts:
+      - {"attribute": "category:pastry_shop", "value": true, "source_id": "aeriko-official-desserts", "checked_on": "2026-12-07", "confidence": 0.9}
       external_ids:
       - provider: openstreetmap
         external_id: node/6982805086
@@ -7598,8 +8585,8 @@ places:
     name_el: "Αερικό"
     name_en: "Aeriko"
     aliases: ["Aeriko", "Αερικό"]
-    description_en: "Café in Makrinitsa."
-    description_el: "Καφέ, Μακρινίτσα."
+    description_en: "Dessert café on the road from Portaria to Makrinitsa serving house-made sweets and waffles."
+    description_el: "Καφέ με χειροποίητα γλυκά και βάφλες στον δρόμο από την Πορταριά προς τη Μακρινίτσα."
     lat: 39.39628
     lon: 22.994243
     access_kind: entrance

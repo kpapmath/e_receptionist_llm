@@ -430,6 +430,10 @@ class Guide:
                 prefs.setdefault("rental_kind", ["boat"])
         beach_terms = personalize.beach_terms(message)
         venue_terms, dietary_terms = personalize.venue_terms(message)
+        if message == t(lang, "start_dessert_send"):
+            intent = "recommend"
+            ex.category = "dessert"
+            venue_terms = []
         if (beach_terms or venue_terms or dietary_terms) and not ex.has_unrelated_part:
             named = self.catalog.find_by_name(message)
             place_search = not named or all(match.place.category in ("village", "island") for match in named)
@@ -872,9 +876,9 @@ class Guide:
                 lead = [t(lang, "recommend_none_area", category=category_label.lower(),
                           area=area.name(lang))]
                 area = None
-        rated = category in RATED and any(self.rating_score(p) is not None for p in ranked)
-        if rated and prefs.get("order") == ["distance"]:
-            rated = False  # the guest asked for nearest first: keep the distance order
+        default_order = "distance" if category == "dessert" else "rating"
+        order = prefs.get("order", [default_order])[0]
+        rated = category in RATED and order == "rating" and any(self.rating_score(p) is not None for p in ranked)
         if rated:
             ranked = self.by_rating(ranked)
         if prefs.get("order") == ["distance"]:
@@ -895,7 +899,7 @@ class Guide:
                 key = "beach_facilities_no_match" if features else "establishment_no_match"
                 return Reply(kind="unavailable", lines=[t(lang, key)], followups=options)
             return Reply(lines=[t(lang, "recommend_none", category=category_label.lower())])
-        if venue_features or diets or cuisines:
+        if category != "dessert" and (venue_features or diets or cuisines):
             lines = [t(lang, "establishment_matches")]
         elif category in SERVICES:
             lines = [t(lang, "recommend_intro_near", category=category_label, origin=origin.name)]
@@ -1488,7 +1492,8 @@ class Guide:
         today = self.today()
         hs = hours_on(place.hours, day, today, self.s.catalog.stale_after_days["hours"])
         if hs.state == "open":
-            lines.append(t(lang, "hours_open", date=day.isoformat(), opens=hs.opens, closes=hs.closes))
+            closing_times = ", ".join([hs.closes or "", *[f"{start}–{end}" for start, end in hs.additional_periods]])
+            lines.append(t(lang, "hours_open", date=day.isoformat(), opens=hs.opens, closes=closing_times))
         elif hs.state == "closed":
             lines.append(t(lang, "hours_closed", date=day.isoformat()))
         elif place.category in HAS_HOURS or place.hours:
