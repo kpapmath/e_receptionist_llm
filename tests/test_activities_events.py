@@ -68,8 +68,6 @@ def test_events_in_date_order_with_next_occurrence(guide):
     assert "Old Concert" not in r.text and "Trail Race" not in r.text  # past one-off; sports filtered out
     assert any("church calendar" in n for n in r.notes)
     assert any("milina" in m.url or m.label == "Milina" for m in r.maps)
-    assert r.facebook_review_searches[0].label == "Find Facebook reviews for Milina Feast"
-    assert len(r.facebook_review_searches) == len(lines)
 
 
 def test_sport_events_show_unannounced_date(guide):

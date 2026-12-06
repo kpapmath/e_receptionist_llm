@@ -10,7 +10,6 @@ from __future__ import annotations
 
 TEMPLATES: dict[str, dict[str, str]] = {
     "en": {
-        "facebook_review_search": "Find Facebook reviews for {name}",
         "refusal": "I can help with sightseeing, directions, visit costs, medical care and ATMs within {radius} km of Platania, Pelion.",
         "mixed_decline": "I can't help with the other part of your request.",
         "greeting": "Hello! I'm the {guide} guide. Ask me about beaches, villages, sights, restaurants, cafés and bars within {radius} km of Platania, the islands of Skiathos, Skopelos and Alonissos, trekking paths, car, scooter, bike and boat rentals, activities, festivals and sports events, buses and boats, how to get there, or what a visit costs. I can also find the nearest doctor, pharmacy, hospital or ATM.",
@@ -429,7 +428,6 @@ TEMPLATES: dict[str, dict[str, str]] = {
         "item_beach_equipment": "beach equipment", "item_transport": "transport",
     },
     "el": {
-        "facebook_review_search": "Αναζήτηση κριτικών στο Facebook για {name}",
         "refusal": "Μπορώ να βοηθήσω με αξιοθέατα, οδηγίες διαδρομής, κόστος επίσκεψης, ιατρική φροντίδα και ATM σε απόσταση έως {radius} χλμ. από την Πλατανιά Πηλίου.",
         "mixed_decline": "Δεν μπορώ να βοηθήσω με το υπόλοιπο μέρος του αιτήματός σας.",
         "greeting": "Γεια σας! Είμαι ο οδηγός του {guide}. Ρωτήστε με για παραλίες, χωριά, αξιοθέατα, εστιατόρια, καφέ και μπαρ έως {radius} χλμ. από την Πλατανιά, τα νησιά Σκιάθο, Σκόπελο και Αλόννησο, μονοπάτια, ενοικιάσεις αυτοκινήτων, μηχανακιών και ποδηλάτων, δραστηριότητες, πανηγύρια και αθλητικές εκδηλώσεις, λεωφορεία και πλοία, πώς θα πάτε εκεί ή πόσο κοστίζει μια επίσκεψη. Βρίσκω επίσης τον πλησιέστερο γιατρό, φαρμακείο, νοσοκομείο ή ATM.",

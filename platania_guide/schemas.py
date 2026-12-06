@@ -127,7 +127,6 @@ class ChatResponse(BaseModel):
     cost: CostView | None = None
     sources: list[SourceRef] = []
     maps: list[MapLink] = []
-    facebook_review_searches: list[Link] = []
     context: ChatContext = Field(default_factory=ChatContext)
     notes: list[str] = []
     followups: list[FollowUp] = []

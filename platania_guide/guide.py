@@ -17,7 +17,6 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from random import shuffle
-from urllib.parse import urlencode
 
 from .catalog.models import Connection, Place, PlaceRoute, TravelMode
 from .catalog.beaches import classify
@@ -32,7 +31,7 @@ from .llm import ExtractionError, IntentExtractor, boat_rental_in, category_in, 
 from . import monitor, personalize
 from .maps import directions_url, photos_url
 from .routing import Mode, Router, RouteResult, RouteUnavailable
-from .schemas import (BrowseAction, ChatContext, ChatRequest, ChatResponse, CostLine, CostView, ExtractedRequest, Link, MapLink,
+from .schemas import (BrowseAction, ChatContext, ChatRequest, ChatResponse, CostLine, CostView, ExtractedRequest, MapLink,
                       RouteView, SourceRef)
 from .text import contains_greek
 
@@ -80,18 +79,11 @@ class Reply:
     source_ids: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     maps: list[MapLink] = field(default_factory=list)
-    facebook_review_searches: list[Link] = field(default_factory=list)
     context: ChatContext = field(default_factory=ChatContext)
     followups: list[dict] = field(default_factory=list)
 
 
 _ABBREVIATIONS = ("χλμ", "μ", "τηλ", "π.χ", "κ.ά", "οδ", "km", "min", "st", "tel", "no", "approx", "e.g", "mt")
-
-
-def facebook_review_search(name: str, lang: str, *context: str) -> Link:
-    query = " ".join(dict.fromkeys((name, *context, "Greece")))
-    return Link(label=t(lang, "facebook_review_search", name=name),
-                url="https://www.facebook.com/search/top/?" + urlencode({"q": query}))
 
 
 def fmt_duration(minutes: float, lang: str) -> str:
@@ -299,9 +291,7 @@ class Guide:
                 "google_checked_on": p.google_checked_on.isoformat() if p.google_checked_on else None,
                 "ratings": [r.model_dump(mode="json") for r in p.ratings],
                 "photo": self.photo_view(p),
-                "photos_url": photos_url(p.name_en.split(" (")[0]),
-                "facebook_review_search": facebook_review_search(
-                    p.name(lang), lang, "Πήλιο" if lang == "el" else "Pelion").model_dump()}
+                "photos_url": photos_url(p.name_en.split(" (")[0])}
         if p.beach_profile:
             view["beach_facilities"] = classify(p.beach_profile, day or self.today(), self.today(), self.s.beaches)
         if p.establishment:
@@ -405,7 +395,7 @@ class Guide:
             language=lang, kind=reply.kind, text="\n".join(reply.lines),
             speech=" ".join(reply.speech or reply.lines[:1]), places=reply.places, route=reply.route,
             cost=reply.cost, sources=self.sources(reply.source_ids), maps=reply.maps, context=reply.context,
-            facebook_review_searches=reply.facebook_review_searches, followups=reply.followups,
+            followups=reply.followups,
             notes=notes + reply.notes,
         )
 
@@ -1061,9 +1051,7 @@ class Guide:
         places = list({p.id: p for _d, _e, p in upcoming}.values())
         reply = Reply(lines=lines, speech=lines[:2], places=[self.place_view(p, lang) for p in places],
                       source_ids=list(dict.fromkeys(e.source_id for _d, e, _p in upcoming)),
-                      maps=[self.map_link(origin, p, lang) for p in places],
-                      facebook_review_searches=[facebook_review_search(e.name(lang), lang, p.name(lang))
-                                                for _dates, e, p in upcoming])
+                      maps=[self.map_link(origin, p, lang) for p in places])
         reply.notes.append(t(lang, "events_note"))
         reply.followups = personalize.followups(
             "event", {"event_kind": sorted(kinds or []), **({"event_when": [when]} if when != "any" else {})}, lang)
@@ -1313,13 +1301,6 @@ class Guide:
     def transit_reply(self, lines: list[str], used: list[Connection], lang: str, places: list[Place]) -> Reply:
         reply = Reply(lines=lines, speech=lines[:2], places=[self.place_view(p, lang) for p in places],
                       source_ids=list(dict.fromkeys(c.source_id for c in used)))
-        for connection in used:
-            start = self.catalog.get(connection.from_id)
-            end = self.catalog.get(connection.to_id)
-            endpoints = [p.name(lang) for p in (start, end) if p is not None]
-            service = connection.operator or t(lang, "transit_mode_" + connection.mode)
-            name = " ".join((service, " – ".join(endpoints))).strip()
-            reply.facebook_review_searches.append(facebook_review_search(name, lang))
         if used:
             reply.followups = personalize.followups("transit", _PREFS.get(), lang)
         if used:
