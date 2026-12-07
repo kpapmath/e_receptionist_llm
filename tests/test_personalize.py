@@ -34,7 +34,10 @@ def test_distance_choice(guide):
     near = ask_with(guide, "Can you recommend a beach?", distance=["short_drive"])
     assert "Matching your choices: Short drive (up to 15 km)." in near.text
     walk = ask_with(guide, "Can you recommend a beach?", distance=["walk"])
-    assert "Nothing matches all your choices (Walking distance (up to 2 km)), so here is everything:" in walk.text
+    notice = "Nothing matches all your choices (Walking distance (up to 2 km)), so here is everything:"
+    assert walk.text.splitlines()[0] == notice
+    assert walk.emphasize_first_line
+    assert not near.emphasize_first_line
     assert walk.places  # falls back to the full list
 
 

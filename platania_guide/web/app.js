@@ -373,7 +373,16 @@ function addReply(resp, replay = false, request = null) {
   if (!replay) state.history.push({ r: resp, request });
   const node = $("reply-tpl").content.firstElementChild.cloneNode(true);
   node.lang = resp.language;
-  node.querySelector(".text").textContent = resp.text;
+  const answer = node.querySelector(".text");
+  if (resp.emphasize_first_line) {
+    const newline = resp.text.indexOf("\n");
+    const end = newline === -1 ? resp.text.length : newline;
+    const notice = document.createElement("strong");
+    notice.textContent = resp.text.slice(0, end);
+    answer.append(notice, resp.text.slice(end));
+  } else {
+    answer.textContent = resp.text;
+  }
   const photos = node.querySelector(".photos");
   (resp.places || []).filter((p) => p.photo).forEach((p) => photos.appendChild(photoFigure(p)));
   if (!photos.children.length) photos.remove();

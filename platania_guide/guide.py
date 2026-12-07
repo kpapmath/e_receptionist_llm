@@ -81,6 +81,7 @@ class Reply:
     maps: list[MapLink] = field(default_factory=list)
     context: ChatContext = field(default_factory=ChatContext)
     followups: list[dict] = field(default_factory=list)
+    emphasize_first_line: bool = False
 
 
 _ABBREVIATIONS = ("χλμ", "μ", "τηλ", "π.χ", "κ.ά", "οδ", "km", "min", "st", "tel", "no", "approx", "e.g", "mt")
@@ -393,6 +394,7 @@ class Guide:
                  (time.perf_counter() - started) * 1000)
         return ChatResponse(
             language=lang, kind=reply.kind, text="\n".join(reply.lines),
+            emphasize_first_line=reply.emphasize_first_line,
             speech=" ".join(reply.speech or reply.lines[:1]), places=reply.places, route=reply.route,
             cost=reply.cost, sources=self.sources(reply.source_ids), maps=reply.maps, context=reply.context,
             followups=reply.followups,
@@ -805,11 +807,11 @@ class Guide:
         return km
 
     def personalise(self, topic: str, places: list[Place], prefs: dict, lang: str, origin: Origin,
-                    day: date | None = None) -> tuple[list[Place], list[str]]:
-        """Apply the guest's follow-up choices; returns the places and a line saying what was applied."""
+                    day: date | None = None) -> tuple[list[Place], list[str], bool]:
+        """Return the list, a filter message, and whether the list fell back to all places."""
         labels = personalize.chosen_labels(topic, prefs, lang)
         if not labels:
-            return places, []
+            return places, [], False
         day = day or self.today()
         mode = personalize.travel_mode(topic, prefs)
         if mode == "boat":  # only beaches with a sea route from the Platania jetty
@@ -817,8 +819,8 @@ class Guide:
         kept = [p for p in places if personalize.matches(p, topic, prefs, self.km_from(origin, mode),
                                                          lambda b: self.beach_organised(b, day))]
         if kept:
-            return kept, [t(lang, "personalized_for", choices=", ".join(labels))]
-        return places, [t(lang, "prefs_no_match", choices=", ".join(labels))]
+            return kept, [t(lang, "personalized_for", choices=", ".join(labels))], False
+        return places, [t(lang, "prefs_no_match", choices=", ".join(labels))], True
 
     def recommend(self, category: str, lang: str, origin: Origin, day: date, area: Place | None = None,
                   prefs: dict | None = None, browse: BrowseAction | None = None) -> Reply:
@@ -861,7 +863,7 @@ class Guide:
             ranked = [p for p in ranked if self.matches_beach_features(p, features, day)]
         soft_prefs = {key: values for key, values in prefs.items()
                       if key not in ("beach_facility", "venue_features", "dietary", "cuisine")}
-        ranked, pref_lines = self.personalise(category, ranked, soft_prefs, lang, origin, day)
+        ranked, pref_lines, used_fallback = self.personalise(category, ranked, soft_prefs, lang, origin, day)
         mode = personalize.travel_mode(category, prefs)
         if mode != "driving":
             ranked = sorted(ranked, key=self.km_from(origin, mode))
@@ -942,8 +944,14 @@ class Guide:
             lines.insert(1, t(lang, "distances_from", origin=origin.name))
         if offset:
             lines[0] = t(lang, "results_range", first=offset + 1, last=offset + len(places), total=len(ranked))
-        lines = lead + lines + pref_lines
-        reply = Reply(lines=lines, speech=[lines[0] + " " + ", ".join(p.name(lang) for p in places[:3]) + "."],
+        summary = (lead + lines)[0] + " " + ", ".join(p.name(lang) for p in places[:3]) + "."
+        if used_fallback:
+            lines = pref_lines + lead + lines
+            speech = pref_lines + [summary]
+        else:
+            lines = lead + lines + pref_lines
+            speech = [summary]
+        reply = Reply(lines=lines, speech=speech, emphasize_first_line=used_fallback,
                       places=[self.place_view(p, lang, day) for p in places],
                       source_ids=[source for p in places for source in self.place_source_ids(p, day)],
                       maps=[self.map_link(origin, p, lang, mode if mode in ("walking", "bicycle", "motorbike") else None)

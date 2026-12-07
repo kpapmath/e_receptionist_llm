@@ -413,6 +413,21 @@ sources:
     title: Family Zotkaj bakery – Argalasti business profile and products
     kind: other
     checked_on: 2026-12-07
+  - id: kapodistrias-argalasti-directory
+    url: https://www.xo.gr/profile/profile-909059169/el/
+    title: Kapodistrias Bakery – Argalasti business listing and phone
+    kind: other
+    checked_on: 2026-12-07
+  - id: vanilia-argalasti-school
+    url: https://blogs.sch.gr/lykargal/2026/03/
+    title: Argalasti High School – Vanilia bakery and patisserie
+    kind: other
+    checked_on: 2026-12-07
+  - id: artogonia-argalasti-directory
+    url: https://www.aetoitonartopoiion.eu/city-328-argalasti
+    title: Aetoi bakery directory – Artogonia in Argalasti
+    kind: other
+    checked_on: 2026-12-07
   - id: family-zotkaj-argalasti-contact
     url: https://www.vrisko.gr/dir/artopoieia-foyrnoi/argalasti/
     title: Family Zotkaj bakery – Argalasti directory and contact
@@ -4648,6 +4663,69 @@ places:
       - {"attribute": "category:creperie", "value": true, "source_id": "sortsistories-milina-listing", "checked_on": "2026-12-07", "confidence": 0.9}
       - {"attribute": "category:ice_cream", "value": true, "source_id": "sortsistories-milina-listing", "checked_on": "2026-12-07", "confidence": 0.9}
       - {"attribute": "category:coffee_shop", "value": true, "source_id": "sortsistories-milina-listing", "checked_on": "2026-12-07", "confidence": 0.9}
+
+  - id: kapodistrias-bakery-argalasti
+    category: cafe
+    name_el: "Αρτοποιείο Καποδίστριας"
+    name_en: "Kapodistrias Bakery"
+    aliases: ["Kapodistrias Bakery", "Αρτοποιείο Καποδίστριας", "Kapodistrias", "Καποδίστριας"]
+    description_en: "Bakery in Argalasti. The map pin shows the village centre."
+    description_el: "Αρτοποιείο στην Αργαλαστή. Η καρφίτσα δείχνει το κέντρο του χωριού."
+    lat: 39.2262
+    lon: 23.2183
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: kapodistrias-argalasti-directory
+    phone: "+30 24230 54926, +30 694 541 0047"
+    phone_source_id: kapodistrias-argalasti-directory
+    phone_checked_on: 2026-12-07
+    establishment:
+      village: Argalasti
+      municipality: South Pelion
+      facts:
+      - {attribute: "category:bakery", value: true, source_id: kapodistrias-argalasti-directory, checked_on: 2026-12-07, confidence: 0.9}
+
+  - id: vanilia-patisserie-argalasti
+    category: cafe
+    name_el: "Αρτοποιείο–Ζαχαροπλαστείο Βανίλια"
+    name_en: "Vanilia Bakery & Patisserie"
+    aliases: ["Vanilia Bakery & Patisserie", "Αρτοποιείο–Ζαχαροπλαστείο Βανίλια", "Vanilia", "Βανίλια"]
+    description_en: "Bakery and patisserie in Argalasti. The map pin shows the village centre."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στην Αργαλαστή. Η καρφίτσα δείχνει το κέντρο του χωριού."
+    lat: 39.2262
+    lon: 23.2183
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: vanilia-argalasti-school
+    ratings: [{"source": "Aetoi bakery directory", "value": 4.8, "count": 90, "url": "https://www.aetoitonartopoiion.eu/profile-87092-vanilia", "checked_on": "2026-12-07"}]
+    establishment:
+      village: Argalasti
+      municipality: South Pelion
+      facts:
+      - {attribute: "category:bakery", value: true, source_id: vanilia-argalasti-school, checked_on: 2026-12-07, confidence: 0.9}
+      - {attribute: "category:pastry_shop", value: true, source_id: vanilia-argalasti-school, checked_on: 2026-12-07, confidence: 0.9}
+
+  - id: artogonia-bakery-argalasti
+    category: cafe
+    name_el: "Αρτοποιείο–Ζαχαροπλαστείο Αρτογονία"
+    name_en: "Artogonia Bakery & Patisserie"
+    aliases: ["Artogonia Bakery & Patisserie", "Αρτοποιείο–Ζαχαροπλαστείο Αρτογονία", "Artogonia", "Αρτογονία"]
+    description_en: "Bakery and patisserie in Argalasti. The map pin shows the village centre."
+    description_el: "Αρτοποιείο και ζαχαροπλαστείο στην Αργαλαστή. Η καρφίτσα δείχνει το κέντρο του χωριού."
+    lat: 39.2262
+    lon: 23.2183
+    access_kind: centre
+    review_status: unverified
+    checked_on: 2026-12-07
+    source_id: artogonia-argalasti-directory
+    establishment:
+      village: Argalasti
+      municipality: South Pelion
+      facts:
+      - {attribute: "category:bakery", value: true, source_id: artogonia-argalasti-directory, checked_on: 2026-12-07, confidence: 0.9}
+      - {attribute: "category:pastry_shop", value: true, source_id: artogonia-argalasti-directory, checked_on: 2026-12-07, confidence: 0.9}
 
   - id: family-zotkaj-argalasti
     category: cafe

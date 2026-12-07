@@ -122,6 +122,7 @@ class ChatResponse(BaseModel):
     kind: Literal["answer", "clarify", "refusal", "out_of_area", "unavailable", "error"]
     text: str
     speech: str
+    emphasize_first_line: bool = False
     places: list[dict] = []
     route: RouteView | None = None
     cost: CostView | None = None
